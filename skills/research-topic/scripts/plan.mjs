@@ -1,11 +1,9 @@
 /** Build search assignments from a topic. Does not make requests. */
-import {day,hostDate} from './audit.mjs'
-import {pathToFileURL} from 'node:url'
-import {realpathSync} from 'node:fs'
+import {hostDate,isDay as day,need,nonblank,readFlags,runCLI} from '../../teach-topic/scripts/shared.mjs'
 
 export function plan(topic,options={}) {
-  const today=options.today??hostDate(), asOf=options.asOf??today
-  if (typeof topic!=='string' || !topic.trim() || !day(today) || !day(asOf))
+  const today=options.today??hostDate(options.clock?.()), asOf=options.asOf??today
+  if (!nonblank(topic) || !day(today) || !day(asOf))
     throw Error('Provide a topic and use YYYY-MM-DD dates.')
   const cutoff=asOf>today ? today : asOf
   const start=String(Math.max(1,Number(cutoff.slice(0,4))-1)).padStart(4,'0')+'-01-01'
@@ -27,17 +25,12 @@ export function plan(topic,options={}) {
     next:'Select suitable sources for the domain and language. Run the searches only when allowed, inspect hits and record dated decisions. Plans contain no evidence.'}
 }
 
-const direct=a=>{try{return !!a&&[a,realpathSync(a)].some(p=>pathToFileURL(p).href===import.meta.url)}catch{return false}}
-if (direct(process.argv[1])) {
-  try {
-    const [topic,...args]=process.argv.slice(2)
-    const opts={},names=new Map([['--today','today'],['--as-of','asOf']])
-    if (!topic || args.length%2) throw Error('Usage: node plan.mjs "topic" [--as-of YYYY-MM-DD] [--today YYYY-MM-DD]')
-    for (let i=0;i<args.length;i+=2) {
-      const name=names.get(args[i])
-      if(!name || name in opts) throw Error('Invalid or repeated flag '+args[i])
-      opts[name]=args[i+1]
-    }
-    console.log(JSON.stringify(plan(topic,opts),null,2))
-  } catch(err) {console.error(err.message);process.exitCode=1}
-}
+// A learner's own words can contain quotes or shell syntax. Send them by file or standard input.
+const usage='Usage: node plan.mjs --topic-file topic.txt|- | - | "fixed topic" [--as-of YYYY-MM-DD] [--today YYYY-MM-DD]'
+runCLI(import.meta.url, (args,io)=>{
+  const given=args.length && !args[0].startsWith('--') ? args.shift() : undefined
+  const {file,...opts}=readFlags(args,{'--topic-file':'file','--as-of':'asOf','--today':'today'})
+  need((given===undefined)!==(file===undefined), usage)
+  const source=file ?? (given==='-' ? '-' : undefined)
+  return plan(source===undefined ? given : io.readText(source),opts)
+})

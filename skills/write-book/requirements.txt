@@ -1,0 +1,5 @@
+# Python 3.10 or later. book.py (HTML and EPUB) and the check scripts need none of these.
+# PDF output: paper.py and printbook.py. Installs Pillow too.
+reportlab>=4.0.9,<6
+# Tagged PDF structure: Structure.finish in edition.py.
+pypdf>=6.0,<8

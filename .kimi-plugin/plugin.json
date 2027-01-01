@@ -1,7 +1,7 @@
 {
   "name": "dars-studio",
-  "version": "0.12.0",
-  "description": "Learn any subject from its origins to current research. Rebuild ideas with demonstrations, rigorous arguments, real decisions, deep practice and linked prerequisite lessons.",
+  "version": "0.13.0",
+  "description": "Learn a subject in your own language, from the first missing step. Linked prerequisite lessons, worked demonstrations, deep practice and honest review, with illustrated books as PDF, EPUB and HTML.",
   "keywords": [
     "education",
     "tutor",
@@ -14,10 +14,11 @@
     "name": "Zubair Shaikh"
   },
   "homepage": "https://github.com/CodeWithJuber/dars-studio",
+  "license": "MIT",
   "interface": {
     "displayName": "Dars Studio",
     "shortDescription": "Learn a topic, make a book",
-    "longDescription": "Find the first missing step, see why an idea matters, follow its history and test it under changed conditions in your language. Create illustrated course books with linked support and complete solutions. Fifteen specialist briefs and three independent reader levels support deep study. Live research, separate sessions and file exports depend on the host.",
+    "longDescription": "Find the first missing step, see why an idea matters, follow its history and test it under changed conditions in your language. Create illustrated course books with linked support and complete solutions. Books and deep courses can use three reader levels and up to fifteen specialist reviewers, including a Quran-informed review of the teaching design that is on by default and off on request. Live research, separate sessions and file exports depend on the host.",
     "developerName": "Zubair Shaikh"
   },
   "skills": "./skills"

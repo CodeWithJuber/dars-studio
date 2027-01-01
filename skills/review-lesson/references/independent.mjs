@@ -1,6 +1,8 @@
 // A trusted host owns isolation, privacy checks, generation and factual verification.
 // Importing this file makes no calls to a model, filesystem or network.
 import { randomUUID } from 'node:crypto';
+import { bounded, Deadline, isPlain, isPositive, isTimeout, isToken as sessionId, need, nonblank,
+  normQuestion as normalized, own as value, record as exact } from '../../teach-topic/scripts/shared.mjs';
 
 const duties = {
   beginner: 'Assume only the listed starting acts. Read each new symbol or representation aloud. Locate the first unexplained dependency, show where to teach it and name the exact step to return to. Can you start probe one?',
@@ -10,30 +12,16 @@ const duties = {
 const roles = Object.keys(duties);
 const observations = ['understood', 'gap', 'answer', 'boundary', 'edit'];
 const fields = ['id', 'revision', 'role', ...observations, 'verdict'];
-const nonblank = s => typeof s === 'string' && s.trim().length > 0;
-const sessionId = s => nonblank(s) && !/\s/u.test(s);
-const normalized = s => s.normalize('NFKC').toLowerCase().trim().replace(/\s+/gu, ' ').replace(/[?؟]+$/u, '').trim();
-const plain = o => o !== null && typeof o === 'object' &&
-  [Object.prototype, null].includes(Object.getPrototypeOf(o));
 
 // Only own data properties. Never spread or stringify the source object.
-function value(o, k) {
-  const d = Object.getOwnPropertyDescriptor(o, k);
-  if (!d || !Object.hasOwn(d, 'value')) throw new TypeError('Missing or invalid field ' + k);
-  return d.value;
-}
-function exact(o, keys) {
-  if (!plain(o) || Reflect.ownKeys(o).length !== keys.length) throw new TypeError('Invalid record');
-  return Object.fromEntries(keys.map(k => [k, value(o, k)]));
-}
 function sanitize(draft) {
-  if (!plain(draft)) throw new TypeError('Expected a plain draft');
+  need(isPlain(draft), 'Expected a plain draft', TypeError);
   const strings = ['id', 'objective', 'language', 'prior', 'text'];
   const p = Object.fromEntries(strings.map(k => [k, value(draft, k)]));
   p.revision = value(draft, 'revision');
   p.figure = Object.hasOwn(draft, 'figure') ? value(draft, 'figure') : '';
   const q = value(draft, 'questions');
-  if (!Number.isSafeInteger(p.revision) || p.revision < 1 || !strings.every(k => nonblank(p[k])) ||
+  if (!isPositive(p.revision) || !strings.every(k => nonblank(p[k])) ||
       typeof p.figure !== 'string' || !Array.isArray(q) || q.length !== 2) throw new TypeError('Invalid draft');
   p.questions = [value(q, '0'), value(q, '1')];
   if (!p.questions.every(nonblank)) throw new TypeError('Invalid probes');
@@ -65,23 +53,6 @@ function parseReport(raw, p, role) {
     throw new TypeError('Invalid report');
   }
   return r;
-}
-
-class Deadline extends Error {}
-// Share one wall-clock budget across all callbacks and all revisions.
-async function bounded(end, runId, callback) {
-  const remaining = end - performance.now();
-  if (remaining <= 0) throw new Deadline();
-  const control = new AbortController();
-  let timer;
-  const timeout = new Promise((_, reject) => {
-    timer = setTimeout(() => { reject(new Deadline()); control.abort(); }, Math.ceil(remaining));
-  });
-  try {
-    const result = await Promise.race([callback({ runId, signal: control.signal }), timeout]);
-    if (performance.now() >= end) { control.abort(); throw new Deadline(); }
-    return result;
-  } finally { clearTimeout(timer); }
 }
 
 async function collect(p, host, used, round, call) {
@@ -126,7 +97,7 @@ async function collect(p, host, used, round, call) {
 }
 
 export async function reviewIndependent(initial, { host, verify, revise, timeoutMs = 45000 } = {}) {
-  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 600000) throw new RangeError('Invalid timeoutMs');
+  need(isTimeout(timeoutMs), 'Invalid timeoutMs', RangeError);
   const end = performance.now() + timeoutMs;
   const used = new Set([host?.authorSessionId]);
   const history = [];
@@ -136,7 +107,8 @@ export async function reviewIndependent(initial, { host, verify, revise, timeout
   for (let attempt = 0; attempt <= 2; attempt++) {
     draft.questions.forEach(q => priorQuestions.add(normalized(q)));
     const runId = randomUUID();
-    const call = fn => bounded(end, runId, fn);
+    // One wall-clock budget covers all callbacks and all revisions.
+    const call = fn => bounded(signal => fn({ runId, signal }), end - performance.now());
     const round = {
       runId, revision: draft.revision, packet: draft, reports: [], missing: [...roles],
       sessions: roles.map(role => ({ role, state: 'not_started' }))

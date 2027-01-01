@@ -1,7 +1,9 @@
 // All activity below is synthetic. These checks do not measure any person.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { planGuide } from './routes.mjs'
@@ -183,7 +185,7 @@ test('a long chain keeps every interrupted question without recursive calls',()=
   assert.equal(r.remaining,23997)
 })
 
-test('CLI handles the fixture, full guide, saved state, reading errors and wrong flags',()=>{
+test('CLI handles the fixture, full guide, saved state, reading errors and wrong flags',t=>{
   const script=path('walk.mjs'), file=path('walk-example.json')
   const run=(args,input)=>spawnSync(process.execPath,[script,file,...args],{encoding:'utf8',input})
   const first=run(['--lane','book','--limit','2'])
@@ -194,10 +196,23 @@ test('CLI handles the fixture, full guide, saved state, reading errors and wrong
   assert.equal(JSON.parse(prior.stdout).lane,'book')
   const worked=run(['--lane','book','--events','-'],JSON.stringify([evt(s.next,'worked')]))
   assert.equal(JSON.parse(worked.stdout).next.key,'retry:power:double')
+  const stateFile=join(mkdtempSync(join(tmpdir(),'walk-')),'after.json')
+  t.after(()=>rmSync(dirname(stateFile),{recursive:true,force:true}))
+  writeFileSync(stateFile,worked.stdout)
   const again=run(['--state','-','--reopen','study:double','--reason','new check'],worked.stdout)
   assert.equal(JSON.parse(again.stdout).next.key,'study:double')
-  assert.equal(run(['--state','-'],'{').status,1)
-  assert.equal(run(['--mastery']).status,1)
+  const words='The learner wrote: "$(why)"\nand `stopped`.\n'
+  const quoted=run(['--state',stateFile,'--reopen','study:double','--reason-file','-'],words)
+  assert.equal(JSON.parse(quoted.stdout).next.key,'study:double')
+  for(const [args,input,message] of [[['--state','-'],'{',/not valid JSON/],[['--mastery'],'',/unknown option --mastery/],
+    [['--state','-','--events','-'],first.stdout,/only one input/],[['--state','-'],'null',/checkpoint must be an object/],
+    [['--state','-','--reopen','study:double'],worked.stdout,/--reason-file/],
+    [['--state','-','--reopen','study:double','--reason','a','--reason-file',file],worked.stdout,/one of --reason/]]){
+    const r=run(args,input)
+    assert.equal(r.status,1)
+    assert.match(r.stderr,message)
+    assert.match(r.stderr,/^error: [^\n]+\n$/)
+  }
   assert.match(run(['--guide']).stdout,/id="lesson-log"/)
 })
 

@@ -2,6 +2,8 @@
 
 A host can apply these procedures by reading the records. The optional helpers use Node 20+ and Python 3.10+. Start in the plugin root and use a separate working directory for private outputs. Do not send source records or learner work to public services. A clock may differ from the learner's date. Use the actual date from the conversation for live checks.
 
+The quoted topics below are fixed examples. Put a learner's own topic in a file and pass `--topic-file`, by the [safe command rule](../../teach-topic/references/running-helpers.md).
+
 ## 1. Search and locate the first use
 
 ```sh

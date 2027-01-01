@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
 import {compile,jobs,report} from './course.mjs'
 import {fullGuide,walk} from '../../map-prerequisites/references/walk.mjs'
 const get=(file='course')=>JSON.parse(readFileSync(new URL('../references/'+file+'.json',import.meta.url)))
@@ -10,14 +12,18 @@ test('independent inventory catches a whole missing concept or hidden child',()=
  const c=get();c.lessons[0].needs=[];c.lessons[0].foundation='Unconnected';assert.throws(()=>compile(c,o),/Unreached/)
 })
 test('child needs the same historical, visual, rigorous and transfer work as its parent',()=>{
+ const expected={historySource:/History source missing/,reasoning:/Missing .*reasoning/,sources:/Missing .*sources/}
  for(const i of [0,1]) for(const field of ['historySource','history','visual','readout','intervention','misconception','loss','decision','transferAnswer','frontier','reasoning','sources']){
    const c=get();delete c.lessons[i][field]
-   assert.throws(()=>compile(c,o),undefined,field)
+   assert.throws(()=>compile(c,o),expected[field]??RegExp(c.lessons[i].id+' needs '+field+'$'),field)
  }
 })
 test('no blank parent result, repeated visual, unknown first use or missing argument',()=>{
- for(const edit of [l=>l.needs[0].changed='',l=>l.alt=l.visual,l=>l.needs[0].before='later',l=>l.reasoning.splice(1),l=>l.history='TODO',l=>l.probes[0]=l.question]){
-  const c=get();edit(c.lessons[0]);assert.throws(()=>compile(c,o))
+ for(const [edit,message] of [[l=>l.needs[0].changed='',/needs changed/],[l=>l.alt=l.visual,/repeated evidence in .* explanation/],
+   [l=>l.needs[0].before='later',/Unknown first use later/],[l=>l.reasoning.splice(1),/Missing intermediate step/],
+   [l=>l.history='TODO',/needs history/],[l=>l.loss='Same as above',/needs loss/],[l=>l.loss='???',/needs loss/],
+   [l=>l.loss='a\u2028b',/needs loss/],[l=>l.probes[0]=l.question,/repeated evidence in .* assessment/]]){
+  const c=get();edit(c.lessons[0]);assert.throws(()=>compile(c,o),message)
  }
 })
 test('construction before the first contested move, link back and answers at the end',()=>{
@@ -69,8 +75,36 @@ test('future and impossible dates fail, missing evidence is visible even in a fu
 test('exposed probes and copied answer text stay out of blind dispatch',()=>{
  const c=get()
  c.lessons[1].alt=c.lessons[0].probes[1]
- assert.throws(()=>jobs(c,c.root,o))
+ assert.throws(()=>jobs(c,c.root,o),/Support repeats a key or probe/)
  const e=get()
  e.lessons[0].prior=e.lessons[0].answer
- assert.throws(()=>jobs(e,e.root,o))
+ assert.throws(()=>jobs(e,e.root,o),/Key or probe appears in teaching text/)
+})
+
+test('a report reads the clock once, so midnight cannot split the course from its research',()=>{
+ const c=get(),research=JSON.parse(readFileSync(new URL('../../research-topic/references/example.json',import.meta.url)))
+ c.asOf='2026-12-29'
+ research.units.push({id:'double',question:'How?',at:'start'})
+ c.research={double:research}
+ // Each further reading would be a day later.
+ let reads=0
+ const clock=()=>new Date(2026,11,29+reads++,23,59,59)
+ const late=report(c,{clock})
+ assert.equal(reads,1)
+ assert.deepEqual(late,report(c,{today:'2026-12-29'}))
+})
+test('CLI takes standard input, keeps Markdown for read and reports bad input in one line',()=>{
+ const script=fileURLToPath(new URL('./course.mjs',import.meta.url)),input=JSON.stringify(get())
+ const run=(args,stdin=input)=>spawnSync(process.execPath,[script,...args],{encoding:'utf8',input:stdin})
+ assert.equal(JSON.parse(run(['check','-','-',o.today]).stdout).status,'draft-only')
+ assert.match(run(['read','-','-',o.today]).stdout,/^# [^\n]+#lesson-log-count/)
+ assert.equal(JSON.parse(run(['jobs','-','log-count',o.today]).stdout).specialistJobs.length,15)
+ for(const [args,stdin,message] of [[[],'',/Usage/],[['check','-','-','soon'],input,/calendar/],[['check','-'],'[',/not valid JSON/],
+  [['jobs','-','nope',o.today],input,/Choose a concept/]]){
+  const r=run(args,stdin)
+  assert.equal(r.status,2)
+  assert.equal(r.stdout,'')
+  assert.match(r.stderr,message)
+  assert.match(r.stderr,/^error: [^\n]+\n$/)
+ }
 })

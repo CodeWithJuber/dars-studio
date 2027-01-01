@@ -3,7 +3,7 @@ from html import escape
 from math import isfinite
 ink='#192954';red='#B73521';blue='#126962';cream='#fff0ce';white='#ffffff'
 def scene(b):
-    t=b['kind'];sh=[]
+    t=b.get('kind');sh=[]
     def rect(x,y,w,h,c,edge=ink):sh.append(('rect',x,y,w,h,c,edge))
     def line(x,y,x2,y2,c=ink,th=2):sh.append(('line',x,y,x2,y2,c,th))
     def txt(x,y,s,c=ink,z=20):sh.append(('text',x,y,str(s),c,z))
@@ -14,7 +14,9 @@ def scene(b):
             'changed':[['1/3',[2,2,2]],['1/4',[3,3,3,3]]],
         }.get(t,b.get('rows'))
         if not isinstance(rows,list) or not 1<=len(rows)<=5:raise ValueError('bars need 1 to 5 rows')
-        for label,parts in rows:
+        for row in rows:
+            if not isinstance(row,(list,tuple)) or len(row)!=2:raise ValueError('each bar row is a label and its segments')
+            label,parts=row
             if not isinstance(label,str) or len(label)>5 or not isinstance(parts,list) or not 1<=len(parts)<=9 or not all(type(n) in (int,float) and isfinite(n) and n>0 for n in parts):raise ValueError('invalid bar data')
         largest=max(sum(r[1]) for r in rows)
         for k,(lab,parts) in enumerate(rows):
@@ -48,6 +50,7 @@ def scene(b):
     return (480,height,sh)
 def svg(b):
     w,h,sh=scene(b)
+    if not isinstance(b.get('alt'),str) or not b['alt'].strip():raise ValueError('figure needs alt text')
     alt=escape(b['alt']);s=f'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{alt}" viewBox="0 0 {w} {h}" width="{w}" height="{h}" direction="ltr"><title>{alt}</title>'
     for kind,x,y,*a in sh:
         if kind=='line':s+=f'<line x1="{x}" y1="{y}" x2="{a[0]}" y2="{a[1]}" stroke="{a[2]}" stroke-width="{a[3]}"/>'

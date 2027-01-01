@@ -1,13 +1,13 @@
 ---
 name: map-prerequisites
-description: "Recursively unpack what X needs from Y and Z. Make each dependency a separate sourced mini-lesson with two-way navigation, a concrete retry and a safe way to resolve loops."
+description: "Work out what an idea depends on and build each missing piece as its own short lesson with a way back to the exact step. Use when a step assumes something untaught, or someone asks what to learn first or for a learning path. Do not use to teach the topic itself (teach-topic)."
 ---
 # Build a route that works both ways
 
 For every deep route use [walk and resume](references/walk.md) from the start, with [concept-level coverage](../master-a-topic/references/depth.md). A fresh planning call cannot resume an interrupted lesson by itself. Save the working position within the task and process the next window. Return to each interrupted parent independently even when a child was shared. The older route preview remains available for small outlines.
 
 
-Start with a precise question X and the actual step where the reader needs help. Rehearse every transition, including diagrams, conventions, units and tacit operations. Would a reader need Y to perform this step on their own? If yes, ask the same question of Y. A short name for Y cannot stand in for the teaching.
+Start with a precise question X and the actual step where the reader needs help. Rehearse every transition, including diagrams, conventions, units and tacit operations. Would a reader need Y to perform this step on their own? If yes, ask the same question of Y. Stop descending, or gloss instead of teaching, by the [depth rule](../teach-topic/references/routing.md#decide-how-far-down-to-go). A short name for Y cannot stand in for the teaching.
 
 ## Make every dependency usable
 

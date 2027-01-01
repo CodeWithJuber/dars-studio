@@ -12,6 +12,8 @@ node routes.mjs guide.json > guide.md
 node --test routes.test.mjs
 ```
 
+The `node --test` line needs a checkout of the repository. The release zips leave the tests out.
+
 Use a new output path. Shell redirection can truncate a file before validation runs. A single `-` reads standard input. An ES module can import `planGuide(data)`, `renderGuide(data)` and `defaultLabels`. The first two return a plan object and a Markdown string respectively. Invalid input throws.
 
 Open the result in a Markdown reader that keeps HTML anchors and same-document links. Try the longest route and each shared return in the intended viewer. If it strips anchors, use titles and the printed return questions. In conversation, keep the same questions on a return stack. No script is necessary.
@@ -29,7 +31,7 @@ Use a single line of plain text for each string. Preserve the learner’s langua
 | `version` | Optional positive integer, default 1. Use a single meaning and version per ID. Revisit dependent tasks after a change. |
 | `steps`, `example` | At least two strings describing actions and reasons, then a worked example with intermediate results. |
 | `check`, `transfer` | A short attempt and a distinct task in a new context. Optional `answer` and `transferAnswer` go in a key at the end. |
-| `sources` | At least one object with `title`, `locator` and `type`. Give a page, section, timestamp or specific derivation, and say what kind of evidence it is. A source may include an absolute HTTP or HTTPS `url` without credentials. |
+| `sources` | At least one object with `title`, `locator` and `type`. Give a page, section, timestamp or specific derivation, and say what kind of evidence it is. A source may include an absolute HTTPS `url` without credentials. |
 | `links` | An array, empty at a leaf. Each entry has a target ID `to`, a `kind`, a reason `why` and a verbatim `resume` question. Optional `step` places the question immediately before that step, counting from 1. Otherwise it appears before the walkthrough. Use each target once per parent. |
 
 Use `required` for a skill essential to the selected method. The other kinds are `useful`, `alternative` and `enrichment`. If a learner selects an alternative, revise the required links to match that method before regenerating the guide. A required link inside an optional branch applies locally to that question.

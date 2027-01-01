@@ -1,5 +1,9 @@
 """Validate links between concept records, printed pages and independent reviews."""
-from urllib.parse import urlparse
+from pathlib import Path
+import sys
+ROOT_DIR=str(Path(__file__).resolve().parent)
+if ROOT_DIR not in sys.path:sys.path.insert(0,ROOT_DIR)
+from book import https_url
 
 ROLES = ('beginner','intermediate','advanced')
 PAGES = ('history','lesson','diagram','proof','question','solution')
@@ -23,8 +27,7 @@ def audit_topics(rows, chapters, pages, expected_ids=None, expected_chapters=Non
         seen.add(r['id'])
         covered.add(r['chapter'])
         places[r['id']]=r['chapter']
-        u=urlparse(r['url'])
-        need(u.scheme=='https' and u.hostname,'check source URL')
+        https_url(r['url'],'check source URL '+r['id'])
         p=r['pages']
         need(all(type(p.get(k)) is int and 1<=p[k]<=pages for k in PAGES),'bad page')
         need(p['lesson']<=p['proof']<=p['question']<p['solution'],'check reading order')

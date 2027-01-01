@@ -6,22 +6,23 @@
     "defaultPrompt": [
       "Maths Roman Hinglish mein bilkul shuru se sikhao. Har section ke liye alag reader reviews karo.",
       "Teach me how a web request works in English. Let me test out of things I know.",
-      "Make an illustrated textbook with an opening story, precise diagrams, end-of-topic exercises and full solutions at the back. Export PDF, EPUB and HTML."
+      "Make an illustrated textbook with diagrams, exercises and full solutions at the back. Export PDF, EPUB and HTML."
     ],
     "developerName": "Zubair Shaikh",
     "displayName": "Dars Studio",
     "logo": "./assets/dars.svg",
-    "longDescription": "Find the first missing step, see why an idea matters, follow its history and test it under changed conditions in your language. Create illustrated course books with linked support and complete solutions. Fifteen specialist briefs and three independent reader levels support deep study. Live research, separate sessions and file exports depend on the host.",
+    "longDescription": "Find the first missing step, see why an idea matters, follow its history and test it under changed conditions in your language. Create illustrated course books with linked support and complete solutions. Books and deep courses can use three reader levels and up to fifteen specialist reviewers, including a Quran-informed review of the teaching design that is on by default and off on request. Live research, separate sessions and file exports depend on the host.",
     "shortDescription": "Learn a topic, make a book"
   },
   "name": "dars-studio",
-  "version": "0.12.0",
-  "description": "Learn any subject from its origins to current research. Rebuild ideas with demonstrations, rigorous arguments, real decisions, deep practice and linked prerequisite lessons.",
+  "version": "0.13.0",
+  "description": "Learn a subject in your own language, from the first missing step. Linked prerequisite lessons, worked demonstrations, deep practice and honest review, with illustrated books as PDF, EPUB and HTML.",
   "author": {
     "name": "Zubair Shaikh"
   },
   "homepage": "https://github.com/CodeWithJuber/dars-studio",
   "repository": "https://github.com/CodeWithJuber/dars-studio",
+  "license": "MIT",
   "keywords": [
     "education",
     "tutor",

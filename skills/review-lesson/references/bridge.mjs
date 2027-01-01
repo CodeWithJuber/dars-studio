@@ -1,5 +1,6 @@
 // A host supplies generation, editorial verification and revision. Nothing is sent by default.
 import {readFileSync} from 'node:fs';
+import {isObject,nonblank} from '../../teach-topic/scripts/shared.mjs';
 import {packets,roles} from '../../teach-topic/scripts/core.mjs';
 import {reviewChapter} from './review.mjs';
 const fields=['id','revision','role','understood','gap','answer','boundary','edit','verdict'];
@@ -20,8 +21,8 @@ function one(packet){
 export function readerJobs(draft){ return packets(draft).map(one); }
 export function parseReport(raw,packet){
  let r=typeof raw==='string'?JSON.parse(raw):raw;
- if(!r||typeof r!=='object'||Array.isArray(r)||Object.keys(r).some(k=>!fields.includes(k))||
-    fields.some(k=>k!=='revision'&&(typeof r[k]!=='string'||!r[k].trim()))||
+ if(!isObject(r)||Object.keys(r).some(k=>!fields.includes(k))||
+    fields.some(k=>k!=='revision'&&!nonblank(r[k]))||
     r.role!==packet.role||r.id!==packet.id||r.revision!==packet.revision||
     !['READY','REVISE'].includes(r.verdict))throw Error('Invalid or stale reader reply');
  return structuredClone(r);

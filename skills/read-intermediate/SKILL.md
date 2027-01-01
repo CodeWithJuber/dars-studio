@@ -1,6 +1,6 @@
 ---
 name: read-intermediate
-description: "Read a supplied teaching draft as a practiced learner and report grounded understanding and obstacles for the intermediate review."
+description: "Dispatch only. Use when review-lesson starts the intermediate reader in a fresh context with a frozen packet. It looks for answers that can be copied without being able to transfer the idea. Do not use for a user request. Use review-lesson, which keeps the answer key away from readers."
 ---
 # Intermediate AI reader
 

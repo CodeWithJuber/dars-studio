@@ -8,7 +8,7 @@ See the [illustrative packet](example.json). Its date is a fixed fixture. Replac
 
 - Use exactly the fields shown. The eight shared reader fields are id, revision, language, objective, prior, text, figure and questions. Use an opaque id and positive integer revision. The two new questions require reconstruction of a difficult step and a change that could invalidate a memorized rule.
 - Add scope, routes including exact interrupted questions, and sources with visible locators, dates, versions or explicit gaps. These are nonempty strings. Set asOf to the user's historical cutoff or today's date in the learner's context, formatted YYYY-MM-DD. A future cutoff cannot license future findings. Track access dates separately.
-- For this edition’s requested internal pedagogical review use quran=true. Set it to false on opt-out or a different requested frame. Never infer beliefs. Include an accessible description in figure. For a diagram include the exact render's digest in figure. A trusted host may present that same cleared visual directly with the assignment. Verify that the bytes match. Leave render-specific review pending when no render was seen.
+- Set quran=true for the Quran-informed design review, which is on by default and [announced to the user](../../review-lesson/references/tiers.md#the-quran-informed-design-review). Set it to false on opt-out or a different requested frame. Never infer beliefs. The flag stays in the packet and in any course file you save, so share the finished lesson instead of those files if the choice is private. Include an accessible description in figure. For a diagram include the exact render's digest in figure. A trusted host may present that same cleared visual directly with the assignment. Verify that the bytes match. Leave render-specific review pending when no render was seen.
 - Remove grading hints, learner identity, author explanations, hidden keys and peer feedback. Worked teaching examples remain visible. The helper rejects extra fields, duplicated probes, simple verbatim reuse and some leak labels. A coordinator must still inspect every field, image and implicit hint. Reject duplicate JSON keys before ingestion.
 
 ## Manual dispatch
@@ -19,6 +19,15 @@ From the specialist-review directory run the following with a fresh output direc
 node scripts/specialists.mjs prepare references/example.json prepared-roles
 node --test scripts/specialists.test.mjs
 ```
+
+To run a [chosen panel](../../review-lesson/references/tiers.md#the-tier-2-panel) instead of every role, name the roles and give the same list to both commands. The `quran` flag in the packet decides that one review, so leave it out of the list.
+
+```sh
+node scripts/specialists.mjs prepare packet.json prepared-roles --roles intuition,prerequisites,doubts,language,theory,rigor,research,assessment
+node scripts/specialists.mjs reconcile packet.json private-ledger.json --roles intuition,prerequisites,doubts,language,theory,rigor,research,assessment
+```
+
+The `node --test` line needs a checkout of the repository. The release zips leave the tests out.
 
 Each task file contains role, taskHash, system and user. The digest binds the role instructions and frozen packet. Send only one system and user pair per fresh isolated context. A task file or simulated reply is never evidence of an actual session. If only one message is available, delimit the role brief from untrusted data. Withhold the private key, ledger, other assignments and prior results.
 
@@ -39,7 +48,7 @@ Each report quotes a short exact anchor from text, figure, routes or a probe. Pr
 node scripts/specialists.mjs reconcile packet.json private-ledger.json
 ```
 
-Exit code 1 means invalid input or receipt. Code 2 means a pending check or mandatory repair. REVIEW_PENDING lists missing or uncertain work. REVISE takes precedence while preserving pending checks. Code 0 and VERIFY_RECORDS mean that the supplied records are structurally consistent and ready for provenance and subject verification. These statuses confer no certification. Detecting replay of unchanged records requires the host's history. Never publish private ledgers.
+Exit code 1 means invalid input or receipt. Code 2 means a pending check or mandatory repair. REVIEW_PENDING lists missing or uncertain work. REVISE takes precedence while preserving pending checks. Code 0 and VERIFY_RECORDS mean that the supplied records are structurally consistent and ready for provenance and subject verification. The result also gives `roles` and `scope`, which is `full` or `selected`. Never report a `selected` result as the full panel. These statuses confer no certification. Detecting replay of unchanged records requires the host's history. Never publish private ledgers.
 
 ## Optional host callbacks
 

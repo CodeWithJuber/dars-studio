@@ -51,13 +51,15 @@ Record the potential failure, where it first appears, the two outcomes a learner
 
 ## Running and interpreting the audit
 
-From the research-topic skill directory run the following with Node 18 or later. The search planner returns text assignments. The host or researcher carries them out using available tools. Do not execute generated queries as shell commands.
+From the research-topic skill directory run the following with Node 20 or later. The search planner returns text assignments. The host or researcher carries them out using available tools. Do not execute generated queries as shell commands. Write the topic to a file first, or pass `-` and send it on standard input, by the [safe command rule](../../teach-topic/references/running-helpers.md).
 
 ```sh
-node scripts/plan.mjs "How does translation change a poem?"
+node scripts/plan.mjs --topic-file topic.txt
 node scripts/audit.mjs references/example.json --as-of 2026-12-29 --today 2026-12-29
 node --test scripts/audit.test.mjs
 ```
+
+The `node --test` line needs a checkout of the repository. The release zips leave the tests out.
 
 Only the fixture replay above fixes the inspection clock. For live use, omit dates to use the local clock or pass the actual host date with `--today` in the user's timezone. For a historical horizon add `--as-of`. The planner suggests a recent search interval and a full-history pass. Adapt the interval and query language to the field. It never retrieves content or authorizes any operation. A historical view should cite an edition available by the requested horizon. Place later historiography in a separate retrospective record.
 

@@ -1,11 +1,11 @@
 {
-  "version": "0.12.0",
+  "version": "0.13.0",
   "entry": "teach-topic",
   "roles": [
     {
       "id": "teach-topic",
       "title": "Tutor",
-      "description": "Teach any topic from a question, example, link, paper, file, image, code or other accessible input. Build separate linked lessons for hidden prerequisites and repair confusion in the learner’s language.",
+      "description": "Teach any topic from a question, example, link, paper, file, image or code, in the learner's language. Use when someone wants to learn, asks why or how, is stuck, or says zero se sikhao. This is the default entry. Do not use for a full subject or research depth (master-a-topic), a book file (write-book), or marking a learner's answer (check-learning).",
       "summary": "Start or resume any subject in the learner’s language.",
       "output": "A relevant first lesson, a visible route to the goal and one next action.",
       "kind": "workflow",
@@ -14,7 +14,7 @@
     {
       "id": "map-prerequisites",
       "title": "Curriculum planner",
-      "description": "Recursively unpack what X needs from Y and Z. Make each dependency a separate sourced mini-lesson with two-way navigation, a concrete retry and a safe way to resolve loops.",
+      "description": "Work out what an idea depends on and build each missing piece as its own short lesson with a way back to the exact step. Use when a step assumes something untaught, or someone asks what to learn first or for a learning path. Do not use to teach the topic itself (teach-topic).",
       "summary": "Find the smallest missing foundation and keep a route back.",
       "output": "Separate sourced lessons, interrupted steps, linked returns and open dependencies.",
       "kind": "workflow",
@@ -23,7 +23,7 @@
     {
       "id": "verify-material",
       "title": "Verifier",
-      "description": "Check teaching claims, worked solutions, sources, translations, references and optional Quranic reflection before releasing a lesson or book.",
+      "description": "Check facts, worked solutions, sources, translations and references in teaching material. Use when asked if a lesson, answer key or citation is correct, and before release. Do not use to test whether the explanation is understandable (review-lesson) or to gather new research (research-topic).",
       "summary": "Check claims, reasoning, solutions and ethical framing.",
       "output": "Evidence, counterexamples, confirmed scope and unresolved claims.",
       "kind": "workflow",
@@ -32,7 +32,7 @@
     {
       "id": "design-exercises",
       "title": "Exercise author",
-      "description": "After every teaching unit, create deep questions first, optional hints second and fully checked step-by-step solutions later, with error diagnosis and transfer.",
+      "description": "Write practice for a taught unit: a short check, a deeper task, optional hints, and full solutions kept separate. Use when someone asks for exercises, a quiz, a worksheet, a test paper or revision practice. Do not use to mark a learner's answers (check-learning).",
       "summary": "Write deep practice and a separate, complete solution key.",
       "output": "Questions before hints and checked solutions with stable item IDs.",
       "kind": "workflow",
@@ -41,7 +41,7 @@
     {
       "id": "read-beginner",
       "title": "Beginner reader",
-      "description": "Read a supplied teaching draft as a newcomer and report grounded understanding and obstacles for the beginner review.",
+      "description": "Dispatch only. Use when review-lesson starts the beginner reader in a fresh context with a frozen packet. It looks for the first word or step a newcomer cannot follow. Do not use for a user request. Use review-lesson, which keeps the answer key away from readers.",
       "summary": "Find the first unexplained word, symbol or missing step.",
       "output": "One beginner report tied to the frozen text and both probes.",
       "kind": "reader",
@@ -50,7 +50,7 @@
     {
       "id": "read-intermediate",
       "title": "Intermediate reader",
-      "description": "Read a supplied teaching draft as a practiced learner and report grounded understanding and obstacles for the intermediate review.",
+      "description": "Dispatch only. Use when review-lesson starts the intermediate reader in a fresh context with a frozen packet. It looks for answers that can be copied without being able to transfer the idea. Do not use for a user request. Use review-lesson, which keeps the answer key away from readers.",
       "summary": "Test transfer to a new situation and identify useful hints.",
       "output": "One intermediate report with a changed context and one plausible error.",
       "kind": "reader",
@@ -59,7 +59,7 @@
     {
       "id": "read-advanced",
       "title": "Advanced reader",
-      "description": "Read a supplied teaching draft as an experienced reader and report grounded understanding and obstacles for the advanced review.",
+      "description": "Dispatch only. Use when review-lesson starts the advanced reader in a fresh context with a frozen packet. It looks for a counterexample, missing condition or overclaim. Do not use for a user request. Use review-lesson, which keeps the answer key away from readers.",
       "summary": "Check exceptions, limits, assumptions and diagram accuracy.",
       "output": "One advanced report with a precise boundary or counterexample.",
       "kind": "reader",
@@ -68,7 +68,7 @@
     {
       "id": "review-lesson",
       "title": "Review editor",
-      "description": "Coordinate independent beginner, intermediate and advanced readers of a lesson, prerequisite or chapter. Check exact coverage and evidence, repair the earliest gap, then retest.",
+      "description": "Test whether a finished lesson or chapter can be understood, using separate beginner, intermediate and advanced AI readers, then repair and retest. Use when someone asks to review a draft, and before a lesson is given to others. It picks the review tier. Do not use for fact checking (verify-material) or a learner's own answers (check-learning).",
       "summary": "Check actual independent runs, both probes and the hardest step before signoff.",
       "output": "A revision-specific decision, unresolved items and verified corrections.",
       "kind": "workflow",
@@ -77,7 +77,7 @@
     {
       "id": "check-learning",
       "title": "Learning assessor",
-      "description": "Evaluate an actual learner's explanation and fresh application, diagnose a gap, give a hint or schedule an optional later check.",
+      "description": "Assess what a real learner wrote, said or did, find the gap, give the smallest hint and plan a later check. Use when a learner submits an answer, says test me, returns after a break, or wants spaced review. Do not use for AI readers or for reviewing a draft (review-lesson).",
       "summary": "Distinguish independent work from practice and help.",
       "output": "Evidence for a real attempt and the smallest useful next step.",
       "kind": "workflow",
@@ -86,7 +86,7 @@
     {
       "id": "write-book",
       "title": "Book editor",
-      "description": "Write and typeset readable illustrated textbooks, technical books or study guides from a topic and language. Produce a paginated PDF, a reflowable EPUB and a responsive browser edition with exercises and a separate answer key.",
+      "description": "Write and typeset an illustrated textbook, technical book or study guide as PDF, EPUB and HTML, with exercises and a separate answer key. Use when the result should be a book, booklet, course file or printable guide. Do not use for teaching in chat (teach-topic) or for planning a subject without a file (master-a-topic).",
       "summary": "Write and typeset illustrated digital and print textbooks.",
       "output": "A continuous manuscript, illustrations, end exercises and verified editions.",
       "kind": "workflow",
@@ -95,7 +95,7 @@
     {
       "id": "master-a-topic",
       "title": "Deep study",
-      "description": "Use for deep learning, from zero to research, missing intuition, a full subject or any textbook. Audit each idea and prerequisite, demonstrate why it exists, test a changed case, and return to the exact point where the learner got stuck.",
+      "description": "Plan and teach a whole subject or one hard idea in depth, from first actions to current research, closing every hidden prerequisite. Use when the request says deep, complete, from zero to expert, or research level, or when an idea stays unclear after normal teaching. Do not use for a single question (teach-topic) or for typesetting (write-book).",
       "summary": "Trace a full subject one idea at a time.",
       "output": "A dated inventory, learner-facing construction and tested return path.",
       "kind": "workflow",
@@ -104,7 +104,7 @@
     {
       "id": "research-topic",
       "title": "Research editor",
-      "description": "Research a deep lesson, prerequisite or entire book from documented origins to the current frontier. Trace evidence and disputes, compare teaching resources, and anticipate misconceptions before drafting in any field.",
+      "description": "Research a subject for teaching, from documented origins to current work, with checked sources, disputes and known misconceptions. Use before drafting a deep lesson or book, or when asked where an idea came from or what is current. Do not use to check a finished draft (verify-material).",
       "summary": "Trace origins and inspect current evidence.",
       "output": "A dated record of claims, explanations, doubts and open sources.",
       "kind": "workflow",
@@ -113,7 +113,7 @@
     {
       "id": "specialist-review",
       "title": "Specialist review coordinator",
-      "description": "Use for deep lessons, books, important prerequisites or repeated confusion in any subject. Dispatch separate expert reviewers for intuition, visuals, likely doubts, human learning, language, teaching, history, current evidence, theory, applications, dependencies, explanatory media, assessment, rigorous objections and optional Quranic pedagogy.",
+      "description": "Run named expert reviewers on a book, a course or an explanation that still fails after a reader review. Use when review-lesson selects Tier 2 or someone asks for specialist reviewers. Includes a Quran-informed teaching-design review by default, off on request. Do not use for a normal lesson or as the first review (review-lesson).",
       "summary": "Assign one independent brief per teaching question.",
       "output": "Scoped reports, revision needs and pending checks.",
       "kind": "workflow",

@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'write-book'/'scripts'
 from concept_check import audit_topics
 class Cases(unittest.TestCase):
     def test_math(self):
-        terms=json.loads((Path(__file__).parent.parent/'references'/'math-watch.json').read_text())
+        terms=json.loads((Path(__file__).parent.parent/'references'/'math-watch.json').read_text(encoding='utf-8'))
         r=scan(terms,['√2, √3','Circle circumference C = πd','ln and log₂','base e and 2.71828'])
         self.assertEqual([r['concepts'][k]['first']['page']for k in ['square-root','circle-ratio','logarithm','natural-base']],[1,2,3,4])
     def test_language(self):

@@ -10,9 +10,13 @@ author and store listing text. Standard library only, Python 3.10 or later.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import os
+import posixpath
 import re
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -24,6 +28,9 @@ SOURCE_KEYS = {"$schema", "name", "version", "description", "author", "homepage"
                "repository", "license", "keywords", "extensions"}
 PLUGIN_NAME_RE = re.compile(r"^(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$")
 MAX_DEFAULT_PROMPTS = 3
+SEMVER_RE = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$")
+
+LISTING_KEYS = ("displayName", "shortDescription", "longDescription", "developerName", "category", "logo")
 
 # Agent Skills limits (agentskills.io specification).
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -33,7 +40,7 @@ DESCRIPTION_MAX = 1024
 # Files that travel with the plugin. Everything else in the repository is tooling.
 PLUGIN_PATHS = [
     "plugin.json", ".claude-plugin", ".codex-plugin", ".kimi-plugin", ".cursor-plugin", ".agents",
-    "gemini-extension.json", CONTEXT_FILE, "README.md", "assets", "skills",
+    "gemini-extension.json", CONTEXT_FILE, "README.md", "CHANGELOG.md", "LICENSE", "assets", "skills",
 ]
 # What a chat product can read: prose and data. Code, fonts and art stay out.
 CHAT_SUFFIXES = {".md", ".json"}
@@ -46,11 +53,59 @@ GEMINI_APP_ACCEPTS = {
 # Operating-system and interpreter leftovers. Claude and Gemini both refuse an upload that holds them.
 JUNK_NAMES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 JUNK_SUFFIXES = {".pyc", ".pyo"}
+# Names that usually hold a secret or a learner's private record. One of these stops the build.
+PRIVATE_NAME_RE = re.compile(
+    r"^(\.env(\..*)?|\.npmrc|\.netrc|\.pypirc|id_(rsa|dsa|ecdsa|ed25519)(\..*)?|.*\.(pem|key|p12|pfx|jks|keystore)"
+    r"|.*(credential|secret|password|private[-_.]?(key|ledger)|service[-_.]?account).*"
+    r"|checkpoint.*\.json)$", re.IGNORECASE)
+PRIVATE_TEXT_RE = re.compile(
+    rb"-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36,}\b"
+    rb"|\bgithub_pat_[A-Za-z0-9_]{50,}|\bsk-[A-Za-z0-9_-]{32,}|\bAIza[0-9A-Za-z_-]{35}\b|\bxox[abprs]-[A-Za-z0-9-]{20,}")
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 
 
+class PackageError(Exception):
+    """A problem in the package files, shown as one FAIL line."""
+
+
+def read_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise PackageError(f"{name_of(path)}: missing") from None
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        raise PackageError(f"{name_of(path)}: not valid JSON, {error}") from None
+
+
+def name_of(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
+
+
+def write_text(path: Path, text: str) -> None:
+    """Replace a file in one step, so an interrupted run never leaves half a manifest."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, temp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8", newline="\n") as out:
+            out.write(text)
+        os.chmod(temp, 0o644)
+        os.replace(temp, path)
+    except BaseException:
+        Path(temp).unlink(missing_ok=True)
+        raise
+
+
 def source() -> dict:
-    return json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+    src = read_json(ROOT / "plugin.json")
+    try:
+        for value in (src["name"], src["version"], src["description"], src["author"]["name"],
+                      *(listing(src)[key] for key in LISTING_KEYS)):
+            if not isinstance(value, str) or not value.strip():
+                raise TypeError
+    except (KeyError, TypeError, AttributeError):
+        raise PackageError("plugin.json: needs name, version, description, author.name and the com.openai listing with "
+                           + ", ".join(LISTING_KEYS)) from None
+    return src
 
 
 def skills() -> list[Path]:
@@ -59,7 +114,7 @@ def skills() -> list[Path]:
 
 def frontmatter(skill: Path) -> dict[str, str]:
     """Read the flat `key: value` header. Values are bare or JSON-quoted strings."""
-    lines = (skill / "SKILL.md").read_text(encoding="utf-8").split("\n")
+    lines = (skill / "SKILL.md").read_text(encoding="utf-8").splitlines()
     if not lines or lines[0].strip() != "---":
         raise ValueError(f"{skill.name}: SKILL.md must start with ---")
     out: dict[str, str] = {}
@@ -67,10 +122,13 @@ def frontmatter(skill: Path) -> dict[str, str]:
         if line.strip() == "---":
             return out
         key, sep, value = line.partition(":")
-        if not sep or not key.strip() or line[0] in " \t":
+        if not sep or not key.strip() or line[0] in " \t" or key.strip() in out:
             raise ValueError(f"{skill.name}: keep the header to flat `key: value` lines, got {line!r}")
         value = value.strip()
-        out[key.strip()] = json.loads(value) if value.startswith('"') else value
+        try:
+            out[key.strip()] = json.loads(value) if value.startswith('"') else value
+        except json.JSONDecodeError:
+            raise ValueError(f"{skill.name}: {key.strip()} has a broken quoted string") from None
     raise ValueError(f"{skill.name}: SKILL.md header has no closing ---")
 
 
@@ -203,34 +261,30 @@ def render(data: dict) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
-VERSION_LINE_RE = re.compile(r'^(\s*"version"\s*:\s*)"[^"]*"', re.MULTILINE)
+ROLES = "skills/teach-topic/references/roles.json"
 
 
-def stamped() -> list[Path]:
-    """Role directories that repeat the plugin version in a top-level "version" string."""
-    out = []
-    for path in sorted((ROOT / "skills").glob("*/references/roles.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(data, dict) and isinstance(data.get("version"), str):
-            out.append(path)
-    return out
+def expected_roles(src: dict) -> dict:
+    """The role list repeats the plugin version and each skill's own description."""
+    roles = read_json(ROOT / ROLES)
+    described = {skill.name: frontmatter(skill).get("description", "") for skill in skills()}
+    return {**roles, "version": src["version"], "roles": [
+        {**role, "description": described.get(role["id"], role["description"])} for role in roles["roles"]]}
+
+
+def generated(src: dict) -> dict[str, dict]:
+    return {**{rel: make(src) for rel, make in MANIFESTS.items()}, ROLES: expected_roles(src)}
 
 
 def sync() -> int:
-    src = source()
-    for rel, make in MANIFESTS.items():
+    # Everything is computed before the first write, so a bad source changes nothing.
+    texts = {rel: render(data) for rel, data in generated(source()).items()}
+    for rel, text in texts.items():
         path = ROOT / rel
-        path.parent.mkdir(parents=True, exist_ok=True)
-        text = render(make(src))
         changed = not path.exists() or path.read_text(encoding="utf-8") != text
-        path.write_text(text, encoding="utf-8")
+        if changed:
+            write_text(path, text)
         print(("wrote  " if changed else "same   ") + rel)
-    for path in stamped():
-        old = path.read_text(encoding="utf-8")
-        # Only the first match: the top-level key comes first in these files, and the layout stays as written.
-        text = VERSION_LINE_RE.sub(lambda m: m.group(1) + json.dumps(src["version"]), old, count=1)
-        path.write_text(text, encoding="utf-8")
-        print(("wrote  " if text != old else "same   ") + path.relative_to(ROOT).as_posix())
     return 0
 
 
@@ -248,6 +302,10 @@ def problems() -> list[str]:
     src = source()
     found: list[str] = []
 
+    if not SEMVER_RE.match(src["version"]):
+        found.append(f"plugin.json: version {src['version']!r} is not a semantic version such as 1.2.3")
+    if "license" not in src or not (ROOT / "LICENSE").is_file():
+        found.append("plugin.json: needs a license id and a LICENSE file beside it")
     extra = sorted(set(src) - SOURCE_KEYS)
     if extra:
         found.append(f"plugin.json: keys {extra} are outside the agent-plugins schema, move them under extensions")
@@ -260,12 +318,12 @@ def problems() -> list[str]:
         if key in listing(src) and not (ROOT / listing(src)[key]).is_file():
             found.append(f"plugin.json: {key} points at missing {listing(src)[key]}")
 
-    for rel, make in MANIFESTS.items():
+    for rel, data in generated(src).items():
         path = ROOT / rel
         if not path.exists():
             found.append(f"{rel}: missing, run `python3 tools/package.py sync`")
-        elif json.loads(path.read_text(encoding="utf-8")) != make(src):
-            found.append(f"{rel}: out of step with plugin.json, run `python3 tools/package.py sync`")
+        elif read_json(path) != data:
+            found.append(f"{rel}: out of step with plugin.json or a skill, run `python3 tools/package.py sync`")
 
     names = set()
     for skill in skills():
@@ -295,21 +353,67 @@ def problems() -> list[str]:
             elif not path.is_relative_to(ROOT / "skills"):
                 found.append(f"{doc.relative_to(ROOT)}: link to {target} leaves the skills folder")
 
-    for roles in sorted((ROOT / "skills").glob("*/references/roles.json")):
-        data = json.loads(roles.read_text(encoding="utf-8"))
-        rel = roles.relative_to(ROOT)
-        if not isinstance(data, dict):
-            continue
-        if data.get("version") not in (None, src["version"]):
-            found.append(f"{rel}: version {data['version']} differs from plugin.json {src['version']}, "
-                         "run `python3 tools/package.py sync`")
-        for role in data.get("roles", []):
-            target = role.get("file")
-            if target and not (ROOT / target).exists():
-                found.append(f"{rel}: role {role.get('id')} points at missing {target}")
-
+    found += inventory(names)
+    found += unsafe_files()
     if not names:
         found.append("skills/: no SKILL.md found")
+    return found
+
+
+OPENAI_YAML_RE = re.compile(
+    r"\Ainterface:\n  display_name: (?P<name>\S[^\n]*)\n  short_description: (?P<text>\S[^\n]*)\n\Z")
+
+
+def inventory(names: set[str]) -> list[str]:
+    """Every hand-written list of skills must name exactly the skills that exist."""
+    found: list[str] = []
+
+    def compare(where: str, listed: set[str]) -> None:
+        for name in sorted(names - listed):
+            found.append(f"{where}: does not mention the skill {name}")
+        for name in sorted(listed - names):
+            found.append(f"{where}: mentions {name}, which is not a skill")
+
+    roles = read_json(ROOT / ROLES)
+    compare(ROLES, {role["id"] for role in roles["roles"]})
+    for role in roles["roles"]:
+        if role["file"] != f"skills/{role['id']}/SKILL.md":
+            found.append(f"{ROLES}: role {role['id']} points at {role['file']}")
+    if not (ROOT / roles.get("specialistDirectory", "")).is_file():
+        found.append(f"{ROLES}: specialistDirectory points at a missing file")
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    compare("README.md skill table", set(re.findall(r"^\| \[([a-z0-9-]+)\]\(skills/", readme, re.MULTILINE)))
+    context = (ROOT / CONTEXT_FILE).read_text(encoding="utf-8")
+    compare(CONTEXT_FILE, {word for word in re.findall(r"`([a-z]+(?:-[a-z]+)+)`", context)})
+    for where, text in (("README.md", readme), (CONTEXT_FILE, context)):
+        for count in re.findall(r"\b(\d+) (?:\[Agent Skills\]|skills\b|workflows\b)", text):
+            if int(count) != len(names):
+                found.append(f"{where}: says {count} skills, there are {len(names)}")
+
+    for name in sorted(names):
+        path = ROOT / "skills" / name / "agents" / "openai.yaml"
+        rel = name_of(path)
+        if not path.is_file():
+            found.append(f"{rel}: missing, Codex shows its display name")
+        elif not OPENAI_YAML_RE.match(path.read_text(encoding="utf-8").replace("\r\n", "\n")):
+            found.append(f"{rel}: must be an interface block with display_name and short_description")
+    return found
+
+
+def unsafe_files() -> list[str]:
+    """Stop a secret, a learner's record or a link out of the package from being published."""
+    found: list[str] = []
+    for rel in PLUGIN_PATHS:
+        top = ROOT / rel
+        for path in [top, *(sorted(top.rglob("*")) if top.is_dir() and not top.is_symlink() else [])]:
+            if path.is_symlink():
+                found.append(f"{name_of(path)}: is a symbolic link, the archives take real files only")
+            elif path.is_file() and path.name not in JUNK_NAMES:
+                if PRIVATE_NAME_RE.match(path.name):
+                    found.append(f"{name_of(path)}: looks like a secret or private record, move it out of the package")
+                elif PRIVATE_TEXT_RE.search(path.read_bytes()):
+                    found.append(f"{name_of(path)}: contains text shaped like a private key or access token")
     return found
 
 
@@ -324,11 +428,16 @@ def check() -> int:
 
 # --- release files -----------------------------------------------------------------------
 
+def is_test(path: Path) -> bool:
+    return path.name.endswith(".test.mjs") or (path.name.startswith("test_") and path.suffix == ".py")
+
+
 def tree(path: Path) -> list[Path]:
+    """The files to publish. Tests stay in the repository."""
     if path.is_file():
         return [path]
     return sorted(p for p in path.rglob("*") if p.is_file() and "__pycache__" not in p.parts
-                  and p.name not in JUNK_NAMES and p.suffix not in JUNK_SUFFIXES)
+                  and p.name not in JUNK_NAMES and p.suffix not in JUNK_SUFFIXES and not is_test(p))
 
 
 def write_zip(target: Path, entries: list[tuple[str, Path | str]]) -> None:
@@ -341,7 +450,8 @@ def write_zip(target: Path, entries: list[tuple[str, Path | str]]) -> None:
         for name, content in sorted(entries, key=lambda entry: entry[0]):
             info = zipfile.ZipInfo(name, ZIP_DATE)
             info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
+            runs = isinstance(content, Path) and content.stat().st_mode & 0o100
+            info.external_attr = (0o755 if runs else 0o644) << 16
             archive.writestr(info, content.read_bytes() if isinstance(content, Path) else content.encode("utf-8"))
 
 
@@ -363,14 +473,38 @@ def from_root(doc: Path, text: str) -> str:
     return LINK_RE.sub(swap, text)
 
 
-def chat_document(title: str, intro: str, files: list[Path]) -> str:
+NAMED_LINK_RE = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)\)")
+
+
+def without_dead_links(text: str, folder: str, held: set[str]) -> str:
+    """Keep the words of a link whose file is not in this pack, and say the file is not here."""
+    def swap(match: re.Match) -> str:
+        label, target = match.groups()
+        if not local(target) or posixpath.normpath(posixpath.join(folder, target.split("#")[0])) in held:
+            return match.group(0)
+        return f"{label} (`{target.split('/')[-1].split('#')[0]}`, not in this pack)"
+    return NAMED_LINK_RE.sub(swap, text)
+
+
+def repository_links(text: str, src: dict, held: set[str]) -> str:
+    """In the plugin archive, point the README at the repository for files that stay there."""
+    def swap(match: re.Match) -> str:
+        target = match.group(1)
+        if not local(target) or posixpath.normpath(target.split("#")[0]) in held:
+            return match.group(0)
+        kind = "raw" if target.lower().endswith((".png", ".jpg", ".svg")) else "blob"
+        return f"]({src['repository']}/{kind}/HEAD/{target})"
+    return LINK_RE.sub(swap, text)
+
+
+def chat_document(title: str, intro: str, files: list[Path], held: set[str]) -> str:
     parts = [f"# {title}\n", intro.strip() + "\n"]
     for path in files:
         rel = path.relative_to(ROOT).as_posix()
         body = path.read_text(encoding="utf-8").strip()
         if path.name == "SKILL.md":
             body = body.split("\n---\n", 1)[-1].strip()
-        body = "```json\n" + body + "\n```" if path.suffix == ".json" else from_root(path, body)
+        body = "```json\n" + body + "\n```" if path.suffix == ".json" else without_dead_links(from_root(path, body), "", held)
         parts.append(f"\n---\n\n<!-- file: {rel} -->\n\n## File: {rel}\n\n{body}\n")
     return "\n".join(parts)
 
@@ -386,9 +520,15 @@ def build(out: Path) -> int:
     name, version = src["name"], src["version"]
     described = [(s, frontmatter(s)["description"]) for s in skills()]
     made: list[Path] = []
+    # An archive from an earlier version must not ride along with a release.
+    for old in [*out.glob(f"{name}-*.zip"), *(out / "chat").glob(f"{name}-*.md"), out / "SHA256SUMS"]:
+        old.unlink(missing_ok=True)
 
     # 1. The whole plugin, files at the archive root. Claude, ChatGPT and Codex take this upload.
     entries = [(p.relative_to(ROOT).as_posix(), p) for rel in PLUGIN_PATHS for p in tree(ROOT / rel)]
+    held = {rel for rel, _ in entries} | {"skills", "assets"}
+    entries = [(rel, repository_links(p.read_text(encoding="utf-8"), src, held) if rel == "README.md" else p)
+               for rel, p in entries]
     made.append(out / f"{name}-{version}.zip")
     write_zip(made[-1], entries)
 
@@ -402,9 +542,14 @@ def build(out: Path) -> int:
         "count": str(len(described)),
         "skills": "\n".join(f"- [`{s.name}`](skills/{s.name}/SKILL.md): {text}" for s, text in described),
     })
-    entries = [(f"{name}/SKILL.md", router)]
-    entries += [(f"{name}/{p.relative_to(ROOT).as_posix()}", p) for s in skills() for p in tree(s)
-                if p.suffix.lower() in GEMINI_APP_ACCEPTS]
+    files = [p for s in skills() for p in tree(s)
+             if p.suffix.lower() in GEMINI_APP_ACCEPTS]
+    held = {p.relative_to(ROOT).as_posix() for p in files}
+    entries = [(f"{name}/SKILL.md", router), (f"{name}/LICENSE.txt", ROOT / "LICENSE")]
+    for p in files:
+        rel = p.relative_to(ROOT).as_posix()
+        text = p.suffix == ".md" and without_dead_links(p.read_text(encoding="utf-8"), posixpath.dirname(rel), held)
+        entries.append((f"{name}/{rel}", text or p))
     made.append(out / f"{name}-gemini-app-{version}.zip")
     write_zip(made[-1], entries)
 
@@ -418,14 +563,21 @@ def build(out: Path) -> int:
     }), encoding="utf-8")
     note = ("Each section below is one file of the plugin, headed `File:` and its path. "
             "A link is written as the path of the section it points to.")
+    first = [s / "SKILL.md" for s in skills()]
+    rest = [p for s in skills() for p in tree(s) if p.name != "SKILL.md" and p.suffix in CHAT_SUFFIXES]
+    held = {p.relative_to(ROOT).as_posix() for p in first + rest}
     pack[1].write_text(chat_document(f"Dars Studio {version}: the {len(described)} workflows", note,
-                                     [s / "SKILL.md" for s in skills()]), encoding="utf-8")
+                                     first, held), encoding="utf-8")
     pack[2].write_text(chat_document(f"Dars Studio {version}: reference notes", note,
-                                     [p for s in skills() for p in tree(s)
-                                      if p.name != "SKILL.md" and p.suffix in CHAT_SUFFIXES]), encoding="utf-8")
+                                     rest, held), encoding="utf-8")
     made.append(out / f"{name}-chat-{version}.zip")
-    write_zip(made[-1], [(path.name, path) for path in pack])
-    made += pack
+    write_zip(made[-1], [("LICENSE.txt", ROOT / "LICENSE"), *((path.name, path) for path in pack)])
+
+    # 4. Checksums, so a download can be compared with the release.
+    sums = out / "SHA256SUMS"
+    sums.write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(made)),
+                    encoding="utf-8")
+    made += [sums, *pack]
 
     for path in made:
         print(f"{path.stat().st_size:>10,}  {path.relative_to(out)}")
@@ -434,12 +586,16 @@ def build(out: Path) -> int:
 
 def main(argv: list[str]) -> int:
     command = argv[1] if len(argv) > 1 else ""
-    if command == "sync":
-        return sync()
-    if command == "check":
-        return check()
-    if command == "build":
-        return build(Path(argv[2]) if len(argv) > 2 else ROOT / "dist")
+    try:
+        if command == "sync" and len(argv) == 2:
+            return sync()
+        if command == "check" and len(argv) == 2:
+            return check()
+        if command == "build" and len(argv) <= 3:
+            return build(Path(argv[2]) if len(argv) > 2 else ROOT / "dist")
+    except (PackageError, ValueError) as error:
+        print(f"FAIL  {error}")
+        return 1
     print(__doc__.strip())
     return 2
 

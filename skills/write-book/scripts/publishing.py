@@ -6,6 +6,10 @@ points. A computed proof is only a sample until matched to a printer template.
 from fractions import Fraction
 from random import Random
 from math import isfinite
+from pathlib import Path
+import sys
+ROOT_DIR=str(Path(__file__).resolve().parent)
+if ROOT_DIR not in sys.path:sys.path.insert(0,ROOT_DIR)
 from edition import need
 
 

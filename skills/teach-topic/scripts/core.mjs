@@ -1,15 +1,13 @@
 // Dars Studio. Pure functions. Input files are data. The host owns consent and identity.
-import {readFileSync,realpathSync} from 'node:fs';
-import {pathToFileURL} from 'node:url';
+import {isObject,isPositive as positive,need,nonblank,runCLI} from './shared.mjs';
 export const roles = Object.freeze(['beginner','intermediate','advanced']);
-const fail = m => {throw new Error(m)};
-const nonblank = s => typeof s==='string' && s.trim().length>0;
-const positive = n => Number.isSafeInteger(n) && n>0;
+const fail = m => need(false,m);
+// Validate the whole graph. `post` lists every prerequisite before the lessons that need it.
 function index(nodes){
   if (!Array.isArray(nodes)) fail('nodes required');
-  const map=new Map();
+  const map=new Map(), post=[];
   for (const n of nodes) {
-    if (!nonblank(n.id)||map.has(n.id)||!positive(n.version)||!Array.isArray(n.needs)) fail('invalid or duplicate node');
+    if (!isObject(n)||!nonblank(n.id)||map.has(n.id)||!positive(n.version)||!Array.isArray(n.needs)) fail('invalid or duplicate node');
     map.set(n.id,n);
   }
   const color=new Map();
@@ -18,7 +16,7 @@ function index(nodes){
     const stack=[{id:key,next:0}]; color.set(key,1);
     while(stack.length){
       const f=stack.at(-1), list=map.get(f.id).needs;
-      if(f.next===list.length){color.set(f.id,2);stack.pop();continue}
+      if(f.next===list.length){color.set(f.id,2);post.push(f.id);stack.pop();continue}
       const child=list[f.next++];
       if(!map.has(child))fail('missing: '+child);
       if(color.get(child)===1)fail('cycle: '+[...stack.map(x=>x.id),child].join(' -> '));
@@ -26,34 +24,51 @@ function index(nodes){
       stack.push({id:child,next:0});color.set(child,1);
     }
   }
-  return map;
+  return {map,post};
 }
 // For exact return tickets use map-prerequisites/references/walk.mjs.
 // The simple planner covers the supplied graph by default. Explicit caps are previews.
+// Like planGuide in map-prerequisites/references/routes.mjs, a capped preview reports every link it
+// left out, measures a shared lesson by its longest route and never lists a lesson whose own
+// prerequisites are outside the window. Unlike planGuide it still lists lessons that are complete
+// on their own, so `order` can be nonempty while `planned` is false.
+// `frontier` has one entry per link left out. `returnTo` starts at the lesson that needs it.
 export function plan({nodes,goal,records=[],skip=[],maxDepth=Number.MAX_SAFE_INTEGER,maxNodes=Number.MAX_SAFE_INTEGER}){
-  const map=index(nodes), seen=new Set(), order=[], bypass=[], known=[], frontier=[];
+  const {map,post}=index(nodes), seen=new Set(), blocked=new Set(), order=[], bypass=[], known=[], frontier=[];
   if(!map.has(goal)||!positive(maxNodes)||!Number.isSafeInteger(maxDepth)||maxDepth<0) fail('bad goal or limits');
   if(!Array.isArray(skip)||skip.some(s=>!map.has(s))) fail('invalid skip');
-  const state=new Map(records.map(r=>[r.id,r])),omit=new Set(skip),stack=[{id:goal,next:-1}];
+  if(!Array.isArray(records)||!records.every(isObject)) fail('invalid records');
+  const state=new Map(records.map(r=>[r.id,r])),omit=new Set(skip);
+  const isKnown=id=>{const r=state.get(id);return r?.version===map.get(id).version && ['demonstrated','retained'].includes(r.status)};
+  const depth=new Map([[goal,0]]);
+  for(let i=post.length-1;i>=0;i--){
+    const id=post[i];
+    if(!depth.has(id)||isKnown(id)||omit.has(id))continue;
+    for(const child of map.get(id).needs)depth.set(child,Math.max(depth.get(child)??0,depth.get(id)+1));
+  }
+  const stack=[{id:goal,next:-1}];
   while(stack.length){
-    const f=stack.at(-1),id=f.id,node=map.get(id);
+    const f=stack.at(-1),id=f.id,needs=map.get(id).needs;
     if(f.next===-1){
       if(seen.has(id)){stack.pop();continue}
-      if(stack.length-1>maxDepth||seen.size>=maxNodes){
-        frontier.push({id,returnTo:stack.slice(0,-1).map(s=>s.id).reverse()});break
+      // Known and skipped lessons are not read, so a cap cannot leave them unfinished.
+      if(isKnown(id)){seen.add(id);known.push(id);stack.pop();continue}
+      if(omit.has(id)){seen.add(id);bypass.push(id);stack.pop();continue}
+      if(depth.get(id)>maxDepth||seen.size>=maxNodes){
+        frontier.push({id,returnTo:stack.slice(0,-1).map(s=>s.id).reverse()});
+        blocked.add(id);stack.pop();continue;
       }
-      seen.add(id);const record=state.get(id);
-      if(record?.version===node.version && ['demonstrated','retained'].includes(record.status)){known.push(id);stack.pop();continue}
-      if(omit.has(id)){bypass.push(id);stack.pop();continue}
-      f.next=0;
+      seen.add(id);f.next=0;
     }
-    if(f.next<node.needs.length){stack.push({id:node.needs[f.next++],next:-1});continue}
-    order.push(id);stack.pop();
+    if(f.next<needs.length){stack.push({id:needs[f.next++],next:-1});continue}
+    if(needs.some(child=>blocked.has(child)))blocked.add(id);
+    else order.push(id);
+    stack.pop();
   }
   return {order,bypass,known,frontier,planned:frontier.length===0};
 }
 export function affected(nodes,changed){
-  const map=index(nodes), stale=new Set(changed),parents=new Map();
+  const {map}=index(nodes), stale=new Set(changed),parents=new Map();
   for (const id of stale) if(!map.has(id)) fail('unknown change');
   for (const node of nodes)for(const child of node.needs){
     if(!parents.has(child))parents.set(child,[]);
@@ -64,7 +79,7 @@ export function affected(nodes,changed){
 }
 // Invoke after graph edits before re-planning. A changed edge also counts as a content change.
 export function refresh(before,after,records){
-  const old=index(before),current=index(after);
+  const old=index(before).map,current=index(after).map;
   const changed=after.filter(n=>{const p=old.get(n.id);return !p || p.version!==n.version ||
     JSON.stringify(p.needs)!==JSON.stringify(n.needs)}).map(n=>n.id);
   const stale=new Set(affected(after,changed));
@@ -77,6 +92,7 @@ export function assess(events,version){
   const seen=new Set();
   let last=-1;
   for(const e of events){
+    if(!isObject(e))fail('malformed event');
     if(e.kind!=='learner'||e.version!==version)continue;
     if(!Number.isSafeInteger(e.day)||e.day<last)fail('invalid day sequence');
     last=e.day;
@@ -97,6 +113,7 @@ export function assess(events,version){
   return status;
 }
 export function packets(draft){
+  if(!isObject(draft))fail('incomplete draft');
   const {id,revision,objective,language,prior,text,figure='',questions}=draft;
   if(!positive(revision)||![id,objective,language,prior,text].every(nonblank)||typeof figure!=='string'||
     !Array.isArray(questions)||questions.length!==2||!questions.every(nonblank))fail('incomplete draft');
@@ -108,7 +125,7 @@ export function gate({draft,reports=[],mode,verified,blocker,revisionsUsed=0}){
   if(!Number.isSafeInteger(revisionsUsed)||revisionsUsed<0||revisionsUsed>2) fail('revision budget');
   const got=new Set();
   for(const r of reports){
-    if(r.id!==draft.id||r.revision!==draft.revision||!roles.includes(r.role)||got.has(r.role)||
+    if(!isObject(r)||r.id!==draft.id||r.revision!==draft.revision||!roles.includes(r.role)||got.has(r.role)||
        !['READY','REVISE'].includes(r.verdict)||!['understood','gap','answer','boundary','edit'].every(f=>nonblank(r[f])))fail('invalid, stale or duplicate report');
     got.add(r.role);
   }
@@ -118,10 +135,10 @@ export function gate({draft,reports=[],mode,verified,blocker,revisionsUsed=0}){
   // Only reviewIndependent can authorize a new automatic positive result.
   return 'REVIEW_PENDING';
 }
-const direct=a=>{try{return !!a&&[a,realpathSync(a)].some(p=>pathToFileURL(p).href===import.meta.url)}catch{return false}}
-if(direct(process.argv[1])){
- const [op,file]=process.argv.slice(2);
- const run=({plan,packets,gate})[op];
- if(!['plan','packets','gate'].includes(op)||!file) fail('Usage: node core.mjs plan|packets|gate input.json');
- console.log(JSON.stringify(run(JSON.parse(readFileSync(file,'utf8'))),null,2));
-}
+runCLI(import.meta.url,([op,file,...rest],io)=>{
+  const run={plan,packets,gate};
+  if(!Object.hasOwn(run,op??'')||!file||rest.length) fail('Usage: node core.mjs plan|packets|gate input.json|-');
+  const input=io.readJSON(file);
+  if(!isObject(input)) fail('input must be a JSON object');
+  return run[op](input);
+});

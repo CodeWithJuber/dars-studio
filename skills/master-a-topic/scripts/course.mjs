@@ -1,15 +1,13 @@
 // Compile lessons once for the route and both panels. No network or grading.
-import {readFileSync,realpathSync} from 'node:fs'
-import {pathToFileURL} from 'node:url'
+import {digest as sig,hostDate,isConcrete,isDay as date,isLine,isPositive,need,norm,runCLI} from '../../teach-topic/scripts/shared.mjs'
 import {walk, fullGuide} from '../../map-prerequisites/references/walk.mjs'
 import {prepareReaderJobs} from '../../review-lesson/references/independent.mjs'
 import {prepare} from '../../specialist-review/scripts/specialists.mjs'
 import {audit} from '../../research-topic/scripts/audit.mjs'
-import {createHash} from 'node:crypto'
-const fail=m=>{throw new Error(m)}
-const text=s=>typeof s==='string'&&s.trim()&&!/[\r\n]/.test(s)&&! /^(tbd|todo|n\/a|none|pending|\.{3}|placeholder|same as above|see above|unknown|ok|yes)$/i.test(s.trim())
-const norm=s=>s.trim().normalize('NFKC').toLowerCase().replace(/\s+/g,' ')
-const sig=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
+const fail=m=>need(false,m)
+// A lesson may not fill a field with an evasion that a research ledger could honestly record.
+const evasions=['none','pending','placeholder','same as above','see above','ok','yes']
+const text=s=>isLine(s)&&isConcrete(s,{also:evasions})
 const arr=(a,k)=>Array.isArray(a)&&a.length?a:fail('Missing '+k)
 function fields(o,names,where){
  for(const k of names.split(' '))if(!text(o?.[k]))fail(where+' needs '+k)
@@ -25,9 +23,7 @@ function index(items,name){
  }
  return result
 }
-const date=d=>typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d
-const clock=()=>{const d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
-export function compile(course,{today=clock()}={}){
+export function compile(course,{clock,today=hostDate(clock?.())}={}){
  fields(course,'scope language root asOf','course')
  if(!date(course.asOf)||!date(today)||course.asOf>today)fail('Use an actual calendar cutoff no later than today')
  if(typeof course.quran!=='boolean')fail('Set quran from the requested teaching context')
@@ -43,7 +39,7 @@ export function compile(course,{today=clock()}={}){
  const probes=new Set()
  for(const [id,l] of lessons){
    fields(l,'title question prior scene workaround loss history change misconception intervention visual alt readout model limit use example decision check answer transfer transferAnswer frontier',id)
-   if(!Number.isSafeInteger(l.version)||l.version<1)fail('Missing revision '+id)
+   if(!isPositive(l.version))fail('Missing revision '+id)
    if(!['proof','demonstration','evidence','interpretation'].includes(l.mode))fail('Name support mode for '+id)
    unique([l.scene,l.workaround,l.loss,l.history,l.change,l.misconception,l.intervention,l.visual,l.alt,l.readout,l.model,l.limit,l.use,l.example,l.decision,l.frontier],id+' explanation')
    unique([l.question,l.check,l.answer,l.transfer,l.transferAnswer,...arr(l.probes,'probes')],id+' assessment')
@@ -62,7 +58,7 @@ export function compile(course,{today=clock()}={}){
    const offset=ordered.length
    const links=l.needs.map(e=>{
      fields(e,'to why resume apply changed',id+' return')
-     if(!lessons.has(e.to)||!Number.isSafeInteger(e.at)||e.at<1||e.at>lines.length)fail('Missing child or step '+id+' → '+e.to)
+     if(!lessons.has(e.to)||!isPositive(e.at)||e.at>lines.length)fail('Missing child or step '+id+' → '+e.to)
      unique([e.why,e.resume,e.apply,e.changed],id+' return')
      const early=['scene','workaround','loss','history','change','misconception','intervention','visual','alt','readout','model']
      if('before' in e && !early.includes(e.before))fail('Unknown first use '+e.before)
@@ -116,8 +112,9 @@ export function jobs(course,id,opts={}){
  const readerJobs=prepareReaderJobs(draft), specialistJobs=prepare(specialistPacket)
  return {status:'prepared-only',revisionKey:sig(specialistPacket),readerJobs,specialistJobs,specialistPacket}
 }
-export function report(course,opts={}){
- const {guide,route}=compile(course,opts)
+export function report(course,{clock,today=hostDate(clock?.())}={}){
+ // One reading of the clock for the course and every research record.
+ const {guide,route}=compile(course,{today})
  const audits=[]
  for(const c of guide.concepts){
    const rec=Object.hasOwn(course.research??{},c.id)?course.research[c.id]:null
@@ -125,20 +122,18 @@ export function report(course,opts={}){
    if(!Array.isArray(rec.units)||!rec.units.some(u=>u?.id===c.id)){
      audits.push({id:c.id,status:'invalid',reason:'Research record covers a different unit'});continue
    }
-   const res=audit(rec,{asOf:course.asOf,today:opts.today??clock()})
+   const res=audit(rec,{asOf:course.asOf,today})
    audits.push({id:c.id,status:res.status,issues:res.issues})
  }
  return {status:'draft-only',scope:course.scope,through:course.asOf,structuralCoverage:route.lessons,
    exactReturns:route.returns,manifest:sig(course),sourceRecords:audits,firstAction:route.next,
    unfinished:{bookActions:route.remaining,subjectVerification:'pending',review:'pending',learning:'unassessed',finalFormat:'unchecked'}}
 }
-const direct=a=>{try{return !!a&&[a,realpathSync(a)].some(p=>pathToFileURL(p).href===import.meta.url)}catch{return false}}
-if(direct(process.argv[1])){
- try{
-  const [op,file,id,today]=process.argv.slice(2)
-  if(!file||!['check','guide','read','jobs'].includes(op))fail('Usage: node course.mjs check|guide|read|jobs course.json [concept-id|-] [today]')
-  const course=JSON.parse(readFileSync(file,'utf8')),opts=today?{today}:{}
-  const result=op==='check'?report(course,opts):op==='jobs'?jobs(course,id,opts):compile(course,opts).guide
-  process.stdout.write(op==='read'?fullGuide(result):JSON.stringify(result,null,2)+'\n')
- }catch(e){console.error(e.message);process.exitCode=1}
-}
+runCLI(import.meta.url,([op,file,id,today,...rest],io)=>{
+ if(!file||rest.length||!['check','guide','read','jobs'].includes(op))fail('Usage: node course.mjs check|guide|read|jobs course.json|- [concept-id|-] [today]')
+ const course=io.readJSON(file),opts=today?{today}:{}
+ if(op==='check')return report(course,opts)
+ if(op==='jobs')return jobs(course,id,opts)
+ const {guide}=compile(course,opts)
+ return op==='read'?io.text(fullGuide(guide)):guide
+})

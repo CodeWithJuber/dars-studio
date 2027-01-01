@@ -1,0 +1,43 @@
+name: A lesson went wrong
+description: The explanation was wrong, skipped a step, or did not help
+title: "Lesson: "
+labels: [lesson]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Leave out names, schools, private files and anything about a child.
+  - type: textarea
+    id: asked
+    attributes:
+      label: What did you ask?
+      description: The topic, the language and your words if you can share them.
+    validations:
+      required: true
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Where did it go wrong?
+      description: Paste the exact sentence, step or picture. Say what you expected.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - A fact, answer or source is wrong
+        - A step or word was never explained
+        - It was true but I still did not understand
+        - Too much at once, or too slow
+        - The language sounded wrong
+        - The book file looks wrong
+        - It claimed a review or check that did not happen
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: "Claude Code 2.1.358, Dars Studio 0.13.0"
+    validations:
+      required: true

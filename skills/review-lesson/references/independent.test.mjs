@@ -59,17 +59,21 @@ test('same student material, separate duties, no inherited, private or custom-se
 
 test('invalid or copied probes, non-strings, accessors and unsafe budgets fail before release', async () => {
   const f = fixture();
-  for (const patch of [
-    { prior: ['history'] }, { figure: { key: 'answer' } }, { text: null }, { id: ' ' },
-    { language: 1 }, { revision: 0 }, { questions: ['one'] }, { questions: ['a', 'b', 'c'] },
-    { questions: [, 'two'] }, { questions: ['a', {}] }, { questions: ['one?', ' ONE '] },
-    { questions: ['a THREE by two grid?', 'a new task'] }, { questions: [lesson.text, 'a new task'] }
-  ]) await assert.rejects(reviewIndependent({ ...lesson, ...patch }, f), TypeError);
+  for (const [message, ...patches] of [
+    [/^Invalid draft$/, { prior: ['history'] }, { figure: { key: 'answer' } }, { text: null }, { id: ' ' },
+      { language: 1 }, { revision: 0 }, { questions: ['one'] }, { questions: ['a', 'b', 'c'] }],
+    [/^missing field 0$/, { questions: [, 'two'] }],
+    [/^Invalid probes$/, { questions: ['a', {}] }],
+    [/^Use distinct unseen probes$/, { questions: ['one?', ' ONE '] }, { questions: ['one.', 'One!'] },
+      { questions: ['a THREE by two grid?', 'a new task'] }, { questions: [lesson.text, 'a new task'] }]
+  ]) for (const patch of patches) {
+    await assert.rejects(reviewIndependent({ ...lesson, ...patch }, f), { name: 'TypeError', message });
+  }
   const accessor = Object.defineProperty({ ...lesson }, 'text', { get() { throw Error('Do not invoke'); } });
-  assert.throws(() => prepareReaderJobs(accessor), TypeError);
-  assert.throws(() => prepareReaderJobs(Object.create(lesson)), TypeError);
+  assert.throws(() => prepareReaderJobs(accessor), { name: 'TypeError', message: 'missing field text' });
+  assert.throws(() => prepareReaderJobs(Object.create(lesson)), { name: 'TypeError', message: 'Expected a plain draft' });
   for (const timeoutMs of [0, 0.5, 600001, Infinity]) {
-    await assert.rejects(reviewIndependent(lesson, { ...f, timeoutMs }), RangeError);
+    await assert.rejects(reviewIndependent(lesson, { ...f, timeoutMs }), { name: 'RangeError', message: 'Invalid timeoutMs' });
   }
   assert.deepEqual(f.calls, []);
 });
@@ -223,15 +227,18 @@ test('reject revision drift, unchanged packets, and reused sessions on retry', a
   assert.ok(r.history[1].sessions.every(s => s.state === 'reused_session'));
 });
 
-test('a hung callback at any stage is aborted and cannot grant approval', async () => {
+test('a hung callback at any stage is aborted and cannot grant approval', async t => {
+  // Mock time moves only once the hung callback is waiting, so a slow machine cannot time out an earlier stage.
+  t.mock.timers.enable({ apis: ['setTimeout'] });
   for (const phase of ['preflight', 'openSession', 'runReader', 'verify', 'revise']) {
     const f = blocked();
     let aborted = false;
     const target = phase in f.host ? f.host : f;
     target[phase] = (...args) => new Promise(() => {
       args.at(-1).signal.addEventListener('abort', () => { aborted = true; });
+      queueMicrotask(() => t.mock.timers.tick(600000));
     });
-    const r = await reviewIndependent(lesson, { ...f, timeoutMs: 40 });
+    const r = await reviewIndependent(lesson, { ...f, timeoutMs: 600000 });
     assert.ok(aborted, phase);
     assert.equal(r.status, phase === 'verify' ? 'VERIFICATION_PENDING' : phase === 'revise' ? 'REVISE' : 'REVIEW_PENDING');
   }

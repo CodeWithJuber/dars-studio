@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {audit, hostDate, day} from './audit.mjs'
@@ -73,7 +75,8 @@ test('future access, impossible dates, wrong order and bad references fail',()=>
   expect(r=>{r.sources[0].updated='2001-03'},'invalid','predates')
   expect(r=>{r.searches[2].hits=['missing']},'invalid','Unknown source ID')
   expect(r=>{r.units.push(r.units[0])},'invalid','Duplicate')
-  expect(r=>{r.sources[0].url='file:///missing'},'invalid','public https')
+  for(const url of ['file:///missing','http://example.org/a','https://user:' + 'pw@example.org/a','https:example.org'])
+    expect(r=>{r.sources[0].url=url},'invalid','public https')
 })
 test('open or contested claims stay visible',()=>{
   expect(r=>{Object.assign(r.claims[1],{status:'contested',next:'Check the publication.',alternative:'Alternate definition'})},'partial','Qualify')
@@ -89,20 +92,57 @@ test('offline controls and malformed inputs remain unverified',()=>{
   assert.equal(audit(null).status,'invalid')
   assert.equal(audit(sample,{today:date,maxAgeDays:-1}).status,'invalid')
   assert.ok(day(hostDate()))
+  assert.equal(hostDate(new Date(2024,1,29,23,59,59)),'2024-02-29')
+  assert.equal(audit(sample,{clock:()=>new Date(2026,11,29,12)}).today,date)
 })
 test('dynamic plans work for unknown subjects and historical requests',()=>{
-  assert.equal(plan('workshop practice').cutoff,hostDate())
+  let reads=0
+  const clock=()=>new Date(2031,4,6+reads++,23,59,59)
+  assert.equal(plan('workshop practice',{clock}).cutoff,'2031-05-06')
+  assert.equal(reads,1)
   const prev=plan('कविता',{today:'2029-01-01',asOf:'2013-04-12'})
   assert.equal(prev.status,'planned')
   assert.equal(prev.assignments.length,7)
   assert.deepEqual(prev.assignments.find(x=>x.channel==='frontier').initialWindow,['2012-01-01','2013-04-12'])
   assert.equal(plan('song history',{today:date,asOf:'2030-03-12'}).cutoff,date)
-  assert.throws(()=>plan('topic',{today:'2026-13-02'}))
+  assert.throws(()=>plan('topic',{today:'2026-13-02'}),/YYYY-MM-DD/)
+  assert.throws(()=>plan(' '),/Provide a topic/)
 })
 test('both CLIs handle normal, partial and invalid states',()=>{
   const run=(name,...args)=>spawnSync(process.execPath,[path(name),...args],{encoding:'utf8'})
   assert.equal(run('./plan.mjs','why clay cracks','--today',date).status,0)
-  assert.equal(run('./plan.mjs','topic','--today','bad').status,1)
+  assert.equal(run('./plan.mjs','topic','--today','bad').status,2)
   assert.equal(run('./audit.mjs',path('../references/example.json'),'--today',date).status,2)
   assert.equal(run('./audit.mjs',path('../references/example.json'),'--max-age-days','bad').status,1)
+})
+
+test('a topic can arrive by file or standard input, away from the shell',()=>{
+  const topic='Why does `x` cost "$(5)"?\n'
+  const run=(args,input)=>spawnSync(process.execPath,[path('./plan.mjs'),...args,'--today',date],{encoding:'utf8',input})
+  const d=mkdtempSync(join(tmpdir(),'topic-')),file=join(d,'topic.txt')
+  try{
+    writeFileSync(file,topic)
+    const expected=plan(topic.trim(),opts)
+    for(const r of [run(['-'],topic),run(['--topic-file',file]),run(['--topic-file','-'],topic),run([topic.trim()])]){
+      assert.equal(r.status,0,r.stderr)
+      assert.deepEqual(JSON.parse(r.stdout),expected)
+    }
+    for(const args of [[],['topic','--topic-file',file]]){
+      const r=run(args)
+      assert.equal(r.status,2)
+      assert.match(r.stderr,/^error: Usage/)
+    }
+    assert.match(run(['-'],' \n').stderr,/^error: Provide a topic/)
+  }finally{rmSync(d,{recursive:true,force:true})}
+})
+test('audit CLI reads standard input and keeps its published exit codes',()=>{
+  const run=(args,input)=>spawnSync(process.execPath,[path('./audit.mjs'),...args],{encoding:'utf8',input})
+  assert.equal(run(['-','--today',date],JSON.stringify(sample)).status,2)
+  for(const [args,input,message] of [[[],'',/Usage/],[['-'],'{',/not valid JSON/],[['-','--today'],'{}',/missing value for --today/],
+    [['-','--today',date,'--today',date],'{}',/repeated option/],[['-','--now','x'],'{}',/unknown option --now/]]){
+    const r=run(args,input)
+    assert.equal(r.status,1)
+    assert.equal(r.stdout,'')
+    assert.match(r.stderr,message)
+  }
 })

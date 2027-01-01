@@ -2,30 +2,44 @@
 from pathlib import Path
 import json, re, io, sys, unicodedata
 from html import escape
-from reportlab.lib.colors import HexColor as col
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.enums import TA_LEFT,TA_CENTER
-from reportlab.lib.utils import ImageReader
-from reportlab.pdfgen import canvas
-from reportlab.platypus import Paragraph
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.pdfbase import pdfmetrics as fm
-from book import valid,groups,picture,final_answer,ROOT
+ROOT_DIR=str(Path(__file__).resolve().parent)
+if ROOT_DIR not in sys.path:sys.path.insert(0,ROOT_DIR)
+from book import valid,groups,picture,final_answer,nbsp,load,run_cli,usage,fail,missing,ROOT
 from diagrams import scene
+try:
+    from reportlab.lib.colors import HexColor as col
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.enums import TA_LEFT,TA_CENTER
+    from reportlab.lib.utils import ImageReader
+    from reportlab.pdfgen import canvas
+    from reportlab.platypus import Paragraph
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.pdfbase import pdfmetrics as fm
+except ImportError as ex:
+    if __name__=='__main__':fail(missing('reportlab'))
+    raise ImportError(missing('reportlab'),name=ex.name) from ex
 W,H=432,648
 TEXT=328;TOP=56;END=593
 INK='#202237';NAVY='#192955';RED='#A8341F';MUTED='#4F5668';TEAL='#12645E';GOLD='#ECAE3D'
 face={'L':'lora/Lora_400Regular','B':'lora/Lora_700Bold','I':'lora/Lora_400Regular_Italic','D':'dm-sans/DMSans_400Regular','S':'dm-sans/DMSans_700Bold'}
-for n,f in face.items():fm.registerFont(TTFont(n,str(ROOT.parent/'assets/fonts'/(f+'.ttf'))))
-fm.registerFontFamily('L',normal='L',bold='B',italic='I',boldItalic='B')
+_registered=False
+def fonts():
+    """Register the bundled faces on first use, once."""
+    global _registered
+    if _registered:return
+    for n,f in face.items():fm.registerFont(TTFont(n,str(ROOT.parent/'assets/fonts'/(f+'.ttf'))))
+    fm.registerFontFamily('L',normal='L',bold='B',italic='I',boldItalic='B')
+    _registered=True
 def rich(text):
-    return re.sub(r'(\d) (cm|mL|m|g|kg|mm|L)\b',r'\1&#160;\2',escape(text))
+    return nbsp(escape(text))
 def textblock(t,face='L',z=11.8,ld=17,ink=INK,indent=0,centre=False):
+    fonts()
     st=ParagraphStyle('p',fontName=face,fontSize=z,leading=ld,textColor=col(ink),alignment=TA_CENTER if centre else TA_LEFT,
                        firstLineIndent=indent,allowWidows=0,allowOrphans=0,splitLongWords=1,spaceAfter=0)
     return Paragraph(rich(t),st)
 class Print:
     def __init__(self,d,prior,output):
+        fonts();self.hinted=set()
         self.doc=d;self.u=d['ui'];self.old=prior;self.refs={};self.page=0;self.ch='';self.y=0;self.prev=False
         self.c=canvas.Canvas(output,pagesize=(W,H),pageCompression=1,invariant=1)
         self.c.setTitle(d['title']);self.c.setSubject(d['subtitle']);self.c.setAuthor(d['author'])
@@ -213,27 +227,32 @@ class Print:
             need=q.wrap(TEXT,9999)[1]+sum(o.wrap(TEXT-15,9999)[1] for o in opts)+54
             self.ensure(min(need,END-TOP));self.mark('q-'+key);self.y+=9
             lab=b.get('label',self.u['practice']);ans='a-'+key
-            self.ink(self.x,self.y+10.5,num+'    '+lab,'S',11.5,RED,'left',TEXT-72)
-            self.ink(self.x+TEXT,self.y+10.5,self.u['solution']+'   '+str(self.old.get(ans,'')),'S',9.6,TEAL,'right',72)
-            self.jump(ans,self.x+TEXT-75,self.y-5,75,23);self.y+=18
+            dest,room=self.corner(self.u['solution']+'   '+str(self.old.get(ans,'')),72)
+            self.ink(self.x,self.y+10.5,num+'    '+lab,'S',11.5,RED,'left',TEXT-room)
+            self.ink(self.x+TEXT,self.y+10.5,dest,'S',9.6,TEAL,'right',room)
+            self.jump(ans,self.x+TEXT-room-3,self.y-5,room+3,23);self.y+=18
             self.add(q,after=5)
             for o in opts:self.add(o,TEXT-15,15,after=1.2)
             self.y+=8
         if len(qs)==2 and self.y<END-63:
+            self.hinted.add(c['id'])
             self.y+=3;self.P(self.u['hint'],'S',10,13,TEAL,after=3)
             for num,_,b in qs:self.P(num+'   '+b['hint'],'I',10.7,14.2,MUTED,after=2)
+    def corner(self,label,room):
+        """A page reference at the right edge keeps its usual column and widens for longer page numbers."""
+        return label,max(room,fm.stringWidth(label,'S',9.6))
     def answers(self):
         self.ch=self.u['key'];self.new('opener');self.mark('answers',self.ch)
         self.title(self.ch)
-        if self.doc.get('keyIntro'):
-            self.P(self.doc['keyIntro'],after=16)
-            if self.doc.get('marking'):self.P(self.doc['marking'],after=12)
+        intro=self.doc.get('keyIntro')
+        if intro:self.P(intro,after=16)
+        if self.doc.get('marking'):self.P(self.doc['marking'],after=12)
+        pending=[(num,b) for _,c,items in groups(self.doc) if c['id'] not in self.hinted for num,_,b in items]
+        if intro or pending:
             self.head(self.u.get('hints',self.u['hint']))
-            for _,_,items in groups(self.doc):
-                for num,key,b in items:
-                    if len(items)<=2:continue
-                    self.ensure(32);self.P(num+'   '+b['hint'],'D',10.4,13.8,after=4)
-            self.new()
+            for num,b in pending:
+                self.ensure(32);self.P(num+'   '+b['hint'],'D',10.4,13.8,after=4)
+        if intro:self.new()
         count=0
         for i,c,qs in groups(self.doc):
             for num,key,b in qs:
@@ -246,9 +265,10 @@ class Print:
                 notes=[textblock(l+'   ·   '+v,'D',10.5,14.3,TEAL if a==1 else MUTED) for a,(l,v) in enumerate(fields)]
                 height=sum(t.wrap(TEXT,9999)[1] for t in [lead,steps]+notes)+64
                 self.ensure(min(height,END-TOP));self.mark('a-'+key);yt=self.y
-                self.ink(self.x,yt+12,num+'    '+label,'S',12,RED,'left',TEXT-100)
-                self.ink(self.x+TEXT,yt+12,self.u['return']+'   '+str(self.old.get('q-'+key,'')),'S',9.6,TEAL,'right',97)
-                self.jump('q-'+key,self.x+TEXT-100,yt-4,100,24);self.y+=21
+                dest,room=self.corner(self.u['return']+'   '+str(self.old.get('q-'+key,'')),97)
+                self.ink(self.x,yt+12,num+'    '+label,'S',12,RED,'left',TEXT-room-3)
+                self.ink(self.x+TEXT,yt+12,dest,'S',9.6,TEAL,'right',room)
+                self.jump('q-'+key,self.x+TEXT-room-3,yt-4,room+3,24);self.y+=21
                 self.add(lead,after=5);self.add(steps,after=7)
                 for t in notes:self.add(t,after=3)
                 self.y+=23
@@ -259,14 +279,18 @@ class Print:
         self.front()
         for i,c,qs in groups(self.doc):self.section(i,c);self.practice(c,qs)
         self.answers();self.c.save();return self.refs
-def build(d,dest):
-    valid(d)
-    if d['dir']=='rtl' or any(ord(x)>127 and ord(x) not in fm.getFont('L').face.charWidths for x in json.dumps(d,ensure_ascii=False) ):
+def printable(d):
+    """The shared gate of both PDF compositors: the common contract, then the script limit."""
+    d=valid(d);fonts()
+    if d['dir']=='rtl' or any(ord(x)>127 and ord(x) not in fm.getFont('L').face.charWidths for x in json.dumps(d,ensure_ascii=False)):
         raise ValueError('Use the reflow editions or a script-specific print compositor for this manuscript.')
+    return d
+def build(d,dest):
+    d=printable(d)
     a=Print(d,{},io.BytesIO()).run();buf=io.BytesIO();b=Print(d,a,buf).run()
     if a!=b:raise ValueError('unstable pagination')
     with open(dest,'xb') as stream:stream.write(buf.getvalue())
     return b
 if __name__=='__main__':
-    if len(sys.argv)!=3:sys.exit('python3 printbook.py INPUT.json NEW_FILE.pdf')
-    print(build(json.loads(Path(sys.argv[1]).read_text(encoding='utf8')),sys.argv[2]))
+    if len(sys.argv)!=3:usage('python3 printbook.py INPUT.json NEW_FILE.pdf')
+    run_cli(lambda:print(build(load(sys.argv[1]),sys.argv[2])))

@@ -1,6 +1,6 @@
 ---
 name: design-exercises
-description: "After every teaching unit, create deep questions first, optional hints second and fully checked step-by-step solutions later, with error diagnosis and transfer."
+description: "Write practice for a taught unit: a short check, a deeper task, optional hints, and full solutions kept separate. Use when someone asks for exercises, a quiz, a worksheet, a test paper or revision practice. Do not use to mark a learner's answers (check-learning)."
 ---
 # Test understanding at two depths
 
@@ -23,6 +23,10 @@ Every taught subtopic, including a prerequisite detour, ends with a short check 
 8. **defend**. Combine the current idea with an earlier one. Defend an answer, compare methods or propose a test, then name its limit. Add an optional advanced extension when useful.
 
 These are adaptable editorial defaults, not validated psychometric thresholds. Cover the reasoning demands in the discipline's own form. For a first counting lesson, defend can be matching objects twice in different orders. Avoid unexplained advanced machinery. Separate extra prerequisite lessons and allow skipping with a visible gap. For an essay, performance or design supply an example response plus criteria and valid alternative paths. Do not present one style as the only answer.
+
+## Mix earlier ideas in
+
+After the first two units, give every practice set at least one item from an earlier unit, and do not say which method it needs. Put items that use the same method apart from each other. Keep the first practice right after a new idea unmixed, so the learner can find the method before having to choose it. Take the older items from the [checkpoint](../check-learning/references/checkpoint.md) when there is one, overdue first.
 
 ## Per-item key
 

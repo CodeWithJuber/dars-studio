@@ -1,0 +1,20 @@
+name: It does not install or load
+description: An install, update or file export failed
+title: "Install: "
+labels: [install]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Agent, its version and your system
+      placeholder: "Codex CLI 0.180.0, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: The command you ran and what it printed
+      description: Remove tokens, email addresses and private paths first.
+      render: text
+    validations:
+      required: true
