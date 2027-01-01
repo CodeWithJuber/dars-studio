@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import posixpath
 import re
 import sys
 import tempfile
@@ -479,7 +480,7 @@ def without_dead_links(text: str, folder: str, held: set[str]) -> str:
     """Keep the words of a link whose file is not in this pack, and say the file is not here."""
     def swap(match: re.Match) -> str:
         label, target = match.groups()
-        if not local(target) or os.path.normpath(os.path.join(folder, target.split("#")[0])) in held:
+        if not local(target) or posixpath.normpath(posixpath.join(folder, target.split("#")[0])) in held:
             return match.group(0)
         return f"{label} (`{target.split('/')[-1].split('#')[0]}`, not in this pack)"
     return NAMED_LINK_RE.sub(swap, text)
@@ -489,7 +490,7 @@ def repository_links(text: str, src: dict, held: set[str]) -> str:
     """In the plugin archive, point the README at the repository for files that stay there."""
     def swap(match: re.Match) -> str:
         target = match.group(1)
-        if not local(target) or os.path.normpath(target.split("#")[0]) in held:
+        if not local(target) or posixpath.normpath(target.split("#")[0]) in held:
             return match.group(0)
         kind = "raw" if target.lower().endswith((".png", ".jpg", ".svg")) else "blob"
         return f"]({src['repository']}/{kind}/HEAD/{target})"
@@ -547,7 +548,7 @@ def build(out: Path) -> int:
     entries = [(f"{name}/SKILL.md", router), (f"{name}/LICENSE.txt", ROOT / "LICENSE")]
     for p in files:
         rel = p.relative_to(ROOT).as_posix()
-        text = p.suffix == ".md" and without_dead_links(p.read_text(encoding="utf-8"), os.path.dirname(rel), held)
+        text = p.suffix == ".md" and without_dead_links(p.read_text(encoding="utf-8"), posixpath.dirname(rel), held)
         entries.append((f"{name}/{rel}", text or p))
     made.append(out / f"{name}-gemini-app-{version}.zip")
     write_zip(made[-1], entries)

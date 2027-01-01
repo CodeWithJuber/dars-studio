@@ -21,7 +21,7 @@ The first command writes a self-contained HTML reader and a reflowable EPUB with
 
 ## Input, errors and repeatable builds
 
-Manuscripts are UTF-8 JSON of at most 20 MB. Every object accepts only the fields named in this guide and in the two examples. A missing, mistyped or unknown field stops the build and is named by its path, such as `chapters[2].blocks[5].hint`. The three command-line builders write `error: ...` to standard error and exit with status 2 for bad input, an existing output file or a missing package. No builder overwrites a file.
+Manuscripts are UTF-8 JSON of at most 20 MB and 100 levels of nesting. Every object accepts only the fields named in this guide and in the two examples. A missing, mistyped or unknown field stops the build and is named by its path, such as `chapters[2].blocks[5].hint`. The three command-line builders write `error: ...` to standard error and exit with status 2 for bad input, an existing output file or a missing package. No builder overwrites a file.
 
 The same source gives the same HTML and EPUB bytes. The EPUB modification time is `SOURCE_DATE_EPOCH` when set, otherwise the optional `date` field (YYYY-MM-DD), otherwise 1980-01-01.
 

@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import posixpath
 import shutil
 import subprocess
 import sys
@@ -112,7 +113,7 @@ class Build(unittest.TestCase):
             for target in package.LINK_RE.findall(text):
                 file = target.split("#")[0]
                 if package.local(target):
-                    self.assertIn(os.path.normpath(os.path.join(os.path.dirname(page), file)), names, page)
+                    self.assertIn(posixpath.normpath(posixpath.join(posixpath.dirname(page), file)), names, page)
 
     def test_chat_pack_holds_every_workflow_and_no_placeholder(self):
         chat = self.out / "chat"

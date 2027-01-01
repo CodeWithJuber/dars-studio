@@ -105,8 +105,12 @@ class Input(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'in.json'
             path.write_bytes(b'{}'+b' '*(book.MAX_BYTES-2));self.assertEqual(book.load(path),{})
+            # Brackets inside text do not count, and the limit itself is allowed.
+            path.write_bytes(json.dumps({'a':'\\"'+'['*500}).encode());self.assertEqual(book.load(path),{'a':'\\"'+'['*500})
+            path.write_bytes(b'['*book.MAX_DEPTH+b']'*book.MAX_DEPTH);self.assertEqual(len(book.load(path)),1)
             for raw,message in [(b' '*(book.MAX_BYTES+1),'larger than 20 MB'),(b'{"a":','not valid UTF-8 JSON'),
-                    (b'\xff\xfe{','not valid UTF-8 JSON'),(b'['*100000,'nested too deeply')]:
+                    (b'\xff\xfe{','not valid UTF-8 JSON'),(b'['*100000,'nested too deeply'),
+                    (b'['*(book.MAX_DEPTH+1)+b']'*(book.MAX_DEPTH+1),'nested too deeply')]:
                 path.write_bytes(raw)
                 with self.assertRaisesRegex(ValueError,message):book.load(path)
 

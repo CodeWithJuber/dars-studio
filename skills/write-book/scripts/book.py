@@ -13,6 +13,7 @@ ROOT=Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))  # sibling modules, wherever this is imported from
 from diagrams import scene, svg
 MAX_BYTES=20*1024*1024
+MAX_DEPTH=100
 SKILLS=('recall','explain','apply','diagnose','transfer','boundary','create','defend')
 FIELDS='toc key chapter back hint solution answer trap check credit practice retry good guided reset theme larger smaller return next help'.split()
 def require(ok,msg):
@@ -37,9 +38,16 @@ def load(path):
     """Read one UTF-8 JSON manuscript of at most MAX_BYTES."""
     with open(path,'rb') as stream:raw=stream.read(MAX_BYTES+1)
     require(len(raw)<=MAX_BYTES,f'{path}: input is larger than {MAX_BYTES//1048576} MB')
-    try:return json.loads(raw.decode('utf-8-sig'))
-    except RecursionError:raise ValueError(f'{path}: JSON is nested too deeply') from None
+    try:
+        source=raw.decode('utf-8-sig')
+        # Counted here because the parser's own limit changes with the Python version and the stack size.
+        depth=0
+        for mark in re.finditer(r'"(?:[^"\\]|\\.)*"|[][{}]',source):
+            depth+={'[':1,'{':1,']':-1,'}':-1}.get(mark[0],0)
+            if depth>MAX_DEPTH:break
+        else:return json.loads(source)
     except ValueError as ex:raise ValueError(f'{path}: not valid UTF-8 JSON, {ex}') from None
+    raise ValueError(f'{path}: JSON is nested too deeply')
 def https_url(raw,where):
     """Accept an absolute https link without credentials. Returns it with a lower-case scheme."""
     bad=where+': use a full https:// URL without credentials'
