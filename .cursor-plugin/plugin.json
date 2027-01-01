@@ -1,12 +1,13 @@
 {
   "name": "dars-studio",
-  "description": "Learn any subject from its origins to current research. Rebuild ideas with demonstrations, rigorous arguments, real decisions, deep practice and linked prerequisite lessons.",
-  "version": "0.12.0",
+  "description": "Learn a subject in your own language, from the first missing step. Linked prerequisite lessons, worked demonstrations, deep practice and honest review, with illustrated books as PDF, EPUB and HTML.",
+  "version": "0.13.0",
   "author": {
     "name": "Zubair Shaikh"
   },
   "homepage": "https://github.com/CodeWithJuber/dars-studio",
   "repository": "https://github.com/CodeWithJuber/dars-studio",
+  "license": "MIT",
   "keywords": [
     "education",
     "tutor",

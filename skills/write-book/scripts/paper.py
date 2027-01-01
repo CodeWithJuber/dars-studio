@@ -1,11 +1,17 @@
 """Compact, continuous-reading PDF by default. Pass --print for fixed 6 × 9 in pages."""
 from dataclasses import dataclass
 from pathlib import Path
-import json,io,sys
-from printbook import Print,W,H,INK,NAVY,RED,MUTED,TEAL,textblock,fm,ImageReader
-from printbook import build as printed
-from book import valid,picture,groups,final_answer,index_entries
+import io,sys
+ROOT_DIR=str(Path(__file__).resolve().parent)
+if ROOT_DIR not in sys.path:sys.path.insert(0,ROOT_DIR)
+from book import groups,picture,final_answer,index_entries,load,run_cli,usage,fail
 from diagrams import scene
+try:
+    from printbook import Print,W,H,INK,NAVY,RED,MUTED,TEAL,textblock,printable,ImageReader
+    from printbook import build as printed
+except ImportError as ex:
+    if __name__=='__main__':fail(ex)
+    raise
 
 SIDE=24
 WIDTH=W-2*SIDE
@@ -196,14 +202,12 @@ class Compact(Print):
 def build(d,dest,mode='compact'):
     if mode=='print':return printed(d,dest)
     if mode!='compact':raise ValueError('unknown PDF format')
-    valid(d)
-    if d['dir']=='rtl' or any(ord(x)>127 and ord(x) not in fm.getFont('L').face.charWidths for x in json.dumps(d,ensure_ascii=False)):
-        raise ValueError('Use the reflow editions or a script-specific print compositor for this manuscript.')
+    d=printable(d)
     a=Compact(d,{},io.BytesIO()).run();buf=io.BytesIO();b=Compact(d,a,buf).run()
     if a!=b:raise ValueError('unstable pagination')
     with open(dest,'xb') as stream:stream.write(buf.getvalue())
     return b
 if __name__=='__main__':
     if len(sys.argv) not in (3,4) or (len(sys.argv)==4 and sys.argv[3]!='--print'):
-        sys.exit('python3 paper.py INPUT.json NEW_FILE.pdf [--print]')
-    print(build(json.loads(Path(sys.argv[1]).read_text(encoding='utf8')),sys.argv[2],'print' if len(sys.argv)==4 else 'compact'))
+        usage('python3 paper.py INPUT.json NEW_FILE.pdf [--print]')
+    run_cli(lambda:print(build(load(sys.argv[1]),sys.argv[2],'print' if len(sys.argv)==4 else 'compact')))

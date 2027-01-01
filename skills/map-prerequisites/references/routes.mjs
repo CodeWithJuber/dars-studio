@@ -1,6 +1,6 @@
 // A local teaching aid. Input is JSON data. No network, assessment or persistence.
-import { readFileSync, realpathSync } from 'node:fs'
-import { pathToFileURL } from 'node:url'
+import { isId, isLine, isPositive, need as expect, onlyFields as fields, publicURL, PUBLISHED_BAD_INPUT, runCLI }
+  from '../../teach-topic/scripts/shared.mjs'
 
 export const defaultLabels = Object.freeze({
   goal: 'Goal', route: 'Practice order', optional: 'Optional reading',
@@ -12,24 +12,10 @@ export const defaultLabels = Object.freeze({
   nextWindow: 'Continue in another window', depth: 'Depth limit', nodes: 'Concept limit'
 })
 
-function expect(condition, message) {
-  if (!condition) throw new Error(message)
-}
-function fields(obj, allowed, where) {
-  expect(obj && typeof obj === 'object' && !Array.isArray(obj), `${where} must be an object`)
-  for (const k of Object.keys(obj)) expect(allowed.includes(k), `unknown field ${where}.${k}`)
-}
 function line(value, where) {
-  expect(typeof value === 'string' && value.trim() &&
-    !/[\u0000-\u001F\u007F-\u009F\u2028\u2029]/u.test(value), `${where} must be a nonblank line`)
+  expect(isLine(value), `${where} must be a nonblank line`)
 }
-function urlFor(raw) {
-  expect(typeof raw === 'string' && /^https?:\/\/[^/\s]/i.test(raw) && !/[\s\\<>]/u.test(raw),
-    'source URL must be an absolute HTTP(S) URL')
-  const url = new URL(raw)
-  expect(url.hostname && !url.username && !url.password, 'source URL must have a host and no credentials')
-  return url.href.replaceAll('&', '&amp;')
-}
+const urlFor = raw => publicURL(raw).href.replaceAll('&', '&amp;')
 
 function index(data) {
   fields(data, ['root', 'concepts', 'limits', 'labels'], 'guide')
@@ -39,16 +25,16 @@ function index(data) {
   fields(limits, ['depth', 'nodes'], 'limits')
   const { depth = 6, nodes = 24 } = limits
   expect(Number.isSafeInteger(depth) && depth >= 0, 'limits.depth must be a nonnegative integer')
-  expect(Number.isSafeInteger(nodes) && nodes > 0, 'limits.nodes must be a positive integer')
+  expect(isPositive(nodes), 'limits.nodes must be a positive integer')
   expect(Array.isArray(concepts) && concepts.length, 'concepts must be a nonempty array')
   const map = new Map()
   for (const c of concepts) {
     fields(c, ['id', 'title', 'version', 'question', 'steps', 'example', 'check', 'transfer',
       'answer', 'transferAnswer', 'sources', 'links'], 'concept')
     const { id, version = 1, steps, links, sources } = c
-    expect(typeof id === 'string' && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id), 'invalid concept id')
+    expect(isId(id), 'invalid concept id')
     expect(!map.has(id), 'duplicate concept ' + id)
-    expect(Number.isSafeInteger(version) && version > 0, `${id}.version must be a positive integer`)
+    expect(isPositive(version), `${id}.version must be a positive integer`)
     for (const key of ['title', 'question', 'example', 'check', 'transfer']) line(c[key], id + '.' + key)
     for (const key of ['answer', 'transferAnswer']) if (key in c) line(c[key], id + '.' + key)
     expect(c.check.trim() !== c.transfer.trim(), id + ' needs a distinct transfer task')
@@ -71,7 +57,7 @@ function index(data) {
       expect(!seen.has(e.to), `duplicate link ${id} -> ${e.to}`)
       seen.add(e.to)
       expect(['required', 'useful', 'alternative', 'enrichment'].includes(e.kind), id + ' invalid link kind')
-      if ('step' in e) expect(Number.isSafeInteger(e.step) && e.step > 0 && e.step <= steps.length,
+      if ('step' in e) expect(isPositive(e.step) && e.step <= steps.length,
         id + ' invalid interruption step')
     }
     map.set(id, c)
@@ -222,22 +208,15 @@ export function renderGuide(data) {
   return render(guide, plan(guide), data.labels)
 }
 
-const direct=a=>{try{return !!a&&[a,realpathSync(a)].some(p=>pathToFileURL(p).href===import.meta.url)}catch{return false}}
-if (direct(process.argv[1])) {
-  try {
-    const args = process.argv.slice(2)
-    const inspect = args[0] === '--plan'
-    if (inspect) args.shift()
-    expect(args.length === 1, 'Usage: node routes.mjs [--plan] guide.json|-')
-    const data = JSON.parse(readFileSync(args[0] === '-' ? 0 : args[0], 'utf8'))
-    const guide = index(data), route = plan(guide)
-    process.stdout.write(inspect ? JSON.stringify(route, null, 2) + '\n' : render(guide, route, data.labels))
-    if (!route.requiredMapped) {
-      console.error('Required route unfinished. Inspect the frontier with --plan.')
-      process.exitCode = 2
-    }
-  } catch (error) {
-    console.error(error.message)
-    process.exitCode = 1
+runCLI(import.meta.url, (args, io) => {
+  const inspect = args[0] === '--plan'
+  if (inspect) args.shift()
+  expect(args.length === 1, 'Usage: node routes.mjs [--plan] guide.json|-')
+  const data = io.readJSON(args[0])
+  const guide = index(data), route = plan(guide)
+  if (!route.requiredMapped) {
+    console.error('Required route unfinished. Inspect the frontier with --plan.')
+    process.exitCode = 2
   }
-}
+  return inspect ? route : io.text(render(guide, route, data.labels))
+}, { badInput: PUBLISHED_BAD_INPUT })

@@ -1,6 +1,6 @@
 ---
 name: verify-material
-description: "Check teaching claims, worked solutions, sources, translations, references and optional Quranic reflection before releasing a lesson or book."
+description: "Check facts, worked solutions, sources, translations and references in teaching material. Use when asked if a lesson, answer key or citation is correct, and before release. Do not use to test whether the explanation is understandable (review-lesson) or to gather new research (research-topic)."
 ---
 # Check evidence on its own terms
 
@@ -15,7 +15,7 @@ Re-solve exercises independently of the supplied answer when feasible. For math 
 
 If Mizan Mind is available and requested, use it for scope, fairness, evidence, focused repair and honest reporting. A portable alternative is to ask what the learner needs, what is known, what could be wrong, what small example distinguishes the cases and how to correct a failed check. Review the exercise independently. Record only the observable result and useful rationale.
 
-For a requested Quranic reflection, open the passage and a named tafsir in context. For example, consult [16:125](https://quran.com/16/125) with [Ibn Kathir, abridged](https://quran.com/an-nahl/125/tafsirs/en-tafisr-ibn-kathir) on inviting with wisdom, and [17:36](https://quran.com/17/36) with [Ibn Kathir, abridged](https://quran.com/al-isra/36/tafsirs/en-tafisr-ibn-kathir) on claims without knowledge. Label any pedagogical application as reflection. Check whether feedback preserves dignity and whether evidence supports any statement about ability. Use field evidence for subject claims. Keep religious framing learner-controlled. Do not infer beliefs, force analogies or invent scientific meanings. Never quote from memory. If unavailable, disclose the missing check and proceed with ordinary teaching. Give no binding ruling.
+The Tier 2 [Quran-informed design review](../review-lesson/references/tiers.md#the-quran-informed-design-review) is on by default and off on request. To check it, or any Quranic reflection a user asks for, open the passage and a named tafsir in context. For example, consult [16:125](https://quran.com/16/125) with [Ibn Kathir, abridged](https://quran.com/an-nahl/125/tafsirs/en-tafisr-ibn-kathir) on inviting with wisdom, and [17:36](https://quran.com/17/36) with [Ibn Kathir, abridged](https://quran.com/al-isra/36/tafsirs/en-tafisr-ibn-kathir) on claims without knowledge. Label any pedagogical application as reflection. Check whether feedback preserves dignity and whether evidence supports any statement about ability. Use field evidence for subject claims. Keep religious framing learner-controlled. Do not infer beliefs, force analogies or invent scientific meanings. Never quote from memory. If unavailable, disclose the missing check and proceed with ordinary teaching. Give no binding ruling.
 
 Before release label the revision verified for the checked scope, needs repair, or unresolved. Return the exact item to change and the next independent check. A majority vote cannot settle a fact. Do not expose private reasoning or learner identifiers.
 

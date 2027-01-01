@@ -1,6 +1,6 @@
 ---
 name: check-learning
-description: "Evaluate an actual learner's explanation and fresh application, diagnose a gap, give a hint or schedule an optional later check."
+description: "Assess what a real learner wrote, said or did, find the gap, give the smallest hint and plan a later check. Use when a learner submits an answer, says test me, returns after a break, or wants spaced review. Do not use for AI readers or for reviewing a draft (review-lesson)."
 ---
 # Assess the work the learner actually did
 
@@ -28,6 +28,20 @@ One prompt at a time. Ask for a prediction, a choice or act and a short reason. 
 | Later fresh, unaided success after demonstration | Record retained on the date checked, with task context |
 | New contradiction or changed concept | Reopen the affected evidence and diagnose before changing level |
 
-The proposed decision rule is a transparent product default. Validate it on real learners. Offer review next session, after a few days, and later if useful. Adjust to the learner's deadline, effort, success and forgetting. These are trial intervals. Never silently schedule external reminders. Track the difference between a language problem and a concept gap. Provide local summaries only on request, with a delete or discard option. Never use an AI reader score, time spent, confidence or replay of the same prompt as proof.
+## What you may say about the learner
+
+| State | Say | Do not say |
+|---|---|---|
+| practice or helped | "You worked through it with help" | "You know this" |
+| demonstrated | "You showed this today, without help, on a new case" | "Mastered", "complete", "learned" |
+| retained | "You still had it on [date], in [context]" | "Permanent", "certified" |
+
+Demonstrated needs one explanation and one fresh application in the same session. That shows the idea is available today. Only a later unaided success on a new item, at least a day after, supports "retained". Use "mastered" for an idea only at that point, and always with the date and the task.
+
+## Space and mix the rechecks
+
+When the learner wants to keep what they learned, offer the [portable checkpoint](references/checkpoint.md). It is one small file they hold, listing each idea, when it was last shown, when it is next due and a seed for a fresh question. At the start of a later session ask for it, test what is due before teaching anything new, and hand back the updated file. Mix ideas so that two of the same kind do not come in a row. Without file tools, print the same table for the learner to paste back.
+
+The proposed decision rule is a transparent product default. Validate it on real learners. Offer review after one day, three days, a week, three weeks and two months, lengthening after an unaided success and shortening after a miss. Adjust to the learner's deadline, effort, success and forgetting. These are trial intervals. Never silently schedule external reminders. Track the difference between a language problem and a concept gap. Provide local summaries only on request, with a delete or discard option. Never use an AI reader score, time spent, confidence or replay of the same prompt as proof.
 
 For a sequence of volumes use [two entry levels](../write-book/references/series.md), a mixed exit task and a focused retry before recommending the next topic.

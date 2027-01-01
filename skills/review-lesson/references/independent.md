@@ -41,4 +41,4 @@ The result contains `status`, `reason`, sanitized `draft` and private `history`.
 
 One deadline covers all callbacks and retries (default 45 seconds, allowed range 1–600000 ms). Adapters must be asynchronous and honor cancellation. Synchronous work can block the Node event loop. Use host-level process deadlines where necessary.
 
-Run `node --test independent.test.mjs` in this directory. Tests use simulated receipts and make no external calls. They establish coordinator behavior only.
+In a checkout of the repository, run `node --test independent.test.mjs` in this directory. The release zips leave the tests out. Tests use simulated receipts and make no external calls. They establish coordinator behavior only.

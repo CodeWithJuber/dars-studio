@@ -13,7 +13,7 @@ The [example](walk-example.json) demonstrates this path. It is a navigation exer
 
 ## Local helper
 
-[walk.mjs](walk.mjs) uses Node 18 or newer and the adjacent [route renderer](routes.mjs). No installation or network is needed. Use the [existing JSON format](routes.md) with a numbered step on every required edge. The optional top-level aliases object maps each synonym ID to a canonical ID or another declared synonym. One required use per child per lesson is supported. Split multiple separate interruptions in a single lesson into named sublessons. Use distinct IDs for distinct meanings.
+[walk.mjs](walk.mjs) uses Node 20 or newer, the adjacent [route renderer](routes.mjs) and the [shared rules](../../teach-topic/scripts/shared.mjs), so keep the skill folders together. No installation or network is needed. Use the [existing JSON format](routes.md) with a numbered step on every required edge. The optional top-level aliases object maps each synonym ID to a canonical ID or another declared synonym. One required use per child per lesson is supported. Split multiple separate interruptions in a single lesson into named sublessons. Use distinct IDs for distinct meanings.
 
 From this directory run the following in an empty working area for outputs. Use fresh filenames for each checkpoint.
 
@@ -22,6 +22,8 @@ node walk.mjs walk-example.json --guide > linked.md
 node walk.mjs walk-example.json --lane book --limit 2 > start.json
 node --test walk.test.mjs routes.test.mjs
 ```
+
+The `node --test` line needs a checkout of the repository. The release zips leave the tests out.
 
 The complete guide keeps optional reading and returns. The action list visits required lessons only. To follow an optional branch, choose that concept as the root of a separate guide. The original short renderer still honours its display limits. Here the limit controls how many upcoming actions appear, eight by default. Traversal uses an iterative stack. The guide, dependency index and checkpoint must fit local memory. Split a very large course into connected volumes and retain each outside prerequisite and its outstanding return until checked.
 
@@ -46,7 +48,7 @@ Copy the exact `key` and `ticket` from the next task into one JSON array called 
 ```sh
 node walk.mjs walk-example.json --state start.json --events events.json --limit 1 > after.json
 node walk.mjs walk-example.json --state after.json --lane learner --limit 1
-node walk.mjs walk-example.json --state after.json --reopen study:double --reason 'Check a revised picture'
+node walk.mjs walk-example.json --state after.json --reopen study:double --reason-file reason.txt
 ```
 
 The next book action after the example is the return to step 2 in the powers lesson. The learner lane still begins with copying. The third command shows how to revisit the recorded book action. Save its output separately if you intend to continue from that state.

@@ -1,27 +1,20 @@
 // Resume exact dependency questions. Only the caller can supply or judge evidence.
-import { createHash } from 'node:crypto'
-import { readFileSync, realpathSync } from 'node:fs'
-import { pathToFileURL } from 'node:url'
+import { digest as hash, isId, isLine as plain, isObject as data, isPositive, need, onlyFields as keys,
+  PUBLISHED_BAD_INPUT, readFlags, runCLI } from '../../teach-topic/scripts/shared.mjs'
 import { planGuide, renderGuide } from './routes.mjs'
 
-const idPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 const lanes = ['book', 'learner']
-const need = (ok, why) => { if (!ok) throw Error(why) }
-const data = x => x !== null && typeof x === 'object' && !Array.isArray(x)
-const plain = s => typeof s === 'string' && !!s.trim() && !/[\u0000-\u001f\u007f]/u.test(s)
-function keys(o, allowed, where) {
-  need(data(o) && Object.keys(o).every(k => allowed.includes(k)), 'invalid ' + where)
-}
-const digest = (...parts) => createHash('sha256').update(JSON.stringify(parts)).digest('hex')
+const digest = (...parts) => hash(parts)
 
 // Resolve explicitly declared synonyms only. Never infer equivalence from a spelling.
 function normalize(raw) {
+  need(data(raw), 'guide must be an object')
   const { aliases = {}, ...base } = raw
-  need(data(aliases) && Array.isArray(base.concepts), 'invalid aliases or concepts')
+  need(data(aliases) && Array.isArray(base.concepts) && base.concepts.every(data), 'invalid aliases or concepts')
   const names = new Set(base.concepts.map(c => c.id))
   const synonyms = new Map(Object.entries(aliases))
   for (const [from, to] of synonyms) {
-    need(typeof to === 'string' && idPattern.test(from) && idPattern.test(to), 'invalid alias')
+    need(isId(from) && isId(to), 'invalid alias')
     need(!names.has(from), 'alias shadows lesson ' + from)
   }
   for (const alias of synonyms.keys()) {
@@ -37,7 +30,7 @@ function normalize(raw) {
   }
   const resolve = id => synonyms.get(id) ?? id
   const guide = { ...base, root:resolve(base.root), concepts:base.concepts.map(c => {
-    need(Array.isArray(c.links), c.id + ' missing links')
+    need(Array.isArray(c.links) && c.links.every(data), c.id + ' missing links')
     const links = c.links.map(e => {
       if (e.kind === 'required') need(Number.isSafeInteger(e.step), c.id + ' -> ' + e.to + ' missing step')
       return { ...e, to:resolve(e.to) }
@@ -139,8 +132,7 @@ function readLane(g, lane, saved, invalidated) {
   need(Array.isArray(parked),'invalid parked repairs')
   for (const repair of saved.repair===null ? parked : [saved.repair,...parked]) {
     keys(repair,['key','revision','evidence','attempts','method','example','previousMethod','previousExample'], 'repair')
-    need(plain(repair.key) && plain(repair.evidence) && Number.isSafeInteger(repair.attempts) &&
-      repair.attempts > 0 && !done.has(repair.key), 'invalid repair record')
+    need(plain(repair.key) && plain(repair.evidence) && isPositive(repair.attempts) && !done.has(repair.key), 'invalid repair record')
     if (repair.method !== undefined || repair.example !== undefined)
       need(plain(repair.method) && plain(repair.example), 'incomplete repair')
     need(!repairs.has(repair.key),'duplicate pending repair')
@@ -182,7 +174,7 @@ export function walk(guide, options={}) {
   const { lane='learner', limit=8, events=[] } = options
   const state = options.state ?? { format:1,book:blank(),learner:blank() }
   keys(state,['format', ...lanes],'checkpoint')
-  need(state.format === 1 && lanes.includes(lane) && Number.isSafeInteger(limit) && limit > 0 &&
+  need(state.format === 1 && lanes.includes(lane) && isPositive(limit) &&
     Array.isArray(events), 'expected format 1, book or learner, positive limit and events array')
   const g = compile(guide), tasks = [...g.tasks.values()]
   const invalidated = []
@@ -275,37 +267,30 @@ export function reopenEvent(guide,state,lane,key,evidence) {
   return { action:'reopen', key, ticket:opening(lane,state[lane].seq,t), evidence }
 }
 
-const direct=a=>{try{return !!a&&[a,realpathSync(a)].some(p=>pathToFileURL(p).href===import.meta.url)}catch{return false}}
-if (direct(process.argv[1])) {
-  try {
-    const [name,...args]=process.argv.slice(2)
-    const read = file => JSON.parse(readFileSync(file==='-'?0:file,'utf8'))
-    need(name && !name.startsWith('--'),'Usage: node walk.mjs guide.json [--guide | --lane learner|book --limit n --state previous.json --events events.json]')
-    const guide=read(name)
-    if (args.length===1 && args[0]==='--guide') process.stdout.write(fullGuide(guide))
-    else {
-      const options={}
-      const flags=new Map()
-      for (let i=0;i<args.length;i+=2) {
-        const opt=args[i], value=args[i+1]
-        need(['--state','--events','--lane','--limit','--reopen','--reason'].includes(opt) && value && !flags.has(opt),
-          'invalid or duplicate option '+opt)
-        flags.set(opt,value)
-        if (opt==='--state') {
-          const prior=read(value)
-          options.state=prior.state ?? prior
-          if (!options.lane && prior.lane) options.lane=prior.lane
-        }
-        if (opt==='--events') options.events=read(value)
-        if (opt==='--lane') options.lane=value
-        if (opt==='--limit') options.limit=Number(value)
-      }
-      if (flags.has('--reopen') || flags.has('--reason')) {
-        need(options.state && !options.events && flags.has('--reopen') && flags.has('--reason'),
-          'use --reopen and --reason with --state, without --events')
-        options.events=[reopenEvent(guide,options.state,options.lane??'learner',flags.get('--reopen'),flags.get('--reason'))]
-      }
-      process.stdout.write(JSON.stringify(walk(guide,options),null,2)+'\n')
-    }
-  } catch (error) { console.error(error.message);process.exitCode=1 }
-}
+const usage = 'Usage: node walk.mjs guide.json|- [--guide | --lane learner|book --limit n --state previous.json|- ' +
+  '--events events.json|- | --state previous.json --reopen key --reason-file reason.txt|- | --reason text]'
+runCLI(import.meta.url, ([name, ...args], io) => {
+  need(name && !name.startsWith('--'), usage)
+  const guide = io.readJSON(name)
+  if (args.length === 1 && args[0] === '--guide') return io.text(fullGuide(guide))
+  const flags = readFlags(args, { '--state':'state', '--events':'events', '--lane':'lane', '--limit':'limit',
+    '--reopen':'reopen', '--reason':'reason', '--reason-file':'reasonFile' })
+  const options = {}
+  if (flags.state) {
+    const prior = io.readJSON(flags.state)
+    need(data(prior), 'checkpoint must be an object')
+    options.state = prior.state ?? prior
+    if (prior.lane) options.lane = prior.lane
+  }
+  if (flags.events) options.events = io.readJSON(flags.events)
+  if (flags.lane) options.lane = flags.lane
+  if (flags.limit) options.limit = Number(flags.limit)
+  if (flags.reopen || flags.reason || flags.reasonFile) {
+    need(options.state && !options.events && flags.reopen && !flags.reason !== !flags.reasonFile,
+      'use --reopen and one of --reason or --reason-file with --state, without --events')
+    // Words from a learner belong in a file or on standard input, away from the shell.
+    const reason = flags.reason ?? io.readText(flags.reasonFile).replace(/\s+/gu,' ').trim()
+    options.events = [reopenEvent(guide,options.state,options.lane ?? 'learner',flags.reopen,reason)]
+  }
+  return walk(guide,options)
+}, { badInput: PUBLISHED_BAD_INPUT })

@@ -1,10 +1,10 @@
 ---
 name: review-lesson
-description: "Coordinate independent beginner, intermediate and advanced readers of a lesson, prerequisite or chapter. Check exact coverage and evidence, repair the earliest gap, then retest."
+description: "Test whether a finished lesson or chapter can be understood, using separate beginner, intermediate and advanced AI readers, then repair and retest. Use when someone asks to review a draft, and before a lesson is given to others. It picks the review tier. Do not use for fact checking (verify-material) or a learner's own answers (check-learning)."
 ---
 # Test whether the teaching itself is enough
 
-For deep study, books and recurring doubts, run the [specialist reviews](../specialist-review/SKILL.md) alongside this three-reader panel. Keep their tasks and receipts separate. The source investigator, teacher and author cannot certify a lesson they helped write. Check [coverage of individual concepts](../master-a-topic/references/depth.md) before and after revision.
+Pick a [review tier](references/tiers.md) first and report the one that ran. This skill is Tier 1. For books, full courses and doubts that survive a repair, Tier 2 adds the [specialist reviews](../specialist-review/SKILL.md) alongside this three-reader panel. Keep their tasks and receipts separate. The source investigator, teacher and author cannot certify a lesson they helped write. Check [coverage of individual concepts](../master-a-topic/references/depth.md) before and after revision.
 
 
 Keep writing, independent reading and verification separate. The author writes. The coordinator freezes and distributes. Three distinct AI readers test. A verifier solves the problems and checks the underlying sources separately. The editor resolves disagreements and records outstanding issues. A writer or reader cannot count as their own independent verifier. If only one coordinator can check the key, identify the check as local and leave external verification unclaimed.

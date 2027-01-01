@@ -1,6 +1,14 @@
 # Manuscript and export guide for edition 2
 
-From the write-book directory run the following on a trusted local copy using Python 3.10 or newer. Choose a new basename each time. The reflow generator uses the standard library. The PDF compositor additionally needs ReportLab. Script paths are resolved from the plugin, so keep its assets directory together.
+From the write-book directory run the following on a trusted local copy using Python 3.10 or newer. Choose a new basename each time. Script paths are resolved from the plugin, so keep its assets directory together.
+
+| Output or helper | Needs beyond the standard library |
+|---|---|
+| HTML and EPUB from book.py, and every check script | nothing |
+| PDF from paper.py, with or without `--print`, and from printbook.py | ReportLab |
+| Tagged PDF from `Structure.finish` in edition.py | pypdf |
+
+Install both with `python3 -m pip install -r requirements.txt` from the write-book directory. [requirements.txt](../requirements.txt) states the accepted versions.
 
 ```sh
 python3 scripts/book.py references/example.json ./reading-copy
@@ -11,9 +19,17 @@ python3 scripts/paper.py references/example.json ./print-copy.pdf --print
 
 The first command writes a self-contained HTML reader and a reflowable EPUB with native contents and a local cover when supplied. The second builds a compact PDF with bookmarks, cross-links and folios. The third is a different subject, without illustrated story assets. The last command selects the optional fixed-size 6 × 9 inch print composition. Keep both [the compact compositor](../scripts/paper.py) and [the shared print helpers](../scripts/printbook.py) beside each other. Use the example filenames for testing. Start a new source file for a real title.
 
+## Input, errors and repeatable builds
+
+Manuscripts are UTF-8 JSON of at most 20 MB. Every object accepts only the fields named in this guide and in the two examples. A missing, mistyped or unknown field stops the build and is named by its path, such as `chapters[2].blocks[5].hint`. The three command-line builders write `error: ...` to standard error and exit with status 2 for bad input, an existing output file or a missing package. No builder overwrites a file.
+
+The same source gives the same HTML and EPUB bytes. The EPUB modification time is `SOURCE_DATE_EPOCH` when set, otherwise the optional `date` field (YYYY-MM-DD), otherwise 1980-01-01.
+
+The HTML reader carries a Content-Security-Policy that allows only its own embedded style, script, fonts and images. Editing the built page by hand blocks the edited style or script. Rebuild from the source.
+
 ## UTF-8 JSON contract
 
-Use [example.json](example.json) for the full structure. Supply unique lowercase id, title, subtitle, author, lang (BCP 47), dir (ltr or rtl), ui strings and an ordered chapters array. Replace the ui translations, especially navigation, accessibility labels, hints and solutions. Text fields are plain text. Localise all user-facing content and use a short running title in shortTitle if necessary. Optional fields include series, edition, prefaceTitle with preface paragraphs, keyIntro, marking, credits and answersPerPage. Use a new publication ID after changing the assessment order.
+Use [example.json](example.json) for the full structure. Supply unique lowercase id, title, subtitle, author, lang (BCP 47), dir (ltr or rtl), ui strings and an ordered chapters array. Replace the ui translations, especially navigation, accessibility labels, hints and solutions. Text fields are plain text. Localise all user-facing content and use a short running title in shortTitle if necessary. Optional fields include date, shortTitle, series, edition, colophon, prefaceTitle with preface paragraphs, keyIntro, marking, credits and answersPerPage. Use a new publication ID after changing the assessment order.
 
 A cover or a chapter art entry contains file and alt. Use a simple .jpg or .png filename inside assets/art. Provide a portrait 2 to 3 cover with matching title and byline. Chapter illustrations work best at about 2 to 1 with white edges. Check the pixel size and crop at reading size. Use the example images only with the corresponding story. Place original authorised illustrations for another subject in a local working copy. Readers run with no external image or font calls.
 
@@ -27,7 +43,7 @@ The compact PDF uses measured paragraphs and variable page heights for scroll re
 | equation | text with simple inline arithmetic. Integer fractions get stacked in PDF and HTML. EPUB retains slash notation |
 | steps | items containing ordered short strings |
 | terms | items containing term and definition pairs |
-| source | text and a full https URL |
+| source | text and url, a full https URL without credentials |
 | link | text and to referencing another chapter id |
 | figure | kind, alt and caption. Use bars plus rows for custom data. See below |
 | quiz or task | A continuous practice group at the end of the chapter |

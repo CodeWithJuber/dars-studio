@@ -5,53 +5,134 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }}, Node ${{ matrix.node }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest versions the README promises, and the newest, on each system.
+          - { os: ubuntu-latest, python: "3.10", node: "20" }
+          - { os: ubuntu-latest, python: "3.15", node: "26", browser: true }
+          - { os: macos-latest, python: "3.14", node: "24" }
+          - { os: windows-latest, python: "3.14", node: "24" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - name: Manifests, skill limits and links
-        run: python3 tools/package.py check
-      - name: Skill helpers (Node)
-        run: node --test skills/*/references/*.test.mjs skills/*/scripts/*.test.mjs
-      - name: Skill helpers (Python)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install the PDF packages
+        run: python -m pip install --disable-pip-version-check -r skills/write-book/requirements.txt
+      - name: Install a browser for the HTML reader test
+        if: matrix.browser
         run: |
-          python3 -B skills/master-a-topic/scripts/test_scan.py
-          python3 -B skills/verify-material/scripts/test_audit_items.py
-          python3 -B skills/verify-material/scripts/test_notation.py
-      - name: Packaging
-        run: python3 -B tools/test_package.py
+          npm install --no-save --no-package-lock playwright@1.66.1
+          npx playwright install --with-deps chromium
+      # The job with the browser can run everything, so a skipped test fails it.
+      - name: Every check and test
+        run: python tools/test_all.py ${{ matrix.browser && '--no-skips' || '' }}
 
-  # Runs each vendor's newest validator, so a format change shows up here. It does not gate a release.
-  hosts:
-    name: Vendor validators
+  coverage:
+    name: Coverage report
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - name: Claude Code
-        run: npx --yes @anthropic-ai/claude-code plugin validate . --strict
-      - name: Gemini CLI
-        run: npx --yes @google/gemini-cli extensions validate .
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: python -m pip install --disable-pip-version-check -r skills/write-book/requirements.txt coverage==7.18.1
+      - name: Node helpers
+        run: node --test --experimental-test-coverage $(git ls-files '*.test.mjs')
+      - name: Python helpers
+        run: |
+          for file in $(git ls-files '*test_*.py' ':!tools/test_all.py'); do python -m coverage run --parallel-mode --source=skills,tools "$file"; done
+          python -m coverage combine --quiet
+          python -m coverage report --skip-empty --omit='*/test_*.py'
+
+  # Builds the zips once. The vendor check and the release both use these exact files.
+  package:
+    name: Build the zips
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build twice and compare
+        run: |
+          python3 tools/package.py build dist
+          python3 tools/package.py build "$RUNNER_TEMP/again"
+          cmp dist/SHA256SUMS "$RUNNER_TEMP/again/SHA256SUMS"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zips
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS
+          if-no-files-found: error
+
+  # Installs the built plugin zip with six vendor CLIs. Pull requests and releases use the pinned
+  # versions in tools/check_hosts.sh. The weekly run uses the newest ones, to notice a format change early.
+  hosts:
+    name: Vendor installs
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: zips
+          path: dist
+      - name: Check the sums and unpack the plugin zip
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS)
+          version="$(python3 -c "import json; print(json.load(open('plugin.json'))['version'])")"
+          unzip -q "dist/dars-studio-$version.zip" -d "$RUNNER_TEMP/dars-studio"
+      - name: Install with each vendor's CLI
+        run: tools/check_hosts.sh "$RUNNER_TEMP/dars-studio" ${{ github.event_name == 'schedule' && 'latest' || 'pinned' }}
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: test
+    needs: [test, hosts]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Tag must match plugin.json
         run: |
           version="$(python3 -c "import json; print(json.load(open('plugin.json'))['version'])")"
           test "$GITHUB_REF_NAME" = "v$version" || { echo "Tag $GITHUB_REF_NAME does not match plugin.json version $version"; exit 1; }
-      - name: Build
-        run: python3 tools/package.py build
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: zips
+          path: dist
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*.zip
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Dars Studio ${GITHUB_REF_NAME#v}" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS --title "Dars Studio ${GITHUB_REF_NAME#v}" --generate-notes

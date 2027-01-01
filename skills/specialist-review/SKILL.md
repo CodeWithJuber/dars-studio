@@ -1,6 +1,6 @@
 ---
 name: specialist-review
-description: "Use for deep lessons, books, important prerequisites or repeated confusion in any subject. Dispatch separate expert reviewers for intuition, visuals, likely doubts, human learning, language, teaching, history, current evidence, theory, applications, dependencies, explanatory media, assessment, rigorous objections and optional Quranic pedagogy."
+description: "Run named expert reviewers on a book, a course or an explanation that still fails after a reader review. Use when review-lesson selects Tier 2 or someone asks for specialist reviewers. Includes a Quran-informed teaching-design review by default, off on request. Do not use for a normal lesson or as the first review (review-lesson)."
 ---
 # Make the explanation earn each step
 
@@ -15,7 +15,7 @@ A correct answer and an understandable path require different tests. A learner's
 
 ## Assign specialists in fresh contexts
 
-For a deep audit, use all 14 core briefs in the role directory. This private edition requests the fifteenth, Quranic pedagogy, as an internal teaching-design review in deep mode. Set quran=true for that review unless the user excludes it or asks for a different frame. In learner-facing material include religious reflection only when requested. A single targeted check may use just its named reviewer. Describe that result narrowly. Human learning and accessibility review applies across subjects. Separate disciplinary evidence determines the subject claims.
+This is Tier 2. Start with the eight roles in the [tier guide](../review-lesson/references/tiers.md#the-tier-2-panel) and add others when the material has the feature they check. Run all 14 core briefs when the user asks for the full panel. The fifteenth, Quran-informed pedagogy, reviews the teaching design and is on by default. Before it first runs, tell the user it is included and how to turn it off. Set quran=true for that review, and quran=false when the user excludes it or asks for a different frame. In learner-facing material include religious reflection only when requested. Describe a subset or a single check by the roles that ran. Human learning and accessibility review applies across subjects. Separate disciplinary evidence determines the subject claims.
 
 - **Coverage.** Use a packet per concept or compact set with a single checkable transition. For each required supporting lesson repeat the same checks, including its parent's exact retry. Also send the full route and coverage index to the doubts, prerequisite, teacher and research reviewers. For a large work use consecutive windows with explicit incoming and outgoing dependencies. Reconcile duplicate concepts by meaning and revision. A sampled review leaves other entries open.
 - **Blind packet.** Include exact public lesson text, accessible visual, route and references. Supply the actual rendered visual directly when possible. Include two fresh probes testing reconstruction and changed conditions. Independently prepare a key and keep it private. Exclude hidden answers, editorial hints, other reports, author instructions and identifying data. Strip these even from captions and source excerpts. Keep worked teaching examples visible.

@@ -2,6 +2,7 @@
 Read references/volume.md before using. No network or external commands.
 """
 from contextlib import contextmanager
+from io import BytesIO
 from pathlib import Path
 
 def need(condition, message):
@@ -135,10 +136,14 @@ class Structure:
             self.active=False
 
     def finish(self, source, dest, lang='en'):
-        """Attach structure after Canvas.save. Pass a different output path."""
-        from pypdf import PdfWriter
-        from pypdf.generic import (NameObject as N, DictionaryObject as D,
-            NumberObject as I, TextStringObject as S, ArrayObject as A, BooleanObject as B)
+        """Attach structure after Canvas.save. Pass a different, new output path."""
+        try:
+            from pypdf import PdfWriter
+            from pypdf.generic import (NameObject as N, DictionaryObject as D,
+                NumberObject as I, TextStringObject as S, ArrayObject as A, BooleanObject as B)
+        except ImportError as ex:
+            requirements=Path(__file__).resolve().parent.parent/'requirements.txt'
+            raise ImportError(f'pypdf is not installed. Run: python3 -m pip install -r "{requirements}"',name=ex.name) from ex
         def obj(**kw):
             return D({N('/'+k):v for k,v in kw.items()})
         def ref(**kw):
@@ -193,4 +198,7 @@ class Structure:
             nums.extend([I(k),parents[k]])
         root.get_object().update(obj(K=doc,ParentTree=ref(Nums=nums),ParentTreeNextKey=I(cursor)))
         w.root_object.update(obj(Lang=S(lang),MarkInfo=obj(Marked=B(True)),StructTreeRoot=root))
-        w.write(str(dest))
+        buf=BytesIO()
+        w.write(buf)
+        with open(dest,'xb') as stream:
+            stream.write(buf.getvalue())

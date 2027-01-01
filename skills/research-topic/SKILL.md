@@ -1,6 +1,6 @@
 ---
 name: research-topic
-description: "Research a deep lesson, prerequisite or entire book from documented origins to the current frontier. Trace evidence and disputes, compare teaching resources, and anticipate misconceptions before drafting in any field."
+description: "Research a subject for teaching, from documented origins to current work, with checked sources, disputes and known misconceptions. Use before drafting a deep lesson or book, or when asked where an idea came from or what is current. Do not use to check a finished draft (verify-material)."
 ---
 # Investigate before writing
 
@@ -30,4 +30,4 @@ For each research development, explain the earlier result, the exact change, who
 
 For large courses, work in linked batches with a common inventory. Keep a queue of unresolved IDs, claims and source gaps across batches. Reopen every parent depending on a changed source, idea or example. Do not silently shorten the scope to pass a check. At export, rerun the time-sensitive searches, version checks, candidate comparisons and coverage reconciliation. List checked scope, dates, material gaps and the next verification action. Avoid claims of exhaustive web coverage.
 
-With Node 18 or later, [prepare search assignments](scripts/plan.mjs) and [audit the resulting record](scripts/audit.mjs). The [record guide](references/field-guide.md) explains its checks and the supplied [dated example](references/example.json). Without code execution, follow the same checks manually and identify them as manual. This local tool does no browsing. A structural pass cannot certify a paper, reconstruct an unseen video, validate source meaning or establish learner mastery.
+With Node 20 or later, and by the [safe command rule](../teach-topic/references/running-helpers.md), [prepare search assignments](scripts/plan.mjs) and [audit the resulting record](scripts/audit.mjs). The [record guide](references/field-guide.md) explains its checks and the supplied [dated example](references/example.json). Without code execution, follow the same checks manually and identify them as manual. This local tool does no browsing. A structural pass cannot certify a paper, reconstruct an unseen video, validate source meaning or establish learner mastery.

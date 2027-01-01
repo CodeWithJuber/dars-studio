@@ -126,16 +126,17 @@ test('very deep input is checked iteratively and the default window remains boun
 })
 
 test('schema blocks invalid lesson, link, citation, label and mastery data', () => {
-  for (const mutate of [
-    c => { c.steps = ['One'] }, c => { c.check = c.transfer }, c => { c.sources = [] },
-    c => { c.sources[0].type = ' ' }, c => { delete c.sources[0].locator },
-    c => { c.links[0].step = 3 }, c => { c.links[0].kind = 'typo' },
-    c => { c.links[0].resume = '' }, c => { c.version = 0 }, c => { c.status = 'mastered' },
-    c => { c.example = 'a\nnew heading' }, c => { c.id = 'a" onclick="bad' }
+  for (const [mutate, message] of [
+    [c => { c.steps = ['One'] }, /x needs at least two steps/], [c => { c.check = c.transfer }, /distinct transfer task/],
+    [c => { c.sources = [] }, /at least one source/], [c => { c.sources[0].type = ' ' }, /x.source.type must be/],
+    [c => { delete c.sources[0].locator }, /x.source.locator must be/], [c => { c.links[0].step = 3 }, /invalid interruption step/],
+    [c => { c.links[0].kind = 'typo' }, /invalid link kind/], [c => { c.links[0].resume = '' }, /x.link.resume must be/],
+    [c => { c.version = 0 }, /x.version must be a positive integer/], [c => { c.status = 'mastered' }, /unknown field concept.status/],
+    [c => { c.example = 'a\nnew heading' }, /x.example must be/], [c => { c.id = 'a" onclick="bad' }, /invalid concept id/]
   ]) {
     const data = chain()
     mutate(data.concepts[0])
-    assert.throws(() => renderGuide(data))
+    assert.throws(() => renderGuide(data), message)
   }
   assert.throws(() => planGuide({ ...chain(), labels: { readiness: 'Ready' } }), /unknown field/)
   for (const limits of [{ depth: -1 }, { nodes: 0 }, { nodes: 2.5 }]) {
@@ -143,12 +144,12 @@ test('schema blocks invalid lesson, link, citation, label and mastery data', () 
   }
 })
 
-test('only HTTP(S) source URLs become links and pasted markup remains plain text', () => {
+test('only https source URLs become links and pasted markup remains plain text', () => {
   const data = chain(), s = data.concepts[0].sources[0]
   for (const url of ['javascript:alert(1)', 'data:text/html,x', 'file:///tmp', '//domain', 'https://u:p@host',
-    'http://', 'https://host/a>)(javascript:bad)', 'https://host/\nbad']) {
+    'https://@host', 'https://', 'http://', 'http://example.org/item', 'https://host/a>)(javascript:bad)', 'https://host/\nbad']) {
     s.url = url
-    assert.throws(() => renderGuide(data))
+    assert.throws(() => renderGuide(data), /absolute https URL|x.source.url must be a nonblank line/)
   }
   s.url = 'https://example.org/item(1)?a=1&b=2#figure'
   data.concepts[0].title = '[read](bad) <img src=x>'
@@ -175,6 +176,7 @@ test('CLI separates invalid input, unfinished windows and valid maps', () => {
   const invalid = run(graph(card('x', link('oops'))))
   assert.equal(invalid.status, 1)
   assert.equal(invalid.stdout, '')
+  assert.equal(invalid.stderr, 'error: missing concept x -> oops\n')
   const partial = run({ ...chain(), limits: { depth: 0 } }, '--plan')
   assert.equal(partial.status, 2)
   assert.equal(JSON.parse(partial.stdout).requiredMapped, false)

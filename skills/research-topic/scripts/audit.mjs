@@ -1,19 +1,16 @@
 /**
- * Dars research ledger. Offline structural audit only. Node 18+, no packages.
+ * Dars research ledger. Offline structural audit only. Node 20+, no packages.
  * Never runs code from inputs or retrieves a URL.
  */
-import {readFileSync,realpathSync} from 'node:fs'
-import {pathToFileURL} from 'node:url'
+import {hostDate, isConcrete as text, isDay as day, isObject as object, isPublicURL, PUBLISHED_BAD_INPUT, readFlags, runCLI}
+  from '../../teach-topic/scripts/shared.mjs'
+export {day,hostDate}
 
 const tracks = ['history', 'foundation', 'change', 'application', 'doubt', 'frontier']
 const channels = ['history', 'primary', 'counter', 'frontier', 'article', 'video', 'community']
 const kinds = ['primary', 'authority', 'history', 'synthesis', 'article', 'video', 'community', 'local']
 const access = ['full', 'section', 'abstract', 'transcript', 'observed', 'blocked']
 const dayMs = 86400000
-const object = x => x !== null && typeof x === 'object' && !Array.isArray(x)
-const text = x => typeof x === 'string' && x.trim().length > 0 && !/^(todo|tbd|fixme|n\/a|unknown|\?+|\.{3})$/i.test(x.trim())
-export const day = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
-  && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0,10) === s
 function dateRange(s) {
   if (day(s)) return [s,s]
   if (typeof s !== 'string') return null
@@ -25,20 +22,8 @@ function dateRange(s) {
   }
   return null
 }
-export function hostDate() {
-  const d = new Date()
-  return [d.getFullYear(), ...[d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0'))].join('-')
-}
-function webURL(x) {
-  if (!text(x)) return false
-  try {
-    const u = new URL(x)
-    return u.protocol === 'https:' && u.hostname && !u.username && !u.password
-  } catch { return false }
-}
-
 export function audit(record, options = {}) {
-  const today = options.today ?? hostDate()
+  const today = options.today ?? hostDate(options.clock?.())
   const asOf = options.asOf ?? today
   const age = options.maxAgeDays ?? 30
   const issues = [], coverage = [], origins = []
@@ -93,7 +78,7 @@ export function audit(record, options = {}) {
     required(s,['title','issuer','edition','origin','kind','access'],path)
     if (!kinds.includes(s.kind) || !access.includes(s.access)) bad(path,'Unknown kind or access level.')
     if (s.kind==='local') required(s,['localRef','replay'],path)
-    else if (!webURL(s.url)) bad(path+'.url','Supply a public https URL without embedded credentials.')
+    else if (!isPublicURL(s.url)) bad(path+'.url','Supply a public https URL without embedded credentials.')
     checked(s.checked,path+'.checked')
     if (s.access==='blocked') {
       required(s,['reason','next'],path)
@@ -208,21 +193,11 @@ export function audit(record, options = {}) {
   return report()
 }
 
-const direct=a=>{try{return !!a&&[a,realpathSync(a)].some(p=>pathToFileURL(p).href===import.meta.url)}catch{return false}}
-if (direct(process.argv[1])) {
-  try {
-    const [filename,...flags]=process.argv.slice(2)
-    const opts={}, names=new Map([['--as-of','asOf'],['--today','today'],['--max-age-days','maxAgeDays']])
-    if (!filename || flags.length%2) throw Error('Usage: node audit.mjs ledger.json [--as-of YYYY-MM-DD] [--today YYYY-MM-DD] [--max-age-days N]')
-    for (let i=0;i<flags.length;i+=2) {
-      const k=names.get(flags[i])
-      if (!k || k in opts || flags[i+1].trim()==='') throw Error('Invalid or duplicate flag '+flags[i])
-      opts[k]=k==='maxAgeDays'?Number(flags[i+1]):flags[i+1]
-    }
-    const result=audit(JSON.parse(readFileSync(filename,'utf8')),opts)
-    console.log(JSON.stringify(result,null,2))
-    process.exitCode=result.status==='invalid'?1:result.status==='partial'?2:0
-  } catch (err) {
-    console.error(err.message);process.exitCode=1
-  }
-}
+runCLI(import.meta.url, ([filename,...flags],io)=>{
+  if (!filename || filename.startsWith('--')) throw Error('Usage: node audit.mjs ledger.json|- [--as-of YYYY-MM-DD] [--today YYYY-MM-DD] [--max-age-days N]')
+  const opts=readFlags(flags,{'--as-of':'asOf','--today':'today','--max-age-days':'maxAgeDays'})
+  if ('maxAgeDays' in opts) opts.maxAgeDays=Number(opts.maxAgeDays)
+  const result=audit(io.readJSON(filename),opts)
+  process.exitCode=result.status==='invalid'?1:result.status==='partial'?2:0
+  return result
+}, {badInput:PUBLISHED_BAD_INPUT})

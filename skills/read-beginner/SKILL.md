@@ -1,6 +1,6 @@
 ---
 name: read-beginner
-description: "Read a supplied teaching draft as a newcomer and report grounded understanding and obstacles for the beginner review."
+description: "Dispatch only. Use when review-lesson starts the beginner reader in a fresh context with a frozen packet. It looks for the first word or step a newcomer cannot follow. Do not use for a user request. Use review-lesson, which keeps the answer key away from readers."
 ---
 # Beginner AI reader
 

@@ -1,6 +1,6 @@
 ---
 name: master-a-topic
-description: "Use for deep learning, from zero to research, missing intuition, a full subject or any textbook. Audit each idea and prerequisite, demonstrate why it exists, test a changed case, and return to the exact point where the learner got stuck."
+description: "Plan and teach a whole subject or one hard idea in depth, from first actions to current research, closing every hidden prerequisite. Use when the request says deep, complete, from zero to expert, or research level, or when an idea stays unclear after normal teaching. Do not use for a single question (teach-topic) or for typesetting (write-book)."
 ---
 # Help a learner rebuild an idea
 
@@ -22,8 +22,10 @@ Run this workflow for a deep explanation or substantial book in any subject, lan
 
 ## Verify and continue
 
-Commission [specialists](../specialist-review/SKILL.md) and the [three independent readers](../review-lesson/SKILL.md) as distinct jobs on the same revision. Research, authorship, moderation and the independent key check have different owners. This edition includes the requested internal Quranic teaching review unless the user opts out or chooses a different frame. Apply it once to the relevant teaching problem. Include religious wording in a lesson only on request. Check the subject itself against its own evidence. Respect a learner's chosen frame. Send a question, observation and test, never a request for private reasoning. Mark unrun roles pending.
+Set the [review tier](../review-lesson/references/tiers.md) first. A chat lesson here is Tier 0. A delivered lesson is Tier 1. A book or full course is Tier 2, with [specialists](../specialist-review/SKILL.md) and the [three independent readers](../review-lesson/SKILL.md) as distinct jobs on the same revision. Research, authorship, moderation and the independent key check have different owners. Tier 2 includes a Quran-informed review of the teaching design unless the user opts out. Tell them before it first runs, and apply it once to the relevant teaching problem. Include religious wording in a lesson only on request. Check the subject itself against its own evidence. Respect a learner's chosen frame. Send a question, observation and test, never a request for private reasoning. Mark unrun roles pending and state the tier that ran.
 
 For a volume, run the [book editor](../write-book/SKILL.md) with the coverage contract above. In long projects finish meaningful chapters and preserve the unresolved work list and exact returns across volumes. Do not cap the course at a planning window, squeeze proofs away to meet a nominal page count, or promise unlimited output. A released page is useful only if its references, lesson, practice and returns can be followed. Check the actual delivered format.
+
+"Mastered" and "complete" describe a learner only after [a delayed, unaided success](../check-learning/SKILL.md). They never describe a draft or a finished reading.
 
 With tools, run [the course commands](references/commands.md) for a pilot, then apply them to the supplied subject and the final edition. Without tools apply the same tests manually, name the limits, and preserve the pending ledger. No script, agent count or page count certifies expertise.
