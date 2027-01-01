@@ -1,0 +1,38 @@
+# Evidence for a whole manuscript
+
+## Before review
+
+Lock the requested edition, record its page count and SHA-256, then extract its text and page images. Keep corrections in a separate working folder. Build the expected list from the labelled pages or source outline before merging any review receipts. Examine front matter, recap and appendix pages too. Independently count questions on the *question* pages. Match each to its answer by section, number and wording, including split solutions and duplicated prompts. Look for questions hidden in prose. Record whole derivations, subparts, checks, examples, tables, figures and captions. A long derivation may need multiple IDs. Use a separate ID for each question that can be answered independently. Identify unpaired items explicitly. Keep unresolved classifications visible.
+
+For a full book divide contiguous subject ranges between fresh reviewers with suitable expertise. Give each an isolated, versioned packet. For answer checking, issue the prompts first when possible and retain a separate calculation before comparing. When keys are visible, disclose that the review was conducted side by side. Keep independent learner panels and solution review distinct. Have a second person or session attack changed claims, including their original assumptions. Do not reuse an author as independent evidence for a passage they wrote. Record any local checks under their actual role.
+
+## What to check by hand
+
+- Compare the promise in the heading, hypotheses, domain and quantifiers to the conclusion. Seek a counterexample, particularly equality, zero variance, an empty set, a reversed orientation, tied data or a boundary case. Check uniqueness separately from existence. Distinguish the failure of one proof method from a false theorem. A loose bound cannot establish that a sharper bound is impossible.
+- Name every input. Check how a reader obtains each transformation, limit, sum, sign, direction of implication and dimension. Identify any result invoked before its proof. Detect a circular return through an exercise or a later lemma. Classify modelling assumptions as inputs.
+- Resolve a problem using the information on its page and named prerequisites. Recalculate numerical answers, units, rounding intervals and totals. Record a short public mathematical check or counterexample for each item. Test the most consequential results through a different route. For computer checks give exact inputs, test range, tolerances, exclusions and residuals. Finite experiments support only the tested cases.
+
+- Check the diagram's actual labels, axis order, scale and endpoints against both prompt and answer. Copy a diagram as a picture only when its meaning is accessible nearby. A digit extracted from a raised position can become multiplication. Compare the pre-extraction artwork, math source, prose equivalent, reflowable alt text and rendered equation. Check operators, powers, indices and parentheses at normal reading size. In plain text, use a caret and group the whole exponent. Distinguish an ambiguous expression from an incorrect calculation.
+- When an index, caption, hint, summary or follow-up uses a corrected claim, repair the other uses as well. Freeze the changed material and reopen affected parents. Count distinct affected items separately from the number of text changes. Clearly identify outstanding independent retests on a draft.
+
+## Optional local tools
+
+Use the standard-library Python scripts under this skill. Run `python3 scripts/audit_items.py inventory.json --freeze` to produce the binding of IDs to the frozen content. Give the reviewer the binding for the actual packet they receive. Bind a signed-off receipt at review time. Never backfill an old receipt with a new fingerprint.
+
+The input is an object with `expected` (unique item IDs), `pages` (positive count), `items` and `receipts` arrays. Each item supplies `id, kind, prompt, author, paired, pages` and optionally `solution, art, editors, depends`. Art holds stable hashes of media, depends contains other item IDs and editors lists people who changed this version. When paired is true, require a solution and the question and answer pages first, in that order. Use separate packets for companions with different pagination. Graph cycles here mean circular justification, not navigation backlinks. Include actual definitions and dependency edges. Missing edges cannot be inferred by this tool.
+
+Each receipt contains `id, stamp, reviewer, independent, method, evidence, status`. Use ok, repair, open or rechecked. For a second round add the original freeze mapping as `previous`. Supply the real role and evidence. If independent has not been established, set it to false. Put secondary checks in a separate run. Omit unchecked items from receipts only. Keep them in the inventory.
+
+Run `python3 scripts/audit_items.py inventory.json` to reconcile. Exit 2 means pending records. Errors in pairing or inventory stop the run. A complete ledger proves only that the requested records are present and internally consistent. It cannot establish authorship, mathematical truth, exhaustive extraction or learner mastery.
+
+After typesetting use `notation.watch(text)` to locate possible detached powers and ambiguous grouping. Inspect each match in context. Words, units and implicit products can trigger false alarms. Use `notation.compare({page:[literal_span,...]}, {page:extracted_text})` on text spans. Exclude or account separately for illustrated formulae. That check preserves superscripts and signs but ignores whitespace, layout and reading order. Compare whole expressions, not individual digits. Track page moves separately. Check internal targets using actual exported destinations, not just the existence of a link. Test all delivered formats including tables and equations.
+
+Run `python3 -B scripts/test_audit_items.py` and `python3 -B scripts/test_notation.py` after changes. Keep manuscripts, receipts and answer keys out of the distributed plugin. Deliver a concise coverage report including named limitations, unresolved IDs and representative before/after examples. Distinguish a corrected draft from an independently retested revision.
+
+Use `notation.pairing(prompt, solution, hint)` to flag absent answers, repetitions, coaching instructions placed in an answer slot and very short responses to proof prompts. The wording patterns are English cues. Extend them in the teaching language, check each subpart, and judge the actual solution separately. Never automatically award a pass for lack of flags.
+
+As a separate check pass independent question and answer streams to `notation.reconcile`. Each record gives section ID, printed label, positive starting page and complete text. Merge continuations first. Reject duplicate, missing and extra labels. Reconcile reordered questions by identity. Compare the actual meaning after any relabelling. Equal labels alone are weak evidence.
+
+For a repeated format, use `notation.recurring(joined, family)` on the aligned rows. Group by pedagogical template, keeping different question types apart. When the same slot flags in several sections, inspect that slot everywhere in the family, even when the local wording escapes detection. Do not infer an error solely from the slot number.
+
+When splitting answer sections, verify the first and last sentence against the intended question. Compare the counts of prompts, answer headings, checks and marking labels. A heading skipped by the extractor can silently move an entire solution into its neighbour. Use `notation.check_boundaries` with successive (label, answer) pairs to flag long repeated word runs. Also inspect topic discontinuities where the misplaced passage appears only once.

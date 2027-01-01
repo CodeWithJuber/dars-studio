@@ -1,0 +1,87 @@
+{
+  "root":"log",
+  "aliases":{"twice":"double"},
+  "limits":{"depth":1,"nodes":2},
+  "concepts":[
+    {
+      "id":"log","title":"How many doublings?","version":1,
+      "question":"A copying game starts with one card. Every round doubles the pile. How many rounds give eight cards?",
+      "steps":[
+        "Write the round number above the pile size. Read the pairs (0,1), (1,2), (2,4), (3,8). The original card is there before the first round.",
+        "Read the pairs backwards from a target. The size 8 sits under round 3. Each new round makes a strictly larger pile, so no other whole round gives 8.",
+        "The logarithm to base 2 of 8 asks for the exponent in 2 raised to what power gives 8. Here the answer is 3. This whole-round model can only show whole-number answers."
+      ],
+      "example":"For 16 cards, continue the table by one round. Doubling 8 gives 16 at round 4, so log₂(16) = 4.",
+      "check":"At which round do you first have four cards? Explain why counting the starting pile as round one changes your answer.",
+      "answer":"Round zero already has one card. Two rounds produce 2 then 4. Labeling the start 1 adds a round that never occurred.",
+      "transfer":"If the starting pile has three cards and the target is 24, which number belongs inside the logarithm?",
+      "transferAnswer":"Use the growth factor 24/3 = 8. The path 3, 6, 12, 24 takes three doublings.",
+      "sources":[{"title":"Copying game","type":"Reproducible construction","locator":"Replay the four size and round pairs in step 1 and check them in reverse."}],
+      "links":[
+        {"kind":"required","to":"power","step":1,"why":"The exponent counts actions even at the starting pile.","resume":"What exponent belongs to the untouched pile of one card?"},
+        {"kind":"required","to":"undo","step":2,"why":"We must recover the number of actions from the pile size.","resume":"How many exact halvings take eight cards to one?"},
+        {"kind":"enrichment","to":"between","step":3,"why":"Some targets lie between rounds.","resume":"What can a whole-round game tell us about five cards?"}
+      ]
+    },
+    {
+      "id":"power","title":"Count changes, including zero","version":1,
+      "question":"Why is the starting pile marked with exponent zero?",
+      "steps":[
+        "Put one card down. Before making copies, no doubling has occurred. Record zero changes and one card.",
+        "Make one copy of every card after each round. The pile doubles once per round. The exponent in 2 raised to n counts those n actions."
+      ],
+      "example":"One card, then two, then four. The size after two doublings equals 2 × 2 = 4.",
+      "check":"How many cards after zero rounds?",
+      "answer":"One card remains because no action took place.",
+      "transfer":"In a game that triples the pile each round, how many cards after zero rounds if we start with one?",
+      "transferAnswer":"Still one. The tripling rule has not acted.",
+      "sources":[{"title":"Record a copying game","type":"Demonstration","locator":"Count the piles before and after each action described in steps 1 and 2."}],
+      "links":[{"kind":"required","to":"twice","step":2,"why":"Each action doubles the current pile.","resume":"Which pile size follows two when every card gets a copy?"}]
+    },
+    {
+      "id":"undo","title":"Reverse one round","version":1,
+      "question":"How can the pile tell us what happened one round earlier?",
+      "steps":[
+        "Find pairs containing a card and its copy. In the model every original produced exactly one copy.",
+        "Keep one per pair. Four cards become two. Repeating gives one card, so four came from two rounds."
+      ],
+      "example":"Six cards give three pairs. Keeping one per pair leaves three originals.",
+      "check":"A round ends with ten cards. How many originals produced them?",
+      "answer":"Ten cards form five pairs. Five originals were present.",
+      "transfer":"What goes wrong if a round is said to end with seven cards?",
+      "transferAnswer":"One card remains unpaired. Starting from whole cards, the stated rule cannot end a doubling round with seven.",
+      "sources":[{"title":"Pair and remove copies","type":"Reproducible construction","locator":"Make two rows of equally many objects. Match each top object to one bottom object."}],
+      "links":[{"kind":"required","to":"double","step":1,"why":"Each original creates a pair.","resume":"How many originals are represented by four cards arranged into pairs?"}]
+    },
+    {
+      "id":"double","title":"Copy each card once","version":1,
+      "question":"What does double mean?",
+      "steps":[
+        "Place three cards in a row. Beneath each card, place one more. Point to the three pairs.",
+        "Count all cards in the two rows. Three plus three gives six. Doubling keeps the original row and adds a matching row."
+      ],
+      "example":"Two cards paired with two new cards give four cards.",
+      "check":"How many cards does a pile of one become?",
+      "answer":"The original and one copy make two cards.",
+      "transfer":"A box contains four spoons. Someone adds two spoons. Has the number doubled?",
+      "transferAnswer":"Four matching new spoons would be needed. Adding two gives six, short of eight.",
+      "sources":[{"title":"Two matching rows","type":"Counting demonstration","locator":"Point to each pair in step 1 and count each card once in step 2."}],
+      "links":[]
+    },
+    {
+      "id":"between","title":"A target between rounds","version":1,
+      "question":"Can a pile of one reach five by complete doublings?",
+      "steps":[
+        "The sizes are 1, 2, 4, 8. Five is larger than 4 and smaller than 8.",
+        "Every next size exceeds 8. Whole rounds skip five. A continuous model would need a separate definition of fractional powers."
+      ],
+      "example":"Seven also lies strictly between 4 and 8 and is skipped.",
+      "check":"Is nine reached?",
+      "answer":"No. The jump from 8 to 16 skips nine.",
+      "transfer":"If complete rounds triple the pile from one, is nine reached?",
+      "transferAnswer":"Yes. One becomes three, then nine.",
+      "sources":[{"title":"Round table","type":"Arithmetic comparison","locator":"Check the consecutive entries 4, 8 and 16 from the copying game."}],
+      "links":[]
+    }
+  ]
+}

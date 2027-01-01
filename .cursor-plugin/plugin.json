@@ -1,0 +1,19 @@
+{
+  "name": "dars-studio",
+  "description": "Learn any subject from its origins to current research. Rebuild ideas with demonstrations, rigorous arguments, real decisions, deep practice and linked prerequisite lessons.",
+  "version": "0.12.0",
+  "author": {
+    "name": "Zubair Shaikh"
+  },
+  "homepage": "https://github.com/CodeWithJuber/dars-studio",
+  "repository": "https://github.com/CodeWithJuber/dars-studio",
+  "keywords": [
+    "education",
+    "tutor",
+    "learning",
+    "textbook",
+    "research",
+    "agent-skills"
+  ],
+  "logo": "assets/dars.svg"
+}

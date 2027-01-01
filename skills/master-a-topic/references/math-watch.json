@@ -1,0 +1,6 @@
+[
+ {"id":"natural-base","aliases":["natural logarithm","2.71828","exponential function","base e","e^","exp("]},
+ {"id":"circle-ratio","aliases":["π","pi","circumference","3.14159"]},
+ {"id":"square-root","aliases":["√","square root","square roots","sqrt("]},
+ {"id":"logarithm","aliases":["log","logarithm","logarithms","ln","log₂","log₁₀"]}
+]

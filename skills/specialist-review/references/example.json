@@ -1,0 +1,15 @@
+{
+  "id":"scale-factor",
+  "revision":1,
+  "language":"English",
+  "objective":"Read a product label and scale a recipe while preserving its taste ratio.",
+  "prior":"Count small equal scoops. Multiply by a positive whole number by repeating a group.",
+  "text":"A drink uses two scoops of concentrate for every three scoops of water. The scoop is the same size throughout. Five scoops fill one jug. A second jug needs another full group. Put two groups together and count four scoops of concentrate and six of water. Adding one scoop to each ingredient instead produces three scoops of concentrate and four of water. That is a different mix.",
+  "figure":"Two rows each show two concentrate scoops followed by three water scoops. The labels name both ingredients. Text description available. The actual rendered page has not been supplied.",
+  "questions":["A team needs three jugs. Rebuild the quantities and explain why each group tastes the same under the model.","If the concentrate scoop holds twice as much as the water scoop, can the original scoop counts still be used? Demonstrate a repair."],
+  "scope":"Practice draft about ratios. Origin and modern sources have yet to be verified.",
+  "routes":"At 'another full group', revisit grouping. Count the scoops in a single jug and return to the question of how to make two batches.",
+  "sources":"Illustrative quantities. Check the counts by regrouping. No historical or recent sources supplied.",
+  "asOf":"2026-01-01",
+  "quran":false
+}

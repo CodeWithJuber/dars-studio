@@ -1,0 +1,57 @@
+{
+  "root": "interpret",
+  "concepts": [
+    {
+      "id": "interpret",
+      "title": "Say only what follows",
+      "question": "Jo says ‘My shoes are wet’. Can we say Jo walked through rain?",
+      "steps": [
+        "The sentence tells us what Jo reports about the shoes. It gives no cause.",
+        "Rain could explain the report. A spill could also explain it. Keep the cause open because the words fit both stories."
+      ],
+      "example": "A wet umbrella could have been washed. Wetness alone does not settle the cause.",
+      "check": "Could Jo have stepped into a puddle indoors?",
+      "answer": "Yes. Nothing in the sentence excludes it.",
+      "transfer": "A receipt is missing. Must someone have stolen it? Give another possibility.",
+      "transferAnswer": "It could be misfiled. A missing receipt alone does not identify a cause.",
+      "sources": [
+        {
+          "title": "Original dialogue",
+          "type": "Textual evidence",
+          "locator": "Jo’s complete sentence in the question"
+        }
+      ],
+      "links": [
+        {
+          "to": "stated",
+          "why": "A reason can sound natural even when it was never given.",
+          "resume": "Which words in Jo’s sentence mention a cause?",
+          "step": 1,
+          "kind": "required"
+        }
+      ]
+    },
+    {
+      "id": "stated",
+      "title": "Find the words you are relying on",
+      "question": "What did Jo actually say?",
+      "steps": [
+        "Read the words ‘My shoes are wet’. Point to ‘wet’. It describes the shoes.",
+        "Look for a word that explains why. The sentence ends without one."
+      ],
+      "example": "In ‘I am late’, the speaker reports being late. No reason is given.",
+      "check": "Does Jo mention an umbrella?",
+      "answer": "No. The words are about shoes.",
+      "transfer": "In ‘The train stopped because of snow’, what reason does the sentence give?",
+      "transferAnswer": "It gives snow as the reason after ‘because of’. Whether the report is true is a separate question.",
+      "sources": [
+        {
+          "title": "Original dialogue",
+          "type": "Inspect the wording",
+          "locator": "First step, four words including My through wet"
+        }
+      ],
+      "links": []
+    }
+  ]
+}

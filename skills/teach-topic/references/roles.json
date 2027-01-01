@@ -1,0 +1,124 @@
+{
+  "version": "0.12.0",
+  "entry": "teach-topic",
+  "roles": [
+    {
+      "id": "teach-topic",
+      "title": "Tutor",
+      "description": "Teach any topic from a question, example, link, paper, file, image, code or other accessible input. Build separate linked lessons for hidden prerequisites and repair confusion in the learner’s language.",
+      "summary": "Start or resume any subject in the learner’s language.",
+      "output": "A relevant first lesson, a visible route to the goal and one next action.",
+      "kind": "workflow",
+      "file": "skills/teach-topic/SKILL.md"
+    },
+    {
+      "id": "map-prerequisites",
+      "title": "Curriculum planner",
+      "description": "Recursively unpack what X needs from Y and Z. Make each dependency a separate sourced mini-lesson with two-way navigation, a concrete retry and a safe way to resolve loops.",
+      "summary": "Find the smallest missing foundation and keep a route back.",
+      "output": "Separate sourced lessons, interrupted steps, linked returns and open dependencies.",
+      "kind": "workflow",
+      "file": "skills/map-prerequisites/SKILL.md"
+    },
+    {
+      "id": "verify-material",
+      "title": "Verifier",
+      "description": "Check teaching claims, worked solutions, sources, translations, references and optional Quranic reflection before releasing a lesson or book.",
+      "summary": "Check claims, reasoning, solutions and ethical framing.",
+      "output": "Evidence, counterexamples, confirmed scope and unresolved claims.",
+      "kind": "workflow",
+      "file": "skills/verify-material/SKILL.md"
+    },
+    {
+      "id": "design-exercises",
+      "title": "Exercise author",
+      "description": "After every teaching unit, create deep questions first, optional hints second and fully checked step-by-step solutions later, with error diagnosis and transfer.",
+      "summary": "Write deep practice and a separate, complete solution key.",
+      "output": "Questions before hints and checked solutions with stable item IDs.",
+      "kind": "workflow",
+      "file": "skills/design-exercises/SKILL.md"
+    },
+    {
+      "id": "read-beginner",
+      "title": "Beginner reader",
+      "description": "Read a supplied teaching draft as a newcomer and report grounded understanding and obstacles for the beginner review.",
+      "summary": "Find the first unexplained word, symbol or missing step.",
+      "output": "One beginner report tied to the frozen text and both probes.",
+      "kind": "reader",
+      "file": "skills/read-beginner/SKILL.md"
+    },
+    {
+      "id": "read-intermediate",
+      "title": "Intermediate reader",
+      "description": "Read a supplied teaching draft as a practiced learner and report grounded understanding and obstacles for the intermediate review.",
+      "summary": "Test transfer to a new situation and identify useful hints.",
+      "output": "One intermediate report with a changed context and one plausible error.",
+      "kind": "reader",
+      "file": "skills/read-intermediate/SKILL.md"
+    },
+    {
+      "id": "read-advanced",
+      "title": "Advanced reader",
+      "description": "Read a supplied teaching draft as an experienced reader and report grounded understanding and obstacles for the advanced review.",
+      "summary": "Check exceptions, limits, assumptions and diagram accuracy.",
+      "output": "One advanced report with a precise boundary or counterexample.",
+      "kind": "reader",
+      "file": "skills/read-advanced/SKILL.md"
+    },
+    {
+      "id": "review-lesson",
+      "title": "Review editor",
+      "description": "Coordinate independent beginner, intermediate and advanced readers of a lesson, prerequisite or chapter. Check exact coverage and evidence, repair the earliest gap, then retest.",
+      "summary": "Check actual independent runs, both probes and the hardest step before signoff.",
+      "output": "A revision-specific decision, unresolved items and verified corrections.",
+      "kind": "workflow",
+      "file": "skills/review-lesson/SKILL.md"
+    },
+    {
+      "id": "check-learning",
+      "title": "Learning assessor",
+      "description": "Evaluate an actual learner's explanation and fresh application, diagnose a gap, give a hint or schedule an optional later check.",
+      "summary": "Distinguish independent work from practice and help.",
+      "output": "Evidence for a real attempt and the smallest useful next step.",
+      "kind": "workflow",
+      "file": "skills/check-learning/SKILL.md"
+    },
+    {
+      "id": "write-book",
+      "title": "Book editor",
+      "description": "Write and typeset readable illustrated textbooks, technical books or study guides from a topic and language. Produce a paginated PDF, a reflowable EPUB and a responsive browser edition with exercises and a separate answer key.",
+      "summary": "Write and typeset illustrated digital and print textbooks.",
+      "output": "A continuous manuscript, illustrations, end exercises and verified editions.",
+      "kind": "workflow",
+      "file": "skills/write-book/SKILL.md"
+    },
+    {
+      "id": "master-a-topic",
+      "title": "Deep study",
+      "description": "Use for deep learning, from zero to research, missing intuition, a full subject or any textbook. Audit each idea and prerequisite, demonstrate why it exists, test a changed case, and return to the exact point where the learner got stuck.",
+      "summary": "Trace a full subject one idea at a time.",
+      "output": "A dated inventory, learner-facing construction and tested return path.",
+      "kind": "workflow",
+      "file": "skills/master-a-topic/SKILL.md"
+    },
+    {
+      "id": "research-topic",
+      "title": "Research editor",
+      "description": "Research a deep lesson, prerequisite or entire book from documented origins to the current frontier. Trace evidence and disputes, compare teaching resources, and anticipate misconceptions before drafting in any field.",
+      "summary": "Trace origins and inspect current evidence.",
+      "output": "A dated record of claims, explanations, doubts and open sources.",
+      "kind": "workflow",
+      "file": "skills/research-topic/SKILL.md"
+    },
+    {
+      "id": "specialist-review",
+      "title": "Specialist review coordinator",
+      "description": "Use for deep lessons, books, important prerequisites or repeated confusion in any subject. Dispatch separate expert reviewers for intuition, visuals, likely doubts, human learning, language, teaching, history, current evidence, theory, applications, dependencies, explanatory media, assessment, rigorous objections and optional Quranic pedagogy.",
+      "summary": "Assign one independent brief per teaching question.",
+      "output": "Scoped reports, revision needs and pending checks.",
+      "kind": "workflow",
+      "file": "skills/specialist-review/SKILL.md"
+    }
+  ],
+  "specialistDirectory": "skills/specialist-review/references/roles.json"
+}

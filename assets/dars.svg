@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256">
+<title>Dars Studio</title>
+<rect width="128" height="128" rx="28" fill="#113e39"/>
+<path d="M18 37Q39 35 60 49V101Q41 88 18 89ZM110 37Q89 35 68 49V101Q87 88 110 89Z" fill="#fff6df"/>
+<path d="M48 25l12-5 4-13 5 13 12 5-12 5-5 12-4-12Z" fill="#f9b257"/>
+<path d="M28 52q13 0 23 6M28 64q13 0 23 6M77 58q10-6 23-6M77 70q10-6 23-6" fill="none" stroke="#197469" stroke-width="4" stroke-linecap="round"/>
+</svg>

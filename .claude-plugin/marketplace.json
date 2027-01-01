@@ -1,0 +1,25 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "dars-studio",
+  "description": "Learn a topic, make a book",
+  "owner": {
+    "name": "Zubair Shaikh"
+  },
+  "plugins": [
+    {
+      "name": "dars-studio",
+      "source": "./",
+      "description": "Learn any subject from its origins to current research. Rebuild ideas with demonstrations, rigorous arguments, real decisions, deep practice and linked prerequisite lessons.",
+      "version": "0.12.0",
+      "category": "education",
+      "keywords": [
+        "education",
+        "tutor",
+        "learning",
+        "textbook",
+        "research",
+        "agent-skills"
+      ]
+    }
+  ]
+}
