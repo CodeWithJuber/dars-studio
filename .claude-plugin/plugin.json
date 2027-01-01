@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "dars-studio",
+  "displayName": "Dars Studio",
+  "version": "0.12.0",
+  "description": "Learn any subject from its origins to current research. Rebuild ideas with demonstrations, rigorous arguments, real decisions, deep practice and linked prerequisite lessons.",
+  "author": {
+    "name": "Zubair Shaikh"
+  },
+  "homepage": "https://github.com/CodeWithJuber/dars-studio",
+  "repository": "https://github.com/CodeWithJuber/dars-studio",
+  "keywords": [
+    "education",
+    "tutor",
+    "learning",
+    "textbook",
+    "research",
+    "agent-skills"
+  ]
+}

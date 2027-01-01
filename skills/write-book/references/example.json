@@ -1,0 +1,687 @@
+{
+  "id": "dars-patang-2",
+  "title": "Kiska hissa bada?",
+  "subtitle": "Do patangein, ek laal ribbon aur fractions ki kahaani",
+  "author": "Juber Shaikh",
+  "lang": "hi-Latn",
+  "dir": "ltr",
+  "ui": {
+    "toc": "Is kitaab mein",
+    "key": "Sawaalon ke hal",
+    "chapter": "Adhyaay",
+    "back": "Fehrist",
+    "hint": "Ishaara",
+    "solution": "Hal",
+    "answer": "Jawaab",
+    "trap": "Dhyaan do",
+    "check": "Jaanch",
+    "credit": "Poore ank ke liye",
+    "practice": "Ab tumhari baari",
+    "retry": "Apni wajah ko ek baar phir jaancho. Zaroorat ho toh ishaara kholo.",
+    "good": "Bilkul.",
+    "guided": "Sahi. Ab isi baat ko apne lafzon mein samjhao.",
+    "reset": "Phir se",
+    "theme": "Raat",
+    "larger": "Bada text",
+    "smaller": "Chhota text",
+    "return": "Sawaal",
+    "next": "Agla",
+    "help": "Phir se padho",
+    "returnLabel": "Sawaal",
+    "hints": "Sochne ke liye",
+    "nightOff": "Din",
+    "prior": "Peechhe",
+    "page": "p.",
+    "start": "Padhna shuru karo",
+    "keyLabel": "Hal",
+    "more": "Aage",
+    "font": "Likhawat",
+    "normal": "Saada",
+    "focus": "Sirf kitaab",
+    "resume": "Yahin se padho",
+    "rules": "Kaise jaanchein"
+  },
+  "chapters": [
+    {
+      "id": "equal",
+      "title": "Ek tumhara, ek mera",
+      "kind": "subtopic",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "“Lo, aadha tumhara aur aadha mera,” Kabir ne kaha."
+        },
+        {
+          "type": "p",
+          "text": "Amina ne apni ungli se latakta chhota sa laal tukda dekha. Phir usne Kabir ke haath mein jhoolta ribbon dekha."
+        },
+        {
+          "type": "p",
+          "text": "“Achha? Toh badal lete hain.” Amina ne jhat se lamba tukda le liya. Kabir ki muskaan gaayab ho gayi."
+        },
+        {
+          "type": "p",
+          "text": "“Arre, woh toh meri patang ke liye tha!”"
+        },
+        {
+          "type": "p",
+          "text": "“Par agar dono aadhe hain, toh tumhe kaunsa mila, isse kya farq padta hai?”"
+        },
+        {
+          "type": "p",
+          "text": "Kabir ne jawaab nahi diya. Amina ne lamba tukda use lauta diya aur khud chhota waala le liya. “Chalo, naap kar dekhte hain.”"
+        },
+        {
+          "type": "turn"
+        },
+        {
+          "type": "h",
+          "text": "Ek tukda kitna bada hai?"
+        },
+        {
+          "type": "p",
+          "text": "Jaipur mein us subah chhat par do patangein taiyaar rakhi thin. Unki dum sajaane ke liye ek hi laal ribbon tha. Kaatne se pehle uski lambai 12 centimetre thi. Centimetre ko chhota karke hum cm likhte hain."
+        },
+        {
+          "type": "p",
+          "text": "Amina ne dono tukdon ke baayein sire mila diye. Chhota tukda jahaan khatam hua, wahaan se bhi doosra kaafi door tak gaya. Scale lagaaya toh ek tukda 9 cm ka tha aur doosra sirf 3 cm ka."
+        },
+        {
+          "type": "figure",
+          "kind": "unequal",
+          "alt": "Har patti 12 cm ki hai. Upar 9 aur 3 cm ke tukde hain. Neeche beech se kaatne par 6 aur 6 cm ke tukde hote.",
+          "caption": "Naap cm mein hai. Upar Kabir ke kaate hue tukde hain. Neeche dekho, beech se kaatta toh kya hota."
+        },
+        {
+          "type": "p",
+          "text": "“Ginti mein toh ek tumhara aur ek mera hai,” Kabir bola."
+        },
+        {
+          "type": "p",
+          "text": "“Haan. Par patang ki dum ke liye hum tukdon ki ginti dekh rahe hain ya unki lambai?”"
+        },
+        {
+          "type": "turn"
+        },
+        {
+          "type": "h",
+          "text": "Bina scale ke aadha"
+        },
+        {
+          "type": "p",
+          "text": "Apni kaagaz ki patti uthao. Uske dono chhote kinaare ek doosre par rakh kar mila do. Ab mod par ungli pher kar patti khol lo."
+        },
+        {
+          "type": "p",
+          "text": "Mod ke ek taraf ka hissa doosri taraf waale hisse par poora baithta hai. Isi liye hum jaante hain ki dono ki lambai barabar hai. Tumhe patti ki lambai naapni bhi nahi padi."
+        },
+        {
+          "type": "equation",
+          "text": "6 cm  +  6 cm  =  12 cm"
+        },
+        {
+          "type": "p",
+          "text": "Agar patti 12 cm ki ho, toh har taraf 6 cm milenge. Aise do barabar hisson mein se ek ko hum aadha kehte hain. Ise 1/2 likhte hain."
+        },
+        {
+          "type": "p",
+          "text": "Par asli ribbon toh kat chuka tha. Kabir ne socha, apne lambe tukde se kuchh kaat kar Amina ke chhote tukde mein jod doon. Jodne mein kuchh bhi nahi ghatega."
+        },
+        {
+          "type": "p",
+          "text": "“Dono mein 6 cm ka farq hai. Toh kya main 6 cm de doon?”"
+        },
+        {
+          "type": "p",
+          "text": "Amina ne pencil badha di. “Pehle kaagaz par karke dekh lo. Mere paas ab aur ribbon nahi hai.”"
+        },
+        {
+          "type": "quiz",
+          "question": "10 cm ka dhaaga do tukdon mein kata. Kaunsi jodi mein har tukda aadha hai? Apna kaaran bhi bolo.",
+          "choices": [
+            "4 cm aur 6 cm",
+            "5 cm aur 5 cm",
+            "2 cm aur 8 cm"
+          ],
+          "correct": 1,
+          "hint": "Dono tukdon ko ek hi sire se rakh kar socho.",
+          "why": "Dono hisse barabar hain aur milkar poore 10 cm bante hain.",
+          "steps": [
+            "Pehle har jodi ka jod dekho. Sabhi ka jod 10 hai.",
+            "Ab dono tukdon ki lambai aapas mein milao. Sirf 5 aur 5 barabar hain."
+          ],
+          "trap": "Sirf jod 10 dekh lena.",
+          "check": "5 ko do baar lo. 5 + 5 = 10.",
+          "credit": "Barabar lambai aur poori lambai, dono shartein samjhao.",
+          "back": "equal",
+          "label": "Dhaage ka aadha"
+        },
+        {
+          "type": "task",
+          "skill": "diagnose",
+          "label": "Sirf ek baar kaato",
+          "question": "Ek dhaaga 7 cm ka hai, doosra 5 cm ka. Sirf ek baar kaat kar, kate hue tukde ko doosre dhaage se jodna hai. Dono ki lambai barabar kaise karoge? Maan lo ki jodne mein dhaaga zara bhi chhota nahi hota.",
+          "hint": "Dono ki kul lambai ko aadha karo.",
+          "steps": [
+            "7 + 5 = 12 cm. Har dhaaga 6 cm ka chahiye.",
+            "7 cm wale se 1 cm kaato. Bache 6 cm. Us 1 cm ko 5 cm wale mein jodo."
+          ],
+          "answer": "Lambe dhaage se 1 cm kaat kar chhote se jodo.",
+          "trap": "Agar 2 cm de doge toh dono ki lambaiyaan bas aapas mein badal jaayengi.",
+          "check": "6 + 6 = 12. Na koi dhaaga bacha, na koi extra chahiye.",
+          "credit": "Sahi jagah ek cut, dono ke naye naap aur kul ki jaanch.",
+          "back": "equal"
+        }
+      ],
+      "art": {
+        "file": "ch1.jpg",
+        "alt": "Amina ke haath mein ribbon ka chhota tukda hai. Kabir ke haath mein lamba tukda hai."
+      },
+      "summary": "Aadha kab sach mein aadha hota hai?",
+      "practiceIntro": "Agar Kabir 9 cm mein se 6 cm de de, toh uske paas 3 cm bachenge aur Amina ke paas 9 cm ho jaayenge. Dono ki mushkil bas haath badal legi. Neeche ke doosre sawaal mein dekho ki isse kaise bacha ja sakta hai.",
+      "practiceTitle": "Kitna kaat kar dein?",
+      "newPracticePage": true
+    },
+    {
+      "id": "ribbon",
+      "title": "Teen dost, chaar dost",
+      "kind": "subtopic",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "“Teen centimetre!” Kabir ki awaaz seedhiyon se aayi. “Mere 9 mein se 3 gaye toh 6 bache. Tumhare 3 mein 3 aur aaye toh tumhare paas bhi 6.”"
+        },
+        {
+          "type": "p",
+          "text": "Amina ne kaagaz ki pattiyan jod kar dekhin. Dono barabar. Ab usne ribbon kaata aur dono patangon par 6 cm lambi dum laga di. Tabhi pados ki do chhaton se awaaz aayi. Wahaan bhi bachchon ko laal ribbon chahiye tha."
+        },
+        {
+          "type": "p",
+          "text": "Dadi silai ke dabbe se do aur pattiyan nikaal laayin. Dono 12 cm ki thin. Ek chhat par teen bachche the aur doosri par chaar. Har chhat ko ek patti mili."
+        },
+        {
+          "type": "turn"
+        },
+        {
+          "type": "h",
+          "text": "Chaar bada hai, phir bhi…"
+        },
+        {
+          "type": "p",
+          "text": "Har bachche ko apni chhat waali patti mein se barabar hissa milega. Agar tum unhi bachchon mein se ek hote, toh kis chhat par tumhe lamba tukda milta?"
+        },
+        {
+          "type": "figure",
+          "kind": "shares",
+          "alt": "12 cm ko teen barabar hisson mein baantne par har ek 4 cm ka hai. Chaar mein baantne par har ek 3 cm ka hai.",
+          "caption": "Saare naap cm mein hain. Pehla tukda laal hai. Upar woh 4 cm ka hai, neeche 3 cm ka."
+        },
+        {
+          "type": "p",
+          "text": "Pehli chhat par 4 + 4 + 4 se poore 12 cm bant gaye. Doosri par 3 + 3 + 3 + 3 se. Agar chaaron ko bhi 4 cm dete, toh 16 cm chahiye hote. Kahaan se aate woh 4 cm aur?"
+        },
+        {
+          "type": "p",
+          "text": "Teen barabar hisson mein se ek ko ek tihaai kehte hain. Chaar barabar hisson mein se ek ko ek chauthaai. Ab dekho, in baaton ko kitni chhoti jagah mein likh sakte hain."
+        },
+        {
+          "type": "equation",
+          "text": "1/3   >   1/4"
+        },
+        {
+          "type": "p",
+          "text": "Ise padho, “Ek tihaai, ek chauthaai se badi hai.” Nishaan > ka khula muh badi sankhya ki taraf hai."
+        },
+        {
+          "type": "turn"
+        },
+        {
+          "type": "h",
+          "text": "Pehle poora dekho"
+        },
+        {
+          "type": "p",
+          "text": "1/3 mein neeche ka 3 bataata hai ki poori cheez ke kitne barabar hisse bane. Ise denominator kehte hain. Upar ka 1 bataata hai ki humne kitne hisse liye. Ise numerator kehte hain. Ek hi line par 1/3 likho, toh 1 slash se pehle aur 3 uske baad aata hai."
+        },
+        {
+          "type": "p",
+          "text": "Ab Kabir ne ek daav khela. “Main chauthaai loonga. Phir bhi mera tukda tumhari tihaai se lamba hoga.”"
+        },
+        {
+          "type": "p",
+          "text": "Usne Amina ke liye 6 cm ki patti aur apne liye 12 cm ki patti chun li."
+        },
+        {
+          "type": "figure",
+          "kind": "changed",
+          "alt": "6 cm ka teesra hissa 2 cm aur 12 cm ka chautha hissa 3 cm hai. Dono ek hi scale par hain.",
+          "caption": "Upar ke tukde mein 2 cm hain. Neeche ke tukde mein 3 cm. Poori pattiyon ke daayein sire dekho."
+        },
+        {
+          "type": "p",
+          "text": "Kabir ki baat sahi nikli. Sankhya ke taur par 1/3 ab bhi 1/4 se bada hai. Lekin 6 cm ki tihaai se 12 cm ki chauthaai lambi hai. Yahaan dono ki poori pattiyon ki lambai alag thi."
+        },
+        {
+          "type": "quiz",
+          "question": "Do ek jaisi, poori bhari bottles mein se pehli ka 1/5 aur doosri ka 1/7 paani liya. Kismein se zyada paani nikla? Kyun?",
+          "choices": [
+            "Pehli se",
+            "Doosri se",
+            "Barabar nikla"
+          ],
+          "correct": 0,
+          "hint": "Ek hi maatra ko paanch aur saat logon mein baant kar socho.",
+          "why": "Barabar paani ko kam hisson mein baantne par har hissa bada hota hai.",
+          "steps": [
+            "Dono ki kul maatra ek jaisi hai. Hum har baar ek hissa lete hain.",
+            "5 barabar hisson mein se ek, 7 barabar hisson mein se ek se bada hai."
+          ],
+          "trap": "7 ko bada dekh kar 1/7 ko bada maan lena.",
+          "check": "Har bottle mein 35 chammach maan lo. Pehli se 7, doosri se 5 nikle.",
+          "credit": "Sahi bottle, barabar shuruaat aur kam hisson ka kaaran.",
+          "back": "ribbon",
+          "label": "Paanch ya saat?"
+        },
+        {
+          "type": "task",
+          "skill": "boundary",
+          "label": "Ek jaise tukde",
+          "question": "Amina ko apne roll ki 1/3 lambai mili aur Kabir ko apne roll ki 1/4. Dono ko theek 2 cm mile. Dono roll shuru mein kitne lambe the? Kya woh barabar the?",
+          "hint": "Har tukde ko utni baar jodo jitne kul hisse hain.",
+          "steps": [
+            "Amina ke roll mein 2 + 2 + 2 = 6 cm the.",
+            "Kabir ke roll mein 2 + 2 + 2 + 2 = 8 cm the."
+          ],
+          "answer": "Amina ka roll 6 cm aur Kabir ka 8 cm tha. Dono barabar nahi the.",
+          "trap": "Dono tukde barabar dekh kar poore roll barabar maan lena.",
+          "check": "6 cm ke teen barabar tukde aur 8 cm ke chaar barabar tukde bana kar dekho.",
+          "credit": "Dono kul lambaiyan aur ek jaise tukde milne ki wajah.",
+          "back": "ribbon"
+        }
+      ],
+      "art": {
+        "file": "ch2.jpg",
+        "alt": "Do patangein, pencil, gende ke phool aur laal ribbon ki ek phirki."
+      },
+      "summary": "Ek tihaai aur ek chauthaai ko pehchaano.",
+      "practiceIntro": "Jab poori maatra ek jaisi ho aur tumhe sirf ek hissa mile, toh ek baat yaad rakho. Jitne zyada barabar hisse banaaoge, har hissa utna hi chhota hoga. Is baat ko jaanchne ke liye poora naap maloom hona bhi zaroori nahi.",
+      "practiceTitle": "Kis cheez ka hissa?",
+      "newPracticePage": true
+    },
+    {
+      "id": "line",
+      "title": "Baarah kadmon ki chhat",
+      "kind": "subtopic",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chhat ke farsh par ek kone se doosre tak tiles ki seedhi kataar thi. Amina ne pehli tile ke shuru mein chalk se 0 likha. Aakhri tile ke paar ek taara banaaya."
+        },
+        {
+          "type": "p",
+          "text": "“Zero se taare tak baarah tiles hain. Tum chauthaai raasta chalo. Main tihaai chalti hoon.”"
+        },
+        {
+          "type": "p",
+          "text": "Kabir ne ek lambi chhalaang lagaayi. Amina hans padi. “Aise toh tum ek hi kadam mein aadhi chhat paar kar loge!”"
+        },
+        {
+          "type": "p",
+          "text": "Tay hua ki ek kadam ka matlab ek tile ki lambai hai. Saari tiles ek hi naap ki thin."
+        },
+        {
+          "type": "turn"
+        },
+        {
+          "type": "h",
+          "text": "Gino kya, nishaan ya faasle?"
+        },
+        {
+          "type": "p",
+          "text": "Apni copy mein ek lakeer banao. Uske shuru mein 0 aur aakhir mein 1 likho. Yahaan 1 ka matlab ek tile nahi, zero se taare tak ka poora raasta hai."
+        },
+        {
+          "type": "p",
+          "text": "Ab lakeer ko baarah barabar faaslon mein baanto. Agar tumne dono siron ko bhi gin kar terah nishaan banaaye hain, toh tumne bilkul theek kiya. Pehle nishaan par abhi koi chala hi nahi."
+        },
+        {
+          "type": "figure",
+          "kind": "line",
+          "alt": "0 aur 1 ke beech 12 barabar faasle hain. 0 ke baad teesre nishaan par gola 1/4 hai aur chauthe par chaukona 1/3 hai.",
+          "caption": "Pehle 0 par ungli rakho. Har baar ungli agle nishaan par le jaao aur tab ek gino."
+        },
+        {
+          "type": "p",
+          "text": "Kabir teen tiles ke baad ruk gaya. Aise chaar safar kare toh woh 12 tiles paar karega. Isliye usne ek chauthaai raasta tay kiya. Amina chaar tiles chali. Aise teen safar mein woh manzil par hogi."
+        },
+        {
+          "type": "p",
+          "text": "Dono ke beech kitni jagah bachi? Bas ek tile. Poore raaste ka ek baarahvaan hissa."
+        },
+        {
+          "type": "turn"
+        },
+        {
+          "type": "h",
+          "text": "Ek jagah, do naam"
+        },
+        {
+          "type": "p",
+          "text": "Kabir ne apne pair ke paas 3/12 likha. Amina ne uske bagal mein 1/4 likh diya."
+        },
+        {
+          "type": "p",
+          "text": "“Ab dono mein se sahi kaunsa hai?”"
+        },
+        {
+          "type": "p",
+          "text": "“Tum zara batao, maine doosra naam likha toh tumhe pair hilaana pada?”"
+        },
+        {
+          "type": "figure",
+          "kind": "equiv",
+          "alt": "Ek hi lambai ki do lakeerein. Upar chaar faasle aur neeche baarah. 0 ke baad upar ka pehla aur neeche ka teesra nishaan ek hi jagah par hain.",
+          "caption": "Upar ka ek bada faasla neeche ke teen chhote faaslon jitna hai."
+        },
+        {
+          "type": "equation",
+          "text": "1/4  =  3/12"
+        },
+        {
+          "type": "p",
+          "text": "Ek hi jagah ke dono naam sahi hain. Jab chaaron bade hisson mein se har ek ko teen mein baanta, toh kul 12 chhote hisse ban gaye. Kabir jahaan khada tha, wahaan pahunchne ke liye ab 3 chhote hisse chahiye."
+        },
+        {
+          "type": "p",
+          "text": "Amina ke pair ke paas bhi do naam likhe ja sakte hain. Ek 1/3 hai. Doosra naam tum likhoge?"
+        },
+        {
+          "type": "quiz",
+          "question": "Isi raaste par 6 kadam chalne se kahaan pahunchoge? Kaise pata chala?",
+          "choices": [
+            "1/3 par",
+            "1/4 par",
+            "1/2 par"
+          ],
+          "correct": 2,
+          "hint": "Bache hue kadam gino.",
+          "why": "6 kadam chal gaye aur 6 baaki hain.",
+          "steps": [
+            "Poori doori 12 barabar kadam hai.",
+            "6 chalne ke baad 12 − 6 = 6 baaki hain. Yaani dono taraf ki doori barabar hai."
+          ],
+          "trap": "Shuruaat ko bhi ek kadam ginna.",
+          "check": "6 + 6 = 12.",
+          "credit": "Aadha batao aur bachi hui doori se samjhao.",
+          "back": "line",
+          "label": "Chhah kadam"
+        },
+        {
+          "type": "task",
+          "skill": "create",
+          "label": "Do nishaan",
+          "question": "0 se 1 tak ki ek lakeer banao. Us par 1/2 aur 2/3 ko dikhao. Tumne kitne barabar faasle chune? Dono numbers mein kitna farq hai?",
+          "hint": "Aise kadam chuno jinhein 2 aur 3 dono mein barabar baant sako.",
+          "steps": [
+            "6 barabar faasle banao. Zero bhi gino toh 7 nishaan chahiye.",
+            "1/2 teen kadam par hai. Ek tihaai do kadam hai, toh 2/3 chaar kadam par hai.",
+            "Dono ke beech ek kadam yaani 1/6 hai."
+          ],
+          "answer": "Chhah barabar faaslon mein 1/2 teesre aur 2/3 chauthe kadam par hai. Farq 1/6 hai.",
+          "trap": "6 faaslon ke liye sirf 6 nishaan laga dena.",
+          "check": "Wahi kaam 12 faaslon par karo. 6 aur 8 ke beech 2/12 yaani 1/6 hai.",
+          "credit": "Barabar faasle, sahi jagah aur farq. Dusre sahi scales bhi maano.",
+          "back": "line"
+        }
+      ],
+      "art": {
+        "file": "ch3.jpg",
+        "alt": "Amina aur Kabir chhat par ek seedhi lakeer ke saath kadam milaate hain."
+      },
+      "summary": "Kaise do alag fractions ek hi jagah dikhaate hain.",
+      "practiceIntro": "Do alag fractions ek hi jagah tak pahunch sakte hain. Amina ne chaar tiles paar ki thi, isliye 4/12 aur 1/3 usi ke do naam hain. Agle sawaalon mein apni lakeer par faaslon ki ginti tum khud chunoge.",
+      "practiceTitle": "Ab tum lakeer banao",
+      "newPracticePage": true
+    },
+    {
+      "id": "practice",
+      "title": "Hawa chal padi",
+      "kind": "topic",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hawa ka ek jhonka aaya. Dono patangein upar uth gayin. Peeli waali kuchh hi der mein itni door chali gayi ki uski laal dum ek chhota sa dhaaga lagne lagi."
+        },
+        {
+          "type": "p",
+          "text": "“Lo, tumhari dum phir chhoti ho gayi,” Kabir ne kaha."
+        },
+        {
+          "type": "p",
+          "text": "Amina ne dor dheeli chhodi. “Meri patang neeche aane do. Phir dono dum saath rakh kar naapna.”"
+        },
+        {
+          "type": "p",
+          "text": "Is baar Kabir ne haan mein sir hilaaya."
+        },
+        {
+          "type": "p",
+          "text": "Phir dono mein se kisi ne bhi patang neeche utaarne ki jaldi nahi ki."
+        },
+        {
+          "type": "task",
+          "skill": "recall",
+          "label": "Do number",
+          "question": "3/8 mein 3 aur 8 kya bataate hain? Ek misaal do.",
+          "hint": "Pehle batao poori cheez kya hai.",
+          "steps": [
+            "Ek ribbon ko 8 barabar lambaiyon mein baanto.",
+            "Unmein se 3 lo. 8 poore ke hisse gin raha hai, 3 liye gaye hisse."
+          ],
+          "answer": "Aath barabar hisson mein se teen.",
+          "trap": "3 aur 8 ka kaam ulta kar dena.",
+          "check": "3 liye aur 5 bache. Kul 8 hisse.",
+          "credit": "Dono numbers ka kaam aur barabar hisson ki shart.",
+          "back": "ribbon"
+        },
+        {
+          "type": "task",
+          "skill": "explain",
+          "label": "Ek hi cake",
+          "question": "Ek hi cake ke wazan ka 1/6 uske 1/9 se zyada kyun hai? Bina yeh maane ki cake kitne gram ka hai, kisi dost ko samjhao.",
+          "hint": "Usi cake ko zyada logon mein barabar baantne ka socho.",
+          "steps": [
+            "Wahi poora cake hai aur dono baar hum ek hissa lete hain.",
+            "Agar nau logon mein se har ek ko cake ka chhatha hissa doge, toh chhah logon ke baad cake khatam ho jaayega. Isliye nau logon ke liye tukde chhote karne padenge."
+          ],
+          "answer": "Cake ka 1/6 hissa zyada bhaari hai.",
+          "trap": "Hissa chhota hone ki wajah sirf 6 aur 9 ki ginti batana.",
+          "check": "Cake ko 18 barabar wazan wale tukdon mein socho. 1/6 ke liye 3 aur 1/9 ke liye 2 tukde.",
+          "credit": "Ek hi poora, barabar bantwara aur kyun ka jawaab.",
+          "back": "ribbon"
+        },
+        {
+          "type": "task",
+          "skill": "apply",
+          "label": "Do roll",
+          "question": "Ek 24 m roll ka 1/3 aur isi size ke doosre roll ka 1/4 chahiye. Kul kitni ribbon kaatoge?",
+          "hint": "Dono lambai alag nikaalo.",
+          "steps": [
+            "24 ko 3 barabar hisson mein baanto. 8 m milte hain.",
+            "24 ko 4 barabar hisson mein baanto. 6 m milte hain.",
+            "Dono ko jodo. 8 + 6 = 14 m."
+          ],
+          "answer": "14 m.",
+          "trap": "Neeche ke 3 aur 4 jod kar hissa banana.",
+          "check": "Pehle roll par 16 m aur doosre par 18 m bache. 16 + 18 + 14 = 48 m.",
+          "credit": "Dono lambai, sahi operation aur unit.",
+          "back": "ribbon"
+        },
+        {
+          "type": "task",
+          "skill": "diagnose",
+          "label": "Ravi ki galti",
+          "question": "Ravi bolta hai, “Maine 20 g ko 4, 4, 4 aur 8 g mein baanta. Chaar tukde hain. Isliye 8 g ek chauthaai hai.” Sabse pehli galat baat sudhaaro.",
+          "hint": "Kya ginti kaafi hai?",
+          "steps": [
+            "Jod 20 g sahi hai aur tukde bhi chaar hain.",
+            "Chaar tukdon ko chaar barabar hisse maan lene mein galti hui. Har tukda ek chauthaai hota toh uska wazan 20 ÷ 4, yaani 5 g hota."
+          ],
+          "answer": "8 g chauthaai nahi hai. 5 g chauthaai hai.",
+          "trap": "Pehli sahi baat ko bhi galat bata dena.",
+          "check": "5 + 5 + 5 + 5 = 20. Lekin 8 ko chaar baar lo toh 32 g ho jaate hain.",
+          "credit": "Sahi kadam pehchano, pehli galti pakdo, phir sahi wazan do.",
+          "back": "equal"
+        },
+        {
+          "type": "task",
+          "skill": "transfer",
+          "label": "Kitni der suni?",
+          "question": "Do audio recordings barabar samay ki hain. Dono normal raftaar par suni gayi hain. Ali ne pehli ka 1/8 suna aur Mina ne doosri ka 1/5. Kisne zyada der suna? Kya exact samay bhi bata sakte ho?",
+          "hint": "Pehle sirf tulna karo. Phir socho ki minute nikaalne ke liye kya chahiye.",
+          "steps": [
+            "Dono ka poora samay barabar hai. Paanch mein se ek hissa aath mein se ek se bada hai.",
+            "Isliye normal raftaar par Mina ne zyada der suna. Exact minute ke liye recording ki kul muddat chahiye."
+          ],
+          "answer": "Mina. Exact waqt maloom nahi.",
+          "trap": "Exact minute na milne par tulna ko bhi chhod dena.",
+          "check": "40 minute ki misaal mein Ali 5 aur Mina 8 minute. 80 minute par 10 aur 16. Kram wahi raha.",
+          "credit": "Tulna, uski shart aur exact waqt ki seema.",
+          "back": "ribbon"
+        },
+        {
+          "type": "task",
+          "skill": "boundary",
+          "label": "Do jug",
+          "question": "Pehle jug mein 900 mL paani tha. Uska 1/3 nikaala. Doosre jug mein jitna paani tha, uska 1/4 nikaala. Dono se barabar paani nikla. Doosre jug mein pehle kitna paani tha? Agar usmein isse bhi zyada paani hota, toh kis jug se zyada nikalta?",
+          "hint": "Barabari ke liye doosre ke chaaron hisse pehle ke nikle paani jitne socho.",
+          "steps": [
+            "900 mL ka 1/3 yaani 300 mL. Dekho, 300 + 300 + 300 = 900.",
+            "Doosre jug ka 1/4 agar 300 mL hai toh usmein 4 × 300 = 1200 mL tha.",
+            "1200 mL se zyada ka chautha hissa 300 mL se zyada hoga."
+          ],
+          "answer": "1200 mL par barabari. Usse upar doosre se zyada niklega.",
+          "trap": "Sirf fractions ko dekh kar har haal mein pehle ko chun lena.",
+          "check": "1600 mL ka chautha hissa 400 mL hai.",
+          "credit": "Barabari ki maatra aur uske baad tulna ka badalna.",
+          "back": "ribbon"
+        },
+        {
+          "type": "task",
+          "skill": "create",
+          "label": "Ulta hisaab",
+          "question": "Do ribbon aise chuno ki pehle ka ek tihaai hissa, doosre ke ek chauthaai hisse se 2 cm chhota ho. Lambaiyon ki do alag jodiyaan batao aur jaanch kar dikhao.",
+          "hint": "Pehle chhote tukde ki lambai chuno. Phir ulta chalo.",
+          "steps": [
+            "Pehla tukda 3 cm chuno. Doosra 3 + 2 = 5 cm. Poori lambaiyan 9 aur 20 cm bana do.",
+            "Ab 4 aur 6 cm ke tukde chuno. Poori lambaiyan 12 aur 24 cm hongi."
+          ],
+          "answer": "Misaal ke liye (9, 20) aur (12, 24) cm. Doosri sahi jodiyaan bhi chalengi.",
+          "trap": "Poore roll ke beech 2 cm ka farq rakh dena.",
+          "check": "20/4 − 9/3 = 2. Aur 24/4 − 12/3 = 2.",
+          "credit": "Do alag jodiyaan, sahi units aur dono ka ulta hisaab.",
+          "back": "ribbon"
+        },
+        {
+          "type": "task",
+          "skill": "defend",
+          "label": "Kitna farq?",
+          "question": "Ek hi poori ribbon ke 1/3 aur 1/4 ke beech kitna farq hai? Lakeer aur 36 cm ki ribbon, dono tareeqon se samjhao. Agar do alag lambaiyan hoti toh daleel kahaan rukti?",
+          "hint": "Dono tukdon ko baarah barabar hisson mein gino.",
+          "steps": [
+            "Ek hi 0 se 1 wali lakeer par 1/3 = 4/12 aur 1/4 = 3/12. Farq 1/12 hai.",
+            "36 cm par ek tihaai 12 cm aur ek chauthaai 9 cm hai. Farq 3 cm.",
+            "Agar poori lambaiyan alag hain, toh unke baarahven hisse ek hi lambai ke nahi honge. Pehle ek hi unit mein asal lambai nikaalo."
+          ],
+          "answer": "Farq poori ribbon ka 1/12 hai. 36 cm mein yeh 3 cm hai.",
+          "trap": "Dono poori lambaiyan dekhe bina unke baarahven hisse barabar maan lena.",
+          "check": "3 cm ko baarah baar jodne par 36 cm aata hai.",
+          "credit": "Dono tareeqe, ek hi farq aur shart ki seema.",
+          "back": "line"
+        }
+      ],
+      "art": {
+        "file": "ch4.jpg",
+        "alt": "Dono bachche chhat par patangein uda rahe hain. Dono patangon ki laal dum hawa mein lehrati hai."
+      },
+      "summary": "Aath sawaal jo apne tareeqe se hal karne hain.",
+      "practiceIntro": "Har jawaab ke saath wajah likhna. Agar hisaab mein atko toh socho, 60 mL paani teen gilaason mein barabar kaise baantein? Har gilaas mein 20 mL. Jaanch lo, 20 + 20 + 20 = 60. Isi ko 60 ÷ 3 = 20 likhte hain.",
+      "practiceTitle": "Pehle khud karke dekho",
+      "newPracticePage": true,
+      "practiceSplit": 4,
+      "practiceNext": "Agar shart badal jaaye"
+    },
+    {
+      "id": "terms",
+      "title": "Lafzon ki potli",
+      "kind": "reference",
+      "blocks": [
+        {
+          "type": "terms",
+          "items": [
+            [
+              "Poora  ·  whole",
+              "Jis cheez ka hissa le rahe ho. Ek ribbon, ek cake ya chhat ka poora raasta."
+            ],
+            [
+              "Bhinn  ·  fraction",
+              "3/4 jaise number ko bhinn kehte hain. Yahaan 3 ko 4 se baanta hai. Neeche ka number zero nahi ho sakta."
+            ],
+            [
+              "Ansh  ·  numerator",
+              "Barabar hisson mein se kitne liye. 3/4 mein ansh 3 hai."
+            ],
+            [
+              "Har  ·  denominator",
+              "Poore ke kitne barabar hisse banaaye. 3/4 mein har 4 hai."
+            ],
+            [
+              "Unit fraction",
+              "Jab numerator 1 ho aur denominator koi positive poorn sankhya ho, jaise 1/2, 1/3 ya 1/8."
+            ],
+            [
+              "Number line",
+              "Ek lakeer jis par numbers apni jagah par hote hain. Daayein jaane par number badhta hai."
+            ],
+            [
+              "Naap ki ikaiyaan",
+              "Lambai ke liye cm aur m, yaani centimetre aur metre. Wazan ke liye g, yaani gram. Paani ki maatra ke liye mL, yaani millilitre."
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "Chitra aur aage ki padhaai"
+        },
+        {
+          "type": "p",
+          "text": "Number line par fractions samjhaane ke liye is guide ki doosri sifaarish dekho."
+        },
+        {
+          "type": "source",
+          "text": "IES · Developing Effective Fractions Instruction, recommendation 2",
+          "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/fractions_pg_093010.pdf"
+        }
+      ],
+      "summary": "Naye shabdon ke arth aur unki misaalein."
+    }
+  ],
+  "series": "Dars Studio   ·   Ganit",
+  "edition": "Doosra sanskaran  ·  2026",
+  "cover": {
+    "file": "artcover.jpg",
+    "alt": "Kiska hissa bada? Juber Shaikh. Jaipur ki chhaton ke upar ek laal ribbon lehrata hai."
+  },
+  "prefaceTitle": "Pehli dor",
+  "preface": [
+    "Kisi ne tumhe mithai ka aadha tukda dene ka vaada kiya. Phir tumne dekha ki usne toh pehle hi mithai ka ek bada tukda kha liya hai.",
+    "Ab ek sawaal poochhne ka mann karega. “Aadha kis ka? Jitni mithai pehle thi, ya jitni ab bachi hai?”",
+    "Is kitaab mein bas isi sawaal ka peechha karna hai. Kabhi woh ek ribbon ke roop mein milega, kabhi chhat par bane chalk ke nishaan mein.",
+    "Ek kaagaz ki patti aur pencil paas rakh lo. Jahaan tumhe lage ki jawaab maloom hai, wahin ruk kar pehle apna andaaza likhna. Ho sakta hai tumhari daleel Amina aur Kabir ki daleel se bhi chhoti ho."
+  ],
+  "keyIntro": "Pehle apne tareeqe se koshish karo. Agar jawaab alag aaya hai, toh dekho ki tumhari aur yahaan di gayi daleel kis kadam par alag hui. Do alag tareeqe bhi sahi ho sakte hain.",
+  "colophon": "Dars Studio  ·  Ganit  01",
+  "credits": "Roman Hinglish mein ek chitra-katha  ·  Doosra sanskaran, 2026. Cover aur kahaani ke chitra AI ki madad se bane hain. Naap waale chitra hisaab se banaye gaye hain.",
+  "marking": "Sirf jawaab se zyada zaroori hai tumhari wajah. Har sawaal mein jawaab, wajah aur jaanch ke liye kul 2 ank rakh sakte ho. Sahi shuruaat ke liye 1. Abhi sahi kadam na mila ho toh 0. Jo chhod diya, use baad ke liye rakho. Ishaara liya ho toh uske paas ek taara bana do.",
+  "answersPerPage": 2
+}

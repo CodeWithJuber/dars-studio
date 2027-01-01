@@ -1,0 +1,184 @@
+{
+  "id": "requests",
+  "title": "What happens next?",
+  "subtitle": "A short writing workshop with eight open tasks and model answers.",
+  "author": "Dars Studio · Writing 01",
+  "lang": "en",
+  "dir": "ltr",
+  "ui": {
+    "toc": "Contents",
+    "key": "Worked answers",
+    "chapter": "Chapter",
+    "back": "Contents",
+    "hint": "Hint",
+    "solution": "See solution",
+    "answer": "Answer",
+    "trap": "Common trap",
+    "check": "Check",
+    "credit": "Full credit",
+    "practice": "Try it yourself",
+    "retry": "Check the instruction and try again.",
+    "good": "Correct.",
+    "guided": "Correct with practice.",
+    "reset": "Reset",
+    "theme": "Night",
+    "larger": "Larger type",
+    "smaller": "Smaller type",
+    "return": "Back to question",
+    "next": "Next",
+    "help": "Review"
+  },
+  "chapters": [
+    {
+      "id": "clear",
+      "title": "Writing a request someone can act on",
+      "kind": "topic",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "At 4 pm two volunteers receive the same message. “Please handle the posters soon.” One prints them. The other takes the old posters down. Both thought they had helped. What information would have changed the outcome?"
+        },
+        {
+          "type": "p",
+          "text": "When a task has a deadline, give it an owner, an observable action, and an exact time the reader can interpret. Add a destination and a way to tell the job is finished if those matter. Leave out personal details the recipient does not need."
+        },
+        {
+          "type": "note",
+          "text": "“Leena, please put the two blue posters on the hall door by 5 pm Dubai time today. Reply here once both are up.” The reply confirms the action. The owner, number, color and destination prevent different readers from doing different jobs."
+        },
+        {
+          "type": "p",
+          "text": "For an open invitation, a deadline may add needless pressure. Ask what the recipient actually needs to decide. These writing exercises allow many good phrasings. Explain your choices."
+        },
+        {
+          "type": "task",
+          "skill": "recall",
+          "label": "Recall",
+          "question": "Name any two gaps that make “Fix it soon” hard to follow.",
+          "hint": "Name the thing and the time.",
+          "steps": [
+            "Ask what “it” points to.",
+            "Ask whether “soon” has a shared meaning."
+          ],
+          "answer": "The object and time are missing. Other valid gaps can be justified.",
+          "trap": "Criticizing the tone while ignoring the task.",
+          "check": "Imagine a reader without the previous conversation.",
+          "credit": "Name and explain two observable gaps.",
+          "back": "clear"
+        },
+        {
+          "type": "task",
+          "skill": "explain",
+          "label": "Explain",
+          "question": "Why does “reply when posted” change the request?",
+          "hint": "Think about the sender’s next action.",
+          "steps": [
+            "Posting can be invisible to the sender.",
+            "A reply can tell them to stop waiting and begin the next task."
+          ],
+          "answer": "The sender has a completion signal.",
+          "trap": "Treating a reply as proof that work is correct.",
+          "check": "Ask if an incorrect poster could still get a reply.",
+          "credit": "Explain the signal and its limits.",
+          "back": "clear"
+        },
+        {
+          "type": "task",
+          "skill": "apply",
+          "label": "Apply",
+          "question": "Ask Kai to put three red folders on desk B before the 10 am meeting tomorrow in the same office.",
+          "hint": "Keep the quantity and destination.",
+          "steps": [
+            "Name Kai and an action.",
+            "Add the color, quantity, desk and deadline."
+          ],
+          "answer": "Kai, please place three red folders on desk B before tomorrow’s 10 am meeting.",
+          "trap": "Omitting the desk.",
+          "check": "Could someone distinguish the red folders from blue ones?",
+          "credit": "Include all facts with a natural tone.",
+          "back": "clear"
+        },
+        {
+          "type": "task",
+          "skill": "diagnose",
+          "label": "Diagnose",
+          "question": "The brief says email a private draft to Nura. The rewrite says publish the draft online today. Locate the first change that matters.",
+          "hint": "Compare the audience.",
+          "steps": [
+            "Email to one person changes to public release.",
+            "The deadline is also invented. Remove both changes."
+          ],
+          "answer": "Please email the draft privately to Nura.",
+          "trap": "Polishing a sentence that changes permission.",
+          "check": "Check destination, audience and timing against the brief.",
+          "credit": "Repair both changes without adding facts.",
+          "back": "clear"
+        },
+        {
+          "type": "task",
+          "skill": "transfer",
+          "label": "Transfer",
+          "question": "Write a notice for visitors who should return audio guides at the exit before leaving.",
+          "hint": "Address a group in the place where they act.",
+          "steps": [
+            "Visitors do not need an individual name.",
+            "Give the object, location and natural deadline."
+          ],
+          "answer": "Please return your audio guide at the exit before you leave.",
+          "trap": "Making up a clock time.",
+          "check": "Read it as a visitor finishing a tour.",
+          "credit": "Preserve the action, audience, place and timing.",
+          "back": "clear"
+        },
+        {
+          "type": "task",
+          "skill": "boundary",
+          "label": "Boundary",
+          "question": "When would a deadline make “Would you like to join us for tea?” worse?",
+          "hint": "Consider what the recipient can freely choose.",
+          "steps": [
+            "An informal invitation might have no booking constraint.",
+            "An artificial cutoff can imply a demand."
+          ],
+          "answer": "For an open invitation, leave out the cutoff.",
+          "trap": "Assuming every message is a work order.",
+          "check": "A reservation with limited places would change the answer.",
+          "credit": "Describe a valid exception and its boundary.",
+          "back": "clear"
+        },
+        {
+          "type": "task",
+          "skill": "create",
+          "label": "Create",
+          "question": "Give two versions of a request for the same report, one for a colleague and one for a client. No deadline was given.",
+          "hint": "Vary register while keeping the facts.",
+          "steps": [
+            "Name the same report.",
+            "Change the level of formality only."
+          ],
+          "answer": "Could you send the May report? / Would you please share the May report when convenient?",
+          "trap": "Inventing urgency.",
+          "check": "Compare the report and timing in both versions.",
+          "credit": "Two natural variants with unchanged substance.",
+          "back": "clear"
+        },
+        {
+          "type": "task",
+          "skill": "defend",
+          "label": "Defend",
+          "question": "Design a quick test of whether a notice is clear. What could the test miss?",
+          "hint": "Ask someone to use the message.",
+          "steps": [
+            "Ask a reader unfamiliar with the task to state the action and timing.",
+            "Compare that response to the intended task and revise one ambiguous phrase."
+          ],
+          "answer": "Try the revision with a fresh reader.",
+          "trap": "Treating one success as universal.",
+          "check": "Try a different language background or access method with consent.",
+          "credit": "A feasible test, a revision rule and one limitation.",
+          "back": "clear"
+        }
+      ]
+    }
+  ]
+}

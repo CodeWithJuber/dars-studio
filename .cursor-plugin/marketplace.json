@@ -1,0 +1,17 @@
+{
+  "name": "dars-studio",
+  "owner": {
+    "name": "Zubair Shaikh"
+  },
+  "metadata": {
+    "description": "Learn a topic, make a book",
+    "version": "0.12.0"
+  },
+  "plugins": [
+    {
+      "name": "dars-studio",
+      "source": "./",
+      "description": "Learn any subject from its origins to current research. Rebuild ideas with demonstrations, rigorous arguments, real decisions, deep practice and linked prerequisite lessons."
+    }
+  ]
+}

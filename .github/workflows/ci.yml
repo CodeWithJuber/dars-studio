@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Manifests, skill limits and links
+        run: python3 tools/package.py check
+      - name: Skill helpers (Node)
+        run: node --test skills/*/references/*.test.mjs skills/*/scripts/*.test.mjs
+      - name: Skill helpers (Python)
+        run: |
+          python3 -B skills/master-a-topic/scripts/test_scan.py
+          python3 -B skills/verify-material/scripts/test_audit_items.py
+          python3 -B skills/verify-material/scripts/test_notation.py
+      - name: Packaging
+        run: python3 -B tools/test_package.py
+
+  # Runs each vendor's newest validator, so a format change shows up here. It does not gate a release.
+  hosts:
+    name: Vendor validators
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Claude Code
+        run: npx --yes @anthropic-ai/claude-code plugin validate . --strict
+      - name: Gemini CLI
+        run: npx --yes @google/gemini-cli extensions validate .
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tag must match plugin.json
+        run: |
+          version="$(python3 -c "import json; print(json.load(open('plugin.json'))['version'])")"
+          test "$GITHUB_REF_NAME" = "v$version" || { echo "Tag $GITHUB_REF_NAME does not match plugin.json version $version"; exit 1; }
+      - name: Build
+        run: python3 tools/package.py build
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Dars Studio ${GITHUB_REF_NAME#v}" --generate-notes

@@ -1,0 +1,83 @@
+{
+  "topic": "Can one tile force a pattern without a repeating shift?",
+  "scope": "A dated teaching example about the local and global claims in plane tiling. Selected sources, no claim of research completeness or reproof of the papers.",
+  "cutoff": "2026-12-29",
+  "units": [
+    {"id":"hat", "question":"Does a repeated little patch disprove aperiodicity?", "at":"Example, opening prediction"}
+  ],
+  "sources": [
+    {
+      "id":"hat-paper","title":"An aperiodic monotile","issuer":"David Smith, Joseph Samuel Myers, Craig S. Kaplan and Chaim Goodman-Strauss",
+      "kind":"primary","edition":"arXiv 2303.10798v3","origin":"smith-hat",
+      "published":"2023-03-20","updated":"2024-07-03","checked":"2026-12-29","access":"section",
+      "url":"https://arxiv.org/pdf/2303.10798"
+    },
+    {
+      "id":"spectre-paper","title":"A chiral aperiodic monotile","issuer":"David Smith, Joseph Samuel Myers, Craig S. Kaplan and Chaim Goodman-Strauss",
+      "kind":"primary","edition":"arXiv 2305.17743v2","origin":"smith-spectre",
+      "published":"2023-05-28","updated":"2024-09-28","checked":"2026-12-29","access":"abstract",
+      "url":"https://arxiv.org/abs/2305.17743"
+    },
+    {
+      "id":"design-note","title":"A chiral aperiodic monotile, author project page","issuer":"Smith, Myers, Kaplan and Goodman-Strauss",
+      "kind":"primary","edition":"Waterloo project page, 2023","origin":"smith-spectre",
+      "published":"2023","checked":"2026-12-29","access":"section","url":"https://cs.uwaterloo.ca/~csk/spectre/"
+    },
+    {
+      "id":"diffraction","title":"Diffraction of the Hat and Spectre tilings and some of their relatives","issuer":"Michael Baake, Franz Gähler, Jan Mazáč and Andrew Mitchell",
+      "kind":"primary","edition":"arXiv 2502.03268v2","origin":"baake-diffraction",
+      "published":"2025-02-05","updated":"2025-10-02","checked":"2026-12-29","access":"section",
+      "url":"https://arxiv.org/html/2502.03268v2"
+    },
+    {
+      "id":"tricky","title":"A Brief History of Tricky Mathematical Tiling","issuer":"David S. Richeson, Quanta Magazine",
+      "kind":"article","edition":"30 October 2023","origin":"richeson-explainer","published":"2023-10-30",
+      "checked":"2026-12-29","access":"section","url":"https://www.quantamagazine.org/a-brief-history-of-tricky-mathematical-tiling-20231030/"
+    },
+    {
+      "id":"doubt","title":"Question 4668297 on aperiodicity and the hat tile","issuer":"Mathematics Stack Exchange",
+      "kind":"community","edition":"Question posted 28 March 2023","origin":"mse4668297",
+      "published":"2023-03-28","checked":"2026-12-29","access":"section",
+      "url":"https://math.stackexchange.com/questions/4668297/what-does-it-mean-for-a-tiling-in-particular-one-involving-the-recently-discov/4669072"
+    },
+    {
+      "id":"expert","title":"Question 182440 on the existence of an aperiodic monotile","issuer":"MathOverflow",
+      "kind":"community","edition":"Question as edited 15 April 2023","origin":"mo182440",
+      "published":"2014-10-03","updated":"2023-04-15","checked":"2026-12-29","access":"section",
+      "url":"https://mathoverflow.net/questions/182440/non-existence-of-the-aperiodic-monotile/182968"
+    },
+    {
+      "id":"animation","title":"Aperiodic monotile animation","issuer":"Linked by the authors on the University of Waterloo Hat resource page",
+      "kind":"video","edition":"YouTube W-ECvtIA-5A","origin":"smith-hat",
+      "published":null,"dateNote":"No upload date observed.","checked":"2026-12-29","access":"blocked",
+      "url":"https://www.youtube.com/watch?v=W-ECvtIA-5A",
+      "reason":"Only the title and page shell could be opened.",
+      "next":"Inspect the actual animation before describing its motion or recommending a timestamp."
+    },
+    {
+      "id":"later-lead","title":"Perfectly aperiodic asymmetric scalable metasurface based on the hat monotile","issuer":"arXiv listing, authors unconfirmed",
+      "kind":"primary","edition":"arXiv 2610.32467, unverified lead","origin":"arxiv261032467",
+      "published":null,"dateNote":"A query for 2026 returned this lead. No publication date verified.","checked":"2026-12-29",
+      "access":"blocked","url":"https://arxiv.org/abs/2610.32467",
+      "reason":"Neither record, paper nor HTML version could be inspected.",
+      "next":"Look for an accessible author or journal copy. Make no claim from the snippet."
+    }
+  ],
+  "searches": [
+    {"channel":"history","where":"Quanta and the Hat paper, introduction","query":"hat aperiodic tile 2023 explanation and history","checked":"2026-12-29","hits":["tricky","hat-paper"],"decision":"Keep the two rule systems distinct and trace the question through the paper's bibliography."},
+    {"channel":"primary","where":"arXiv and Waterloo author pages","query":"Smith Myers Kaplan Goodman-Strauss hat and Spectre monotiles","checked":"2026-12-29","hits":["hat-paper","spectre-paper","design-note"],"decision":"Use the journal-copy introduction and attribute the follow-up abstract precisely."},
+    {"channel":"counter","where":"MathOverflow and the chiral paper","query":"Does allowing reflections change the single-tile problem?","checked":"2026-12-29","hits":["expert","spectre-paper"],"decision":"State which motions are allowed before counting shapes."},
+    {"channel":"frontier","where":"arXiv","query":"Hat and Spectre tilings diffraction 2025, aperiodic hat geometry 2026","checked":"2026-12-29","hits":["diffraction","later-lead"],"decision":"A limited follow-up. Do not call the 2025 work the latest."},
+    {"channel":"article","where":"Quanta","query":"tiling history and symmetry","checked":"2026-12-29","hits":["tricky"],"decision":"Use a fresh marked-grid exercise, anchored in the article's discussion of translations.","cue":"Distinguish sliding from rotating.","risk":"An illustration cannot settle the infinite case."},
+    {"channel":"video","where":"https://cs.uwaterloo.ca/~csk/hat/ under Tools and links","query":"authors' animation of the continuum","checked":"2026-12-29","hits":["animation"],"decision":"No timestamp or description of unseen motion.","cue":"Potentially useful for changing one shape parameter, pending inspection.","risk":"The video shell contains no observed demonstration."},
+    {"channel":"community","where":"Mathematics Stack Exchange and MathOverflow","query":"What does repetition mean for the hat? Which tiles count as one?","checked":"2026-12-29","hits":["doubt","expert"],"decision":"Use the questions to choose a counterexample and state the geometric restrictions.","cue":"A student notices a repeated cluster. A research question changes admissible shapes.","risk":"Neither a question nor its score establishes the theorem."}
+  ],
+  "claims": [
+    {"id":"history1","unit":"hat","track":"history","statement":"A historical problem about matching coloured edges helped motivate the study of tilings that exclude periodic arrangements. Smaller sets then raised the question of one shape.","status":"reported","at":"After the opening prediction","boundary":"Historical overview from a later paper. The rules for Wang tiles differ from the rules for the Hat.","evidence":[{"source":"hat-paper","edition":"arXiv 2303.10798v3","locator":"Introduction, pp. 1–3","fit":"Reviews Wang, Berger and smaller sets before formulating the one-shape question."}]},
+    {"id":"core1","unit":"hat","track":"foundation","statement":"The Hat can tile the plane, but a nonzero translation cannot carry any entire such tiling onto itself.","status":"reported","at":"After testing the marked grid","boundary":"This attributes the theorem. An infinite-plane proof is a separate lesson.","evidence":[{"source":"hat-paper","edition":"arXiv 2303.10798v3","locator":"Abstract and Fig. 1.1, p. 2","fit":"States both existence and exclusion of translations for every full Hat tiling."}]},
+    {"id":"change1","unit":"hat","track":"change","statement":"Both reflected and unreflected Hats occur. The later Spectre construction allows a tiling without mixing the two handed versions.","status":"reported","at":"Before the floor-design decision","boundary":"The related equilateral polygon with an explicit no-reflection rule is a separate case.","evidence":[{"source":"spectre-paper","edition":"arXiv 2305.17743v2","locator":"Abstract, both parts","fit":"Separates the reflection requirement, a constrained construction and strict chirality."}]},
+    {"id":"use1","unit":"hat","track":"application","statement":"For a one-sided decorative tile, check whether the planned layout requires a mirror part before ordering a single mould.","status":"reported","at":"Design decision","boundary":"A design constraint, not a claim about any particular finite floor or production costs.","evidence":[{"source":"design-note","edition":"Waterloo project page, 2023","locator":"Opening paragraphs, decorative applications","fit":"Explains the extra work a reflected version may entail."}]},
+    {"id":"doubt1","unit":"hat","track":"doubt","statement":"A reader saw matching small patches and wondered how the whole tiling could still lack a period.","status":"reported","at":"Opening prediction","boundary":"One recorded objection, no estimate of its prevalence.","evidence":[{"source":"doubt","edition":"Question posted 28 March 2023","locator":"Question body, after the illustration reference","fit":"The question contrasts visible local repetition with the public description."}]},
+    {"id":"research1","unit":"hat","track":"frontier","statement":"Baake and coauthors computed diffraction patterns for the Hat and Spectre models. A sharper research question asks where the peaks occur even when no translation preserves the tiling.","status":"reported","at":"Optional research extension","boundary":"The calculation is mathematical. This record contains no experimental measurement and makes no claim of priority.","evidence":[{"source":"diffraction","edition":"arXiv 2502.03268v2","locator":"Abstract and section 1, Introduction","fit":"Identifies already-known pure-point order and explains what was computed explicitly."}]}
+  ]
+}

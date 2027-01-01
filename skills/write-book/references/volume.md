@@ -1,0 +1,42 @@
+# Editorial contract for a textbook
+
+Use these rules when planning, drafting and accepting a volume. Keep the checks in the editorial record. Give readers a continuous explanation, useful signposts and room to practise. When revising, preserve sound explanations, accurate illustrations and working links. Repair the earliest gap and follow its effects through the book.
+
+## Make a promise the reader can test
+
+- Match the cover, description, introduction and final task to the same audience. State assumed literacy, subject knowledge, tools and intended outcome. A refresher that rebuilds ideas from first principles can still require a fluent reader. Claim a zero starting point only if the first independent tasks are achievable from the teaching provided.
+- Offer a brief entry exercise and a route through the book. Link each missed skill to a starting lesson and a fresh retry. Tell experienced readers what they may skip, where to rejoin and which extensions are optional. Test both routes for missing prerequisites.
+- Plan time and pages by unfamiliar decisions, vocabulary and procedural steps. Compare early, middle and late chapters. Split clusters of difficult skills. Show a complete example, withdraw help gradually, then test independent use. Reserve space for practice and feedback before setting the length.
+
+## Sustain the teaching throughout
+
+Open each chapter with a distinct question, a concrete outcome and a relevant image, map, excerpt or demonstration. Invite a prediction. Explain how to read the evidence. Move from observation to precise language and use a plausible mistake to reveal a condition. Highlight the key idea sparingly. End with a concise summary, essential words and a reason to continue.
+
+Introduce terms in manageable groups before independent use, including terms needed for optional work. Record each meaning, symbol and first teaching location. Check the glossary and index in both directions, distinguishing different senses and updating definitions as the subject develops. Verify historical attributions, uncertainty, translations and sources.
+
+Give every chapter a practical decision in a familiar setting. Vary contexts and units. Readers might compare bills, scale a recipe, interpret a timetable, challenge an average, assess a source or revise a message for a different audience. Let a final project combine earlier skills, return to the opening problem and lead into a short bridge to the next subject.
+
+## Build fluency and lasting recall
+
+- After each taught section, give a named quick check and a deeper problem. Retain the eight distinct reasoning tasks for each full topic. Use brief reader cues such as Core, Stretch and Optional proof where difficulty changes. Keep internal assessment categories private.
+- Add a chapter practice bank for routine skills. Progress from guided repetition to varied examples and independent choices. Assign relevant tables or reference tools explicitly, then try a fresh case without help where appropriate.
+- Revisit earlier skills from memory in later chapters. Schedule mixed reviews at natural milestones and at the end, for instance after chapters 4, 8 and 12 in a twelve-chapter course. Mix methods without naming the one to use. Give a specific route back after an error.
+- Give every question a stable identifier, a separate hint and a linked worked answer after the questions. Explain the reasoning, result, likely trap, independent check, full-credit criteria and recovery step throughout the book. Allow defensible alternatives. Reconcile the counts and return links. Count a multipart item once.
+
+## Check mathematics where relevant
+
+For arithmetic, connect signed numbers to fractions, decimals and sign conventions. Reuse unknowns across chapters and build toward simple equations. Name the commutative and associative laws and show where they fail. Define simplest form. Distinguish a factor in a product from a divisor. Revisit zero beyond counting. Explain numerator and denominator in both stacked and slash forms. Stack dense fractions. For nonzero scientific notation require the coefficient’s absolute value to be at least 1 and less than 10.
+
+Check divisibility tests, uniqueness of prime factorisation up to order, and finding a least common multiple by prime factors. Connect rational numbers with terminating or eventually repeating decimals, including why 0.999… equals 1. Define irrationality before a proof. Explain why 0 ÷ 0 and 6 ÷ 0 fail differently. Test remainder bounds, the status of 1, signs and precedence, principal roots and the convention for 0⁰. Distinguish percentage points from relative change, identify the base and check for double rounding. Teach prerequisites or explicitly defer advanced material.
+
+## Accept each edition separately
+
+Choose screen or print as the primary reading mode. For screen editions verify semantic order, keyboard navigation, descriptive links, selectable text, non-colour cues and useful text alternatives. Number teaching figures and explain what to notice without giving away answers. Check PDF tags, reading order and figure descriptions in the exported file. If these are missing, disclose the limitation and supply a checked reflowable alternative. For print, replace touch instructions with page references and inspect binding margins, trim, bleed where needed and greyscale legibility.
+
+Check every answer independently. Check the rendered cover, contents, numbering, embedded fonts, captions, edition details, authorised credits, rights information, sources and closing pages. Remove draft references and accidental artwork reuse. Review the entire volume from beginner, returning learner, subject expert, teacher, design and editorial perspectives. Record evidence, severity, repairs and retests. Distinguish simulated reviews from independent readers. Resolve factual errors, broken routes, missing answers and inaccessible essential content before calling an edition complete.
+
+## Build a full textbook
+
+For a full fixed-page edition use a custom composition when required. Import [edition.py](../scripts/edition.py) beside the existing PDF helpers. It accepts authored records in memory. Call check_volume(meta, chapters, items, reviews) on real records before rendering a course. Use the field names shown in that function. Each drills entry and each application is a pair of prompt and worked key. Reviews carry chapter IDs and keyed pairs. Use extra for a separate case study. Routine banks may share a strategy hint, method, error warning and success test for closely related calculations. Preserve a result for each. This check catches omissions, and the editor must still check substantive quality.
+
+Use ReportLab with embedded fonts and a canvas initialFontName set to an embedded font. Instantiate tags = Structure(canvas). Wrap each draw operation in a logical block, for example with tags.block('Figure', alt) or with tags.block('P'). Place the entire paragraph in one block. Use H1, H2, H3, Caption and Formula with a spoken equivalent where appropriate. Use Artifact for repeated furniture. Draw every link label with one corresponding annotation inside a Link block with a meaningful description, in order. Use section order as reading order. Give a diagram of data a complete linear description. Use tags.group('Table') around tags.group('TR') rows, then tags.block('TH', scope='Column') for column headers, scope='Row' for row headers and tags.block('TD') for values. Nest group('LI') in group('L') with block('Lbl') and block('LBody') for numbered lists. Keep each group on one page. Repeat table headers on a continuation. Use specialised tools for merged or irregular grids. Run [the self-study revision](course-pass.md). For an arithmetic course call check_course(chapters,items,reviews,core_pages,page_count) with chapter records extended by retry, entry_pair, ready, drill_pages and test_page. The return value excludes diagnostics and counts all distinct labelled tasks once, including mixed tasks marked with the review chapter in mixed_after. After canvas.save(), call tags.finish(source_path, output_path, lang) using pypdf 6. Reopen the result, match tags against page content and verify outlines and links. Check assistive technology when available. These functions alone do not establish conformance. The older sample compositors do not add these tags automatically. Respect requested export formats.

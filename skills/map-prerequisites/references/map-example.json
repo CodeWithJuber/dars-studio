@@ -1,0 +1,121 @@
+{
+  "root": "map",
+  "concepts": [
+    {
+      "id": "map",
+      "title": "Change every item",
+      "question": "What does [3, 7].map(addOne) produce?",
+      "steps": [
+        "Use a list of ordinary numbers, with no gaps. Here addOne takes a number and gives back the next number. We assume you can count one step further.",
+        "The dot asks the list to run map. It calls addOne separately for each item and collects each result in the same position in a new list. This function does not change the original numbers.",
+        "For 3 we get 4. For 7 we get 8. Keep the order to get [4, 8]."
+      ],
+      "example": "For [9, 2], the new list is [10, 3]. It stays in input order.",
+      "check": "Map addOne over [4, 4].",
+      "answer": "Each 4 gives a 5. Both copies survive, so [5, 5].",
+      "transfer": "Two temperature readings are 8 and 6. Raise each by one degree. Does that sort the readings?",
+      "transferAnswer": "9 and 7 degrees, still in the same order. Each reading changes separately.",
+      "sources": [
+        {
+          "title": "MDN · Array.prototype.map",
+          "type": "JavaScript reference",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+          "locator": "Parameters, return value and description"
+        }
+      ],
+      "links": [
+        {
+          "to": "position",
+          "why": "We need to preserve order.",
+          "resume": "Which number comes first in [3, 7]?",
+          "step": 1,
+          "kind": "required"
+        },
+        {
+          "to": "return",
+          "why": "We need the value produced for each item.",
+          "resume": "What value does addOne give back for 3?",
+          "step": 2,
+          "kind": "required"
+        }
+      ]
+    },
+    {
+      "id": "position",
+      "title": "Read a list",
+      "question": "What does [3, 7] mean?",
+      "steps": [
+        "The square brackets enclose the whole list. A comma separates two entries.",
+        "Read from left to right. The first entry is 3 and the second is 7."
+      ],
+      "example": "In [8, 2] the first entry is 8, even though 2 is smaller.",
+      "check": "Which entry comes first in [9, 1]?",
+      "answer": "9 comes before the comma.",
+      "transfer": "A queue contains Sam then Ali. Who arrived first if names are recorded in order?",
+      "transferAnswer": "Sam, because the queue lists arrivals in order.",
+      "sources": [
+        {
+          "title": "MDN · Array",
+          "type": "JavaScript reference",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "locator": "Description and array indices"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "return",
+      "title": "One input and one result",
+      "question": "How does addOne turn 3 into 4?",
+      "steps": [
+        "In function addOne(x) { return x + 1 } the name addOne labels a reusable operation. The parentheses hold the input name. Braces enclose the action.",
+        "In addOne(3) the value of x is 3. Read + 1 as count one more. The word return sends the result 4 back to the caller."
+      ],
+      "example": "For addOne(6), substitute 6 and count to 7.",
+      "check": "What returns for addOne(2)?",
+      "answer": "Use 2 for x and count one more, giving 3.",
+      "transfer": "If the rule changes to return x, what happens to input 5?",
+      "transferAnswer": "It returns 5. There is no extra counting step.",
+      "sources": [
+        {
+          "title": "MDN · Functions",
+          "type": "JavaScript reference",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+          "locator": "Function declarations and the square example"
+        }
+      ],
+      "links": [
+        {
+          "to": "input",
+          "why": "The result depends on the supplied number.",
+          "resume": "What number does x stand for in addOne(3)?",
+          "step": 2,
+          "kind": "required"
+        }
+      ]
+    },
+    {
+      "id": "input",
+      "title": "A name for a number",
+      "question": "Is x a fixed number?",
+      "steps": [
+        "Think of an empty label on a cup. For one turn place the card 3 in it.",
+        "In the same way, calling addOne(3) gives its input name x the value 3 for that call. Calling it with 9 gives x a new value for that call."
+      ],
+      "example": "In addOne(7), x stands for 7.",
+      "check": "What is x for addOne(1)?",
+      "answer": "The supplied card says 1.",
+      "transfer": "If the name is changed throughout the function from x to value, what does value mean when we supply 5?",
+      "transferAnswer": "It stands for the supplied number 5. The spelling of the label does not choose the number.",
+      "sources": [
+        {
+          "title": "MDN · Functions",
+          "type": "JavaScript reference",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+          "locator": "Function declarations and the square example"
+        }
+      ],
+      "links": []
+    }
+  ]
+}

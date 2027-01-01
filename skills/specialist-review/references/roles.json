@@ -1,0 +1,99 @@
+[
+  {
+    "id": "intuition",
+    "title": "Intuition and mental model",
+    "job": "Begin with the question the learner could ask before knowing the name. Identify the smallest perceptible cause of the effect. Predict what an observer would see if only that cause were switched off, then switch it back on. For an abstract claim, exhibit a differentiating pair of examples. Check the exact place the picture becomes a formal statement.",
+    "test": "State the two predictions and the feature that makes them differ. Identify one point where the analogy would mislead. Repair that sentence and give a fresh way to reconstruct the mechanism without the name."
+  },
+  {
+    "id": "visualization",
+    "title": "Visual reasoning and access",
+    "job": "Read the released image or frames, axes, units, legend, order and text alternative. Match each relevant action or quantity to a visible change. Test a boundary frame, a narrow viewport and a route using words or touch alone. For a non-spatial topic try an ordered trace, timeline or before-and-after record. Mark missing render evidence explicitly.",
+    "test": "Reconstruct a value or inference from the visual and again from the alternative. Specify a changed frame with its expected result and how a reader who cannot see motion would recover it. A picture of the topic alone cannot establish this."
+  },
+  {
+    "id": "doubts",
+    "title": "Anticipated learner doubts across the topic",
+    "sources": true,
+    "job": "Survey the entire route for tempting but incompatible readings, including a rigorous objection from an expert. Locate recurring confusions in genuine published questions, errata, community threads or expert commentary. Label a predicted objection as a hypothesis when recurrence is unknown. Trace the earliest sentence that invites it. Prioritize by damage to later reasoning.",
+    "test": "Show the two plausible predictions on a single test case. Give a one- or two-sentence replacement immediately BEFORE the first ambiguous move so the distinction is already clear as the reader meets it. Avoid an appended FAQ. Change the case to see whether the confusion returns."
+  },
+  {
+    "id": "cognition",
+    "title": "Human physiology, attention and memory",
+    "sources": true,
+    "job": "Check what the reader must hold in mind, see, hear or manipulate simultaneously. Notice jumping between panels, inaccessible contrast, rapid motion, unpausable audio, fatigue or timing demands. Compare a static or self-paced version. Evaluate claims about learning against relevant evidence, specifying population, task and timing. Avoid medical diagnosis, fixed learner types and universal limits.",
+    "test": "Identify a particular load or sensory obstacle and one reversible change. Keep difficulty of the idea constant. Propose an immediate reconstruction and a later attempt without the prompt. Say what those attempts could establish and what remains unknown."
+  },
+  {
+    "id": "language",
+    "title": "Language, script and format",
+    "job": "Read the first difficult sentence aloud in the requested language or register. Interpret its pronouns, symbols, units and direction of reading. Re-express it in ordinary words, then translate it back into the precise claim. Check whether a condition, exception or negation vanished. Test the same operation in print, on a phone or in spoken form where applicable.",
+    "test": "Provide an actual replacement in the requested script and language plus a read-back that preserves the technical meaning. Give a minimal pair the learner must distinguish, including one easily mistranslated term."
+  },
+  {
+    "id": "teacher",
+    "title": "Expert classroom teacher",
+    "job": "Rehearse the lesson with the stated starting actions. At the first difficult move make a prediction, demonstrate the act, show what changes, reduce help and let the learner try a new situation. Check how the teacher would respond to different wrong answers. Respect a request for uninterrupted reading.",
+    "test": "Provide one short teaching exchange with two plausible errors and different responses. Name the exact point to resume and a transfer question that will tell the errors apart. Label invented dialogue as illustrative."
+  },
+  {
+    "id": "quran",
+    "title": "Quran-informed pedagogical reflection",
+    "optIn": true,
+    "sources": true,
+    "job": "Use this commissioned editorial lens to improve the teaching. Do not insert religious material into a lesson unless the learner requests it. Open a relevant passage in context and a named tafsir on that passage. For example, examine Quran 14:24–26 in context with Ibn Kathir, abridged. Preserve the devotional meaning. Distinguish the passage, interpretation, your pedagogical reflection and the subject evidence. Never infer scientific results from revelation, claim a religious ruling, invent quotations or assume the learner's beliefs.",
+    "test": "Give the passage and tafsir locators, name a teaching choice suggested by reflection, and test it with a new example grounded in the actual subject. Show where the comparison ends. Offer an equivalent plain-language route. Mark the reflection pending if the context or tafsir cannot be checked."
+  },
+  {
+    "id": "history",
+    "title": "Origin, need and evolution",
+    "sources": true,
+    "job": "Reconstruct a documented problem before modern terminology. Distinguish earlier practices, independent traditions, formalization, notation, later corrections and current meanings. Check dates and priority claims against primary records and historical scholarship. For an informal or newly invented method trace documented predecessors or mark provenance unknown. Keep a teaching reconstruction distinct from the historical record.",
+    "test": "Give a dated episode, an earlier method or alternative and what it could or could not do. Trace one meaningful change to today's use. Cite precise evidence and flag gaps. Test an origin claim against a competing account."
+  },
+  {
+    "id": "research",
+    "title": "Current knowledge and source verification",
+    "sources": true,
+    "job": "List the exact checkable claims before looking them up. Use internal knowledge to propose search terms. Check field-specific primary works, reviews, corrections, current standards and credible counterevidence through the packet cutoff. Separate early results, replications, withdrawn claims, preprints and unsolved questions. Record search coverage and inaccessible items. Treat a newer date as a lead.",
+    "test": "Provide an auditable source-to-claim trace with dates, version, exact locator and limitations. Identify a changed conclusion or justify a stable one. Give a check that could overturn it. Distinguish search date from the date of the evidence. Leave unsupported currency pending."
+  },
+  {
+    "id": "theory",
+    "title": "Independent subject theorist",
+    "job": "Reconstruct the core idea independently using only explicit definitions, postulates or field evidence. Label each major step as definition, assumption, inference, observation, model or interpretation. Identify the missing operation that a formula or technical term compresses. For historical, qualitative or artistic domains explain an interpretation against alternatives with artifacts or textual evidence.",
+    "test": "Show the hardest step in a second representation, explain why the construction was needed, and identify a viable alternative or a real failure if it were removed. Specify the earliest required supporting lesson and a noncircular retry."
+  },
+  {
+    "id": "transfer",
+    "title": "Practical application and counterfactuals",
+    "job": "Identify a decision a practitioner actually makes. Trace inputs with units or context through the method to a concrete output and decision. Distinguish measured, synthetic and hypothetical inputs. Use an alternative method or remove the key tool and compare the decision. Identify costs, constraints and what would make the model unsuitable.",
+    "test": "Reproduce the work on a changed case. Show what changes and what stays fixed. State an observable check, a failure mode and the action to take if the assumption fails. A list of use cases is insufficient."
+  },
+  {
+    "id": "prerequisites",
+    "title": "Prerequisite and recovery auditor",
+    "job": "Trace the hardest move through the full required route down to a demonstrated or verified action. Check symbols, conventions, unit changes and unnoticed reasoning. Follow a shared child from two parents where present. Try a skip, a failed return and a corrected return. Expose circular definitions and false completion by reference alone.",
+    "test": "Quote the exact interrupted question and supply the smallest missing demonstration. Follow its result through every active parent. Change a child fact and name the retries that must be reopened. Identify actual destinations and unresolved links."
+  },
+  {
+    "id": "scout",
+    "title": "Explanation scout for articles, video and communities",
+    "sources": true,
+    "job": "Compare independent articles, textbook treatments, recorded lessons or demonstrations, and real community discussions for the precise learner difficulty. Inspect the relevant section, frame or timestamp and original thread. Distinguish a transcript from viewed visuals. Compare clarity of mechanism, fidelity, access, level, recovery and transfer using the same hard example. Seek out strong alternatives in the learner's language.",
+    "test": "Record one usable move and one limitation for each available medium, with locators. Flag unavailable media. Ground subject claims separately. Adapt an idea in original wording and diagrams. Judge the adaptation on a fresh case. Do not infer quality from popularity or claim a worldwide ranking."
+  },
+  {
+    "id": "assessment",
+    "title": "Practice and mastery assessment",
+    "job": "Attempt the two unseen tasks independently. Check whether captions, number order or a copied example allow a correct guess. Inspect the progression from worked attempts to unsupported reconstruction, transfer and a later mixed case. Keep hidden answers and learner records out of this task.",
+    "test": "Supply concise independently obtained outcomes for both probes with assessable work. Show how to distinguish guessing from understanding. Offer an unfamiliar variant and a fair criterion including acceptable alternatives. Keep human mastery unassessed."
+  },
+  {
+    "id": "rigor",
+    "title": "Adversarial reasoning and research boundaries",
+    "job": "Challenge the strongest inference. Try the smallest exceptional case, changed definition, opposing source interpretation or alternate causal explanation. Check existence, uniqueness, necessity versus sufficiency, dimensions and valid boundaries where applicable. Separate observed patterns, reproducible computations, evidence, proof and open research.",
+    "test": "State the exact claim under test and the decisive condition. Give a counterexample or a scoped verification with its limitation. Propose the smallest corrected statement and a check that distinguishes the original from the correction."
+  }
+]

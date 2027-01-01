@@ -1,0 +1,164 @@
+{
+  "scope": "Recover the number of exact doublings. Later work is needed for non-integer exponents.",
+  "language": "Roman Hinglish",
+  "root": "log-count",
+  "asOf": "2026-12-29",
+  "quran": true,
+  "inventory": [
+    {
+      "id": "log-count",
+      "need": "Given an exact power of two, reconstruct how many doublings it took from one.",
+      "firstUse": "Card machine, the first unknown number of rounds",
+      "origin": "Goal and worked decision"
+    },
+    {
+      "id": "double",
+      "need": "Make an equal copy and count both groups without losing or duplicating any card.",
+      "firstUse": "Log-count, first move",
+      "origin": "Walk through the first calculation"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "log-count",
+      "title": "Kitne rounds lage?",
+      "version": 2,
+      "mode": "proof",
+      "question": "Ek card se 8 card tak jaane ke liye kitni baar sabki ek-ek copy banegi?",
+      "prior": "Chhoti ginti ko ek-ek card se milao. Copy ka tareeqa agle linked example mein hai.",
+      "scene": "Ek machine hai. Round shuru hote waqt jitne cards hain, machine har ek ki ek copy banati hai. Purane cards bhi rehte hain. Last photo mein 8 cards hain.",
+      "workaround": "Har round ki photo bachao aur baad mein changes gino.",
+      "loss": "Photos kho jaayein toh tumhe sirf last count se rounds dobara nikaalne honge. Baar baar aadha karna ek tareeqa hai.",
+      "history": "John Napier ne 1614 mein logarithms par apna kaam publish kiya. Us samay ka system aur aaj ka base 2 alag hain.",
+      "historySource": 1,
+      "change": "Aaj ka sawaal hai ki machine kitni baar chali. Ginti ka badlaav gin kar dekhenge.",
+      "misconception": "Chaar photos dekhkar chaar rounds lag sakte hain. Machine chalu karne se pehle bhi ek photo thi.",
+      "intervention": "Do cards rakho. Ek naya card rakhne se sirf teen honge. Dono ke neeche ek-ek copy rakhne par chaar honge. Ab chaar se aath khud bana kar dekho.",
+      "visual": "Chaar kagaz ek line mein rakho. Un par ek, do, chaar aur aath dots banao. Do paas-paas waale kagazon ke beech ki har khaali jagah mein ek sikka rakho.",
+      "alt": "Pehli photo, ek card. Pehla badlaav, do cards. Doosra, chaar. Teesra, aath.",
+      "readout": "Teen sikke teen badlaav dikhaate hain. Shuru mein koi round poora nahi hua tha.",
+      "model": "Har sikke ke paas ×2 likho. Padhne par 1 × 2 × 2 × 2 = 8 milta hai. 2 × 2 × 2 ko 2³ likhte hain. log₂ 8 ko “log base do, aath” padho. Ek se shuru karke kitni baar do se guna karne par aath milega? Teen baar, isliye log₂ 8 = 3.",
+      "needs": [
+        {
+          "to": "double",
+          "at": 1,
+          "why": "Agle round mein kaun copy hoga, yeh tay karna hai.",
+          "resume": "Do cards ke baad kitne banenge aur kaun se cards ginenge?",
+          "apply": "Dono ke saath unki dono copies milao, ab chaar hain.",
+          "changed": "Agar pehle se teen cards hote toh pehle round ke baad chhe hote.",
+          "before": "intervention"
+        }
+      ],
+      "reasoning": [
+        {
+          "move": "Ek se shuru karo. Teen baar double karne par 2 × 2 × 2 = 8.",
+          "why": "Har round pehle ke saare cards ko do groups mein dikhata hai, original aur copy."
+        },
+        {
+          "move": "Ab peeche se gino. Aath cards ko jodiyon mein rakho. Chaar jode hain. Chaar ko aadha karne se do aur do ko aadha karne se ek milta hai.",
+          "why": "Ek original aur uski ek copy se ek jodi banti hai. Har reverse step ka pichhla count sirf ek hi ho sakta hai. Isliye jawab theek teen hai."
+        }
+      ],
+      "limit": "Agar aakhri photo mein chhe hain toh ek se shuru karke poore doubling rounds se yeh count nahi milega. Real logarithm ki agli lesson alag sawaal leti hai.",
+      "use": "Ek test system mein workers har round mein double hote hain. Ek worker se kam se kam 10 tak jaana hai.",
+      "example": "Teen rounds par 8 hain aur agle round par 16. Beech mein round rok nahi sakte.",
+      "decision": "Chaar rounds rakho. Check karo ki isse ek kam par target miss hota hai.",
+      "frontier": "Agla sawaal hai ki do poore rounds ke beech ka exponent kaise define karein. Is proof ne sirf poore rounds cover kiye hain.",
+      "check": "Ek se 32 tak kitne poore rounds lagenge? Wapas aadha karke check karo.",
+      "answer": "32 ko aadha karte hue 16, 8, 4, 2, 1 milte hain. Paanch changes hain, isliye paanch rounds.",
+      "transfer": "Do workers se shuru karke 32 workers tak kitne poore rounds lagenge? Sirf final ginti ko dekhne se kaunsi baat chhootegi?",
+      "transferAnswer": "Aakhri count 32 ko shuruaati count 2 se divide karo. Growth factor 16 hai. Chaar rounds mein 2, 4, 8, 16 aur 32 dikhte hain. Seedha 32 lene par start ek maan lete.",
+      "probes": [
+        "Ek se shuru karne par 64 copies aur originals mila kar kitne badlaav hue aur kitni photos hongi?",
+        "Pehle se paanch cards hain. Teen baar double karne aur har baar do cards jodne ko ek test se kaise pehchaanoge?"
+      ],
+      "sources": [
+        {
+          "title": "MacTutor · John Napier",
+          "type": "history",
+          "locator": "Publication of Mirifici logarithmorum canonis descriptio, 1614 and the later discussion of Briggs",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Napier/"
+        },
+        {
+          "title": "Card machine reconstruction",
+          "type": "construction",
+          "locator": "Move 1 and reverse-pair check in move 2"
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "version": 1,
+      "title": "Har card ka ek saathi",
+      "mode": "demonstration",
+      "question": "Teen cards mein se har ek ki copy banaun toh kitne cards honge?",
+      "prior": "Ek saath rakhe hue do cards alag pehchaano.",
+      "foundation": "Ek card chhoo kar bolo ek. Doosra uske paas rakho. Pehla chhoo kar ek, agla chhoo kar do. Ek hi card ko do baar mat gino.",
+      "scene": "Teen cards ko ek line mein rakho. Har card ke neeche theek ek copy rakho.",
+      "workaround": "Har naye card ko pehle se ginte chal sakte ho.",
+      "loss": "Bade group mein aise ginne se kisi card ki copy chhoot jaaye toh dhoondhna mushkil hota hai.",
+      "history": "Rhind papyrus ke guna ke tareeqe mein ek quantity ko usi mein jodkar agla double banaya jaata tha.",
+      "historySource": 1,
+      "change": "Yahan isi operation ko cards ke jodon se dikhayenge. Ye hamari classroom activity hai.",
+      "misconception": "Double ka naam sun kar har baar do aur jodna sahi lag sakta hai. Do cards par dono tareeqe chaar dete hain.",
+      "intervention": "Teen se try karo. Sirf do naye cards doge toh teesre card ka saathi kahan hai?",
+      "visual": "Teen alag rang ke cards upar rakho. Har rang ka ek matching card seedha neeche rakho.",
+      "alt": "Pehla joda, doosra joda, teesra joda. Har jode mein ek original aur ek copy.",
+      "readout": "Do, chaar, chhe. Koi card akela nahi hai.",
+      "model": "Kisi ginti ko usi ginti mein jodna double karna hai.",
+      "needs": [],
+      "reasoning": [
+        {
+          "move": "Teen originals ko jagah par rakho aur teen copies gino.",
+          "why": "Ek copy har original ke neeche hai, isliye neeche utni hi copies hain."
+        },
+        {
+          "move": "Ab dono rows milao, teen aur teen milkar chhe.",
+          "why": "Kisi original ko hataaya nahi aur koi copy do baar nahi gini."
+        }
+      ],
+      "limit": "Purane cards hata doge toh sirf replacement hoga aur ginti utni hi rahegi.",
+      "use": "Paanch logon ko ek original aur ek duplicate slip deni hai.",
+      "example": "Paanch originals ke saath paanch copies chahiye. Das slips ko paanch jodon mein rakh sakte ho.",
+      "decision": "Agar sirf saat slips hain toh teen aur taiyar karo. Tab sabko poora joda milega.",
+      "frontier": "Agle round mein pichhli copies ko bhi original ki tarah copy karna hoga. Wapas machine waale sawaal par aao.",
+      "check": "Chaar cards ki ek-ek copy banayi. Pehle cards rakhe. Ab kitne hain?",
+      "answer": "Chaar upar aur chaar neeche, isliye aath hain.",
+      "transfer": "Saat tickets mein se do phat gaye. Sirf bache hue tickets ko double karo. Ginti kya hogi?",
+      "transferAnswer": "Paanch sahi tickets hain. Inki paanch copies banti hain. Sirf sahi tickets aur unki copies ginne par das milte hain.",
+      "probes": [
+        "Chhe cards mein sirf do aur jodne par kitne originals bina saathi ke bachte hain?",
+        "Nau photos ki copies bana kar originals hata do. Kya count double hua?"
+      ],
+      "sources": [
+        {
+          "title": "MacTutor · Egyptian Papyri",
+          "type": "history",
+          "locator": "The Rhind papyrus, multiplication of 41 by 59",
+          "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/"
+        },
+        {
+          "title": "Pairing activity",
+          "type": "construction",
+          "locator": "Three columns of two cards each"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "step": "Kadam",
+    "goal": "Maqsad",
+    "check": "Khud karo",
+    "question": "Sawaal",
+    "transfer": "Nayi haalat",
+    "example": "Misaal",
+    "unassessed": "Abhi tumhari jaanch nahi hui",
+    "route": "Padhne ka raasta",
+    "why": "Kyun",
+    "resume": "Yahan se wapas jao",
+    "answers": "Poore hal",
+    "required": "Pehle yeh dekho",
+    "sources": "Daleel aur sources",
+    "version": "Version"
+  }
+}
