@@ -32,6 +32,11 @@ tools/check_hosts.sh .        # optional, installs the plugin with six vendor CL
 
 ## Release
 
-Set `version` in `plugin.json`, run `sync`, add the changes to [CHANGELOG.md](CHANGELOG.md) and merge. Then push a tag such as `v0.13.0`. CI tests the code, installs the built zip with the vendor CLIs, and publishes the zips with checksums and a build attestation. Keep more than one zip on a release: Gemini CLI installs a release's only file as the extension.
+Set `version` in `plugin.json`, run `sync`, add the changes to [CHANGELOG.md](CHANGELOG.md) and merge. Then start the release in one of two ways:
+
+- On GitHub open **Actions → CI → Run workflow**, keep the `main` branch, tick the release box and run it. CI creates the tag itself.
+- Or push a tag such as `v0.13.0` that matches `version`.
+
+CI tests the code, installs the built zip with the vendor CLIs, and only then publishes the zips with checksums and a build attestation. Keep more than one zip on a release: Gemini CLI installs a release's only file as the extension.
 
 By contributing you agree that your work is released under the [MIT licence](LICENSE).

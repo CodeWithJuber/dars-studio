@@ -29,6 +29,7 @@ The newest version is first. The number matches `version` in `plugin.json`.
 - Print PDFs now show the hints that they used to drop.
 - The zips no longer contain tests, and the Gemini app and chat packs no longer contain dead links.
 - CI runs on Linux, macOS and Windows, finds tests by itself, and installs the built zip with six vendor CLIs before a release.
+- A release can be started from the Actions page as well as by pushing a tag.
 
 ## 0.12.0
 
